@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Classic Cornflake Wreaths",
         "subtitle": "Scoop glossy cornflakes, hollow the wreath, add red hots, and cool to set.",
-        "commands": [
-          "Scoop (1)",
-          "Sculpt (2)",
-          "Candy (3)",
-          "Cool & Set (C)"
-        ],
+        "commands": ["Scoop (1)", "Sculpt (2)", "Candy (3)", "Cool & Set (C)"],
         "theme": "system"
       },
       "id": 1,

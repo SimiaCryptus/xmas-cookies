@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Kitchen Prep & Holiday Orders",
         "subtitle": "Unroll waxed paper, melt marshmallows, fold cornflakes, and earn 3-star orders.",
-        "commands": [
-          "Kitchen Prep",
-          "Melt & Stir",
-          "Holiday Orders",
-          "3-Star Check"
-        ],
+        "commands": ["Kitchen Prep", "Melt & Stir", "Holiday Orders", "3-Star Check"],
         "theme": "system"
       },
       "id": 1,

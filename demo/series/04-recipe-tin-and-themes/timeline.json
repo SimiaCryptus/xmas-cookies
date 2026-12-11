@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Cookie Tin, Recipe & Themes",
         "subtitle": "Save trays, share URLs, bake the real recipe, and switch Cognotik themes.",
-        "commands": [
-          "Cookie Tin",
-          "Share / PNG",
-          "Recipe Card",
-          "Classic & Themes"
-        ],
+        "commands": ["Cookie Tin", "Share / PNG", "Recipe Card", "Classic & Themes"],
         "theme": "system"
       },
       "id": 1,

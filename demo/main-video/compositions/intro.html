@@ -7,8 +7,16 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 22% 24%, color-mix(in oklch, var(--brandColor, #52d984) 24%, transparent), transparent 48%),
-        radial-gradient(circle at 78% 76%, color-mix(in oklch, var(--accentColor, #f25c66) 22%, transparent), transparent 50%),
+        radial-gradient(
+          circle at 22% 24%,
+          color-mix(in oklch, var(--brandColor, #52d984) 24%, transparent),
+          transparent 48%
+        ),
+        radial-gradient(
+          circle at 78% 76%,
+          color-mix(in oklch, var(--accentColor, #f25c66) 22%, transparent),
+          transparent 50%
+        ),
         var(--bgCanvas, #15181f);
       font-family: Inter, sans-serif;
       color: var(--textColor, #f1f5f9);
@@ -68,23 +76,33 @@
   </div>
   <script>
     const vars = window.__hyperframes?.getVariables?.() || {};
-    if (vars.eyebrow) document.getElementById("intro-eyebrow").textContent = vars.eyebrow;
-    if (vars.title) document.getElementById("intro-title").textContent = vars.title;
-    if (vars.subtitle) document.getElementById("intro-sub").textContent = vars.subtitle;
-    const badgesEl = document.getElementById("intro-badges");
+    if (vars.eyebrow) document.getElementById('intro-eyebrow').textContent = vars.eyebrow;
+    if (vars.title) document.getElementById('intro-title').textContent = vars.title;
+    if (vars.subtitle) document.getElementById('intro-sub').textContent = vars.subtitle;
+    const badgesEl = document.getElementById('intro-badges');
     if (Array.isArray(vars.badges)) {
       vars.badges.forEach((b) => {
-        const el = document.createElement("span");
-        el.className = "intro-badge";
+        const el = document.createElement('span');
+        el.className = 'intro-badge';
         el.textContent = b;
         badgesEl.appendChild(el);
       });
     }
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(".intro-card", { opacity: 1, y: 12, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0)
-      .fromTo("#intro-sub", { opacity: 0.9, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.05)
-      .to(".intro-card", { opacity: 0, y: -18, duration: 0.32, ease: "power2.in" }, 3.4);
-    window.__timelines["intro"] = tl;
+    tl.fromTo(
+      '.intro-card',
+      { opacity: 1, y: 12, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out' },
+      0
+    )
+      .fromTo(
+        '#intro-sub',
+        { opacity: 0.9, y: 8 },
+        { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' },
+        0.05
+      )
+      .to('.intro-card', { opacity: 0, y: -18, duration: 0.32, ease: 'power2.in' }, 3.4);
+    window.__timelines['intro'] = tl;
   </script>
 </template>

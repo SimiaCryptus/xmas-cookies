@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Trees, Monograms & Candy Pantry",
         "subtitle": "Multi-color dough tints, M&M's, sprinkles, peppermints, and A–Z letter stencils.",
-        "commands": [
-          "Tree Guide",
-          "M&M's & Sprinkles",
-          "Monogram A–Z",
-          "Undo / Scrape"
-        ],
+        "commands": ["Tree Guide", "M&M's & Sprinkles", "Monogram A–Z", "Undo / Scrape"],
         "theme": "system"
       },
       "id": 1,

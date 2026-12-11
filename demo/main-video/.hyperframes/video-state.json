@@ -172,11 +172,7 @@
               "craft": true,
               "strict": false,
               "snapshots": false,
-              "safeZones": [
-                "tiktok",
-                "reels",
-                "shorts"
-              ],
+              "safeZones": ["tiktok", "reels", "shorts"],
               "browserGpuMode": "auto",
               "includeUnmounted": false
             }
@@ -210,11 +206,7 @@
             "craft": true,
             "strict": false,
             "snapshots": false,
-            "safeZones": [
-              "tiktok",
-              "reels",
-              "shorts"
-            ],
+            "safeZones": ["tiktok", "reels", "shorts"],
             "browserGpuMode": "auto",
             "includeUnmounted": false
           }
@@ -241,9 +233,7 @@
       "status": "completed",
       "revision": "5eefdb33-df83-47a4-8c80-a697274b9ade"
     },
-    "retainedRevisions": [
-      "5eefdb33-df83-47a4-8c80-a697274b9ade"
-    ]
+    "retainedRevisions": ["5eefdb33-df83-47a4-8c80-a697274b9ade"]
   },
   "pendingArtifactCleanup": []
 }

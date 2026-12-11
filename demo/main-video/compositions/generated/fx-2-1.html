@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       width: 64px;
@@ -16,14 +21,19 @@
     <div class="fx-ring" data-layout-ignore></div>
   </div>
   <script>
-    const hostRoot = document.currentScript.parentElement.querySelector("#root");
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
     const vars = window.__hyperframes?.getVariables?.() || {};
-    const ring = hostRoot.querySelector(".fx-ring");
+    const ring = hostRoot.querySelector('.fx-ring');
     ring.style.left = `${vars.x ?? 960}px`;
     ring.style.top = `${vars.y ?? 540}px`;
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.45 }, { opacity: 0, scale: 2.1, duration: 0.65, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-2-1"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.45 },
+      { opacity: 0, scale: 2.1, duration: 0.65, ease: 'power2.out' },
+      0.02
+    );
+    window.__timelines['fx-2-1'] = tl;
   </script>
 </template>
