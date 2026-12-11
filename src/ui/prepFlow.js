@@ -58,7 +58,8 @@ export function createPrepFlow({ modalEl, sfx, onFinish }) {
 
     if (state.step === 0) {
       titleEl.textContent = 'Step 1 of 3 · Line the Baking Tray';
-      descEl.textContent = 'Unroll waxed paper smoothly across your baking sheet so the sticky marshmallow cookies lift right off.';
+      descEl.textContent =
+        'Unroll waxed paper smoothly across your baking sheet so the sticky marshmallow cookies lift right off.';
 
       const btn = document.createElement('button');
       btn.className = 'btn btn-primary';
@@ -83,14 +84,13 @@ export function createPrepFlow({ modalEl, sfx, onFinish }) {
       const zapBtn = document.createElement('button');
       zapBtn.className = 'btn btn-primary';
       zapBtn.disabled = state.heating || state.microwaveCycles >= 2;
-      zapBtn.textContent =
-        state.heating
-          ? 'Microwaving…'
-          : state.microwaveCycles === 0
-            ? 'Microwave 2 min (1/2)'
-            : state.microwaveCycles === 1
-              ? 'Microwave 2 min (2/2)'
-              : 'Melted! ✓';
+      zapBtn.textContent = state.heating
+        ? 'Microwaving…'
+        : state.microwaveCycles === 0
+          ? 'Microwave 2 min (1/2)'
+          : state.microwaveCycles === 1
+            ? 'Microwave 2 min (2/2)'
+            : 'Melted! ✓';
       zapBtn.addEventListener('click', () => {
         sfx.unlock();
         if (state.heating || state.microwaveCycles >= 2) return;

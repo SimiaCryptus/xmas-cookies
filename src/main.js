@@ -48,7 +48,10 @@ const urlSettings = createUrlSettings({
     },
     stencil: {
       default: 'wreath',
-      parse: parsers.enumOf(STENCILS.map((s) => s.id), 'wreath'),
+      parse: parsers.enumOf(
+        STENCILS.map((s) => s.id),
+        'wreath'
+      ),
     },
     letter: {
       default: 'M',
@@ -56,7 +59,10 @@ const urlSettings = createUrlSettings({
     },
     tint: {
       default: DEFAULT_TINT_ID,
-      parse: parsers.enumOf(DOUGH_TINTS.map((t) => t.id), DEFAULT_TINT_ID),
+      parse: parsers.enumOf(
+        DOUGH_TINTS.map((t) => t.id),
+        DEFAULT_TINT_ID
+      ),
     },
   },
 });
@@ -437,7 +443,8 @@ function updateOrderCard() {
 }
 
 function loadOrder(idx) {
-  state.orderIndex = ((idx % HOLIDAY_ORDERS.length) + HOLIDAY_ORDERS.length) % HOLIDAY_ORDERS.length;
+  state.orderIndex =
+    ((idx % HOLIDAY_ORDERS.length) + HOLIDAY_ORDERS.length) % HOLIDAY_ORDERS.length;
   state.lastOrderStars = 0;
   const order = HOLIDAY_ORDERS[state.orderIndex];
   state.stencil = order.stencil;
@@ -729,7 +736,11 @@ document.getElementById('share-btn').addEventListener('click', modals.openShare)
 
 // Keyboard shortcuts
 window.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') {
+  if (
+    e.target.tagName === 'INPUT' ||
+    e.target.tagName === 'SELECT' ||
+    e.target.tagName === 'TEXTAREA'
+  ) {
     return;
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
@@ -738,7 +749,7 @@ window.addEventListener('keydown', (e) => {
     else undoBtn.click();
     return;
   }
-  const toolMap = { '1': 'scoop', '2': 'sculpt', '3': 'candy', '4': 'icing', '5': 'erase' };
+  const toolMap = { 1: 'scoop', 2: 'sculpt', 3: 'candy', 4: 'icing', 5: 'erase' };
   if (toolMap[e.key]) {
     state.tool = toolMap[e.key];
     updateToolbarButtons();

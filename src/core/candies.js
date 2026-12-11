@@ -19,7 +19,7 @@ export const CANDY_TYPES = [
   {
     id: 'mm',
     name: "M&M's",
-    shortName: "M&M",
+    shortName: 'M&M',
     mode: 'stamp',
     radius: 10.5,
     minDragStep: 24,

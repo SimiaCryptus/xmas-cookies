@@ -61,10 +61,20 @@ export function createAudioSync({ onApply } = {}) {
       const params = new URLSearchParams(window.location.search);
       const muteParam = params.get('mute');
       const soundParam = params.get('sound');
-      if (muteParam === '1' || muteParam === 'true' || soundParam === '0' || soundParam === 'false') {
+      if (
+        muteParam === '1' ||
+        muteParam === 'true' ||
+        soundParam === '0' ||
+        soundParam === 'false'
+      ) {
         return { ...base, muted: true };
       }
-      if (muteParam === '0' || muteParam === 'false' || soundParam === '1' || soundParam === 'true') {
+      if (
+        muteParam === '0' ||
+        muteParam === 'false' ||
+        soundParam === '1' ||
+        soundParam === 'true'
+      ) {
         return { ...base, muted: false };
       }
     } catch {

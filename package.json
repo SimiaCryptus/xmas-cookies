@@ -4,9 +4,29 @@
   "private": true,
   "type": "module",
   "description": "Interactive Christmas cornflake cookie building & drawing game",
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "scripts": {
-    "start": "npx serve .",
+    "setup": "./setup",
+    "serve": "npx --yes http-server . -p ${PORT:-8080} -c-1",
+    "dev": "npm run serve",
+    "start": "npm run serve",
+    "build": "node scripts/build.mjs",
+    "preview": "npx --yes http-server dist -p ${PORT:-8080} -c-1",
     "test": "node --test tests/*.test.js",
-    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=60 tests/*.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict",
+    "check": "./check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.0"
   }
 }

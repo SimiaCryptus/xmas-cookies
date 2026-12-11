@@ -74,7 +74,7 @@ export class CookieTrayModel {
     }));
     this.cooled = Boolean(snap.cooled);
     this.batchGloss = snap.batchGloss ?? 1.0;
-    this.nextId = snap.nextId ?? (this.nodes.length + this.candies.length + this.icing.length + 1);
+    this.nextId = snap.nextId ?? this.nodes.length + this.candies.length + this.icing.length + 1;
     this.seedCounter = snap.seedCounter ?? 101;
     this._bump();
   }
@@ -118,7 +118,8 @@ export class CookieTrayModel {
     const pt = clampToPaper(x, y, 8);
     const r = Math.max(10, Math.min(64, Number(radius) || 26));
     const safeTint = DOUGH_TINT_MAP.has(tintId) ? tintId : DEFAULT_TINT_ID;
-    const nodeSeed = seed ?? hashSeed(this.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
+    const nodeSeed =
+      seed ?? hashSeed(this.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
     const node = {
       id: this.nextId++,
       x: Math.round(pt.x * 10) / 10,
@@ -155,7 +156,8 @@ export class CookieTrayModel {
   addCandy(type, x, y, { variant = 'mix', scale = 1, seed } = {}) {
     if (!CANDY_MAP.has(type)) return [];
     const pt = clampToPaper(x, y, 6);
-    const useSeed = seed ?? hashSeed(this.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
+    const useSeed =
+      seed ?? hashSeed(this.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
     const placements = createCandyPlacements({
       type,
       x: pt.x,

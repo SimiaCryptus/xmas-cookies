@@ -36,7 +36,8 @@ export function setupModals({ model, renderer, cookieTin, sfx, onTrayLoaded, sho
     if (!entries.length) {
       const empty = document.createElement('p');
       empty.className = 'muted-note';
-      empty.textContent = 'Your Cookie Tin is empty. Save your current baking sheet above to keep it here!';
+      empty.textContent =
+        'Your Cookie Tin is empty. Save your current baking sheet above to keep it here!';
       tinGrid.appendChild(empty);
       return;
     }
@@ -112,7 +113,11 @@ export function setupModals({ model, renderer, cookieTin, sfx, onTrayLoaded, sho
     const url = `${window.location.origin}${window.location.pathname}${window.location.search}#cookie=${encoded}`;
     shareUrlInput.value = url;
     try {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#cookie=${encoded}`);
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#cookie=${encoded}`
+      );
     } catch {
       /* ignore */
     }

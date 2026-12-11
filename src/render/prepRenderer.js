@@ -42,7 +42,10 @@ export class PrepRenderer {
 
   _drawWaxPaperStep(ctx, w, h, state) {
     const p = state.paperProgress; // 0..1
-    const panX = 50, panY = 36, panW = w - 100, panH = h - 72;
+    const panX = 50,
+      panY = 36,
+      panW = w - 100,
+      panH = h - 72;
 
     // Aluminum pan
     ctx.fillStyle = '#aeb6c0';

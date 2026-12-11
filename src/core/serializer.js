@@ -3,7 +3,13 @@
  * Pure headless logic (uses TextEncoder/btoa/Buffer safely in both Node and browser).
  */
 
-import { CookieTrayModel, MAX_CANDIES, MAX_ICING_STROKES, MAX_NODES, clampToPaper } from './cookieModel.js';
+import {
+  CookieTrayModel,
+  MAX_CANDIES,
+  MAX_ICING_STROKES,
+  MAX_NODES,
+  clampToPaper,
+} from './cookieModel.js';
 import { DEFAULT_TINT_ID, DOUGH_TINT_MAP, ICING_COLOR_MAP } from './palette.js';
 import { CANDY_MAP } from './candies.js';
 
@@ -43,21 +49,19 @@ export function serializeTray(model) {
     v: 1,
     c: model.cooled ? 1 : 0,
     g: Math.round((model.batchGloss ?? 1) * 100) / 100,
-    n: model.nodes.slice(0, MAX_NODES).map((n) => [
-      Math.round(n.x),
-      Math.round(n.y),
-      Math.round(n.radius),
-      n.tintId,
-      n.seed >>> 0,
-    ]),
-    k: model.candies.slice(0, MAX_CANDIES).map((c) => [
-      c.type,
-      Math.round(c.x),
-      Math.round(c.y),
-      Math.round(c.angle * 100) / 100,
-      Math.round(c.scale * 100) / 100,
-      c.variant,
-    ]),
+    n: model.nodes
+      .slice(0, MAX_NODES)
+      .map((n) => [Math.round(n.x), Math.round(n.y), Math.round(n.radius), n.tintId, n.seed >>> 0]),
+    k: model.candies
+      .slice(0, MAX_CANDIES)
+      .map((c) => [
+        c.type,
+        Math.round(c.x),
+        Math.round(c.y),
+        Math.round(c.angle * 100) / 100,
+        Math.round(c.scale * 100) / 100,
+        c.variant,
+      ]),
     i: model.icing.slice(0, MAX_ICING_STROKES).map((s) => ({
       c: s.color,
       w: Math.round(s.width),
@@ -203,7 +207,10 @@ export function createCookieTin(storage = null) {
     const entries = list();
     const entry = {
       id: `tin-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
-      name: String(name || 'Holiday Cookies').trim().slice(0, 40) || 'Holiday Cookies',
+      name:
+        String(name || 'Holiday Cookies')
+          .trim()
+          .slice(0, 40) || 'Holiday Cookies',
       savedAt: Date.now(),
       thumb: thumbDataUrl,
       data: serializeTray(model),

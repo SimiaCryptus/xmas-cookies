@@ -15,8 +15,14 @@ const GUMDROP_MAP = new Map(GUMDROP_COLORS.map((c) => [c.id, c]));
 function mixHex(hexA, hexB, t) {
   const pa = parseInt(hexA.slice(1), 16);
   const pb = parseInt(hexB.slice(1), 16);
-  const r = Math.max(0, Math.min(255, Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t)));
-  const g = Math.max(0, Math.min(255, Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t)));
+  const r = Math.max(
+    0,
+    Math.min(255, Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t))
+  );
+  const g = Math.max(
+    0,
+    Math.min(255, Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t))
+  );
   const b = Math.max(0, Math.min(255, Math.round((pa & 255) * (1 - t) + (pb & 255) * t)));
   return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 }
@@ -269,7 +275,9 @@ export class TrayRenderer {
 
       // Subtle flake shadow
       ctx.beginPath();
-      f.points.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x + 1.2, p.y + 1.8) : ctx.lineTo(p.x + 1.2, p.y + 1.8)));
+      f.points.forEach((p, idx) =>
+        idx === 0 ? ctx.moveTo(p.x + 1.2, p.y + 1.8) : ctx.lineTo(p.x + 1.2, p.y + 1.8)
+      );
       ctx.closePath();
       ctx.fillStyle = 'rgba(18, 22, 14, 0.2)';
       ctx.fill();
@@ -299,7 +307,15 @@ export class TrayRenderer {
         ? `rgba(245, 252, 255, ${Math.min(0.45, glossStrength)})`
         : `rgba(255, 255, 255, ${Math.min(0.55, glossStrength)})`;
       ctx.beginPath();
-      ctx.ellipse(-1.5, -2, Math.max(2, node.radius * 0.13), Math.max(1.2, node.radius * 0.065), -0.4, 0, Math.PI * 2);
+      ctx.ellipse(
+        -1.5,
+        -2,
+        Math.max(2, node.radius * 0.13),
+        Math.max(1.2, node.radius * 0.065),
+        -0.4,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
 
       ctx.restore();
@@ -536,7 +552,14 @@ export class TrayRenderer {
 
         // Sugar crystal sparkles
         ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-        const dots = [[-4, -2], [3, -4], [-1, 4], [5, 1], [-5, 3], [1, -1]];
+        const dots = [
+          [-4, -2],
+          [3, -4],
+          [-1, 4],
+          [5, 1],
+          [-5, 3],
+          [1, -1],
+        ];
         for (const [dx, dy] of dots) {
           ctx.fillRect(dx, dy, 1.6, 1.6);
         }
