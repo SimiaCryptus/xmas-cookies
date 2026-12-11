@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-recipe-tin-and-themes",
+  "title": "Episode 4 — Cookie Tin, Recipe Card & Themes",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:55:22.409Z",
+  "clockOriginEpochMs": 1796982830203,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 84760,
+    "rawVideoDurationMs": 84240
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 1,
+      "endMs": 2458,
+      "durationMs": 2457,
+      "label": "Cookie Tin, Recipe & Themes"
+    },
+    "gameplay": {
+      "startMs": 2458,
+      "endMs": 80420,
+      "durationMs": 77962,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 80420,
+      "endMs": 84293,
+      "durationMs": 3873,
+      "label": "Explore Xmas Cookies"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Build a snowman, save to Cookie Tin, view Recipe Card, and switch themes",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 84295,
+        "durationMs": 84326
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Cookie Tin, Recipe & Themes",
+      "startMs": 1,
+      "endMs": 2458,
+      "box": {
+        "x": 168.4,
+        "y": 334.2,
+        "width": 1103.2,
+        "height": 367.6,
+        "normX": 0.1169,
+        "normY": 0.3342,
+        "normWidth": 0.7661,
+        "normHeight": 0.3676
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Cookie Tin, Recipe & Themes",
+        "subtitle": "Save trays, share URLs, bake the real recipe, and switch Cognotik themes.",
+        "commands": [
+          "Cookie Tin",
+          "Share / PNG",
+          "Recipe Card",
+          "Classic & Themes"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2457
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2632,
+      "endMs": 12152,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 1,
+        "text": "In our final episode, let's build a marshmallow snowman, tuck it into your airtight Cookie Tin, inspect the real recipe, and explore Cognotik themes.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12608,
+      "endMs": 21248,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch to the Snowman stencil and Snow Marshmallow glaze, scoop three stacked snowballs, and dress them with gumdrop buttons and mini marshmallows.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "select",
+      "label": "stencil-select",
+      "startMs": 12608,
+      "endMs": 13650,
+      "point": {
+        "x": 516.6,
+        "y": 22.5,
+        "normX": 0.3588,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 448.1,
+        "y": 7.7,
+        "width": 137,
+        "height": 29.6,
+        "normX": 0.3112,
+        "normY": 0.0077,
+        "normWidth": 0.0951,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "select",
+        "id": "stencil-select",
+        "className": "select-ctrl",
+        "ariaLabel": "Wax-paper tracing guide",
+        "text": "Blank Tray Classic Wreath 6-Wreath Batch Christmas Tree Holiday Star Candy Cane "
+      },
+      "data": {
+        "value": "snowman"
+      },
+      "id": 4,
+      "durationMs": 1042
+    },
+    {
+      "kind": "click",
+      "label": "🥄 Scoop",
+      "startMs": 14297,
+      "endMs": 14691,
+      "point": {
+        "x": 531.1,
+        "y": 934.2,
+        "normX": 0.3688,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 488.3,
+        "y": 918.4,
+        "width": 85.6,
+        "height": 31.6,
+        "normX": 0.3391,
+        "normY": 0.9184,
+        "normWidth": 0.0594,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn active",
+        "text": "🥄 Scoop"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13650
+      },
+      "id": 5,
+      "durationMs": 394
+    },
+    {
+      "kind": "click",
+      "label": "Snow Marshmallow",
+      "startMs": 15327,
+      "endMs": 15714,
+      "point": {
+        "x": 760.9,
+        "y": 975,
+        "normX": 0.5284,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 747.9,
+        "y": 962,
+        "width": 26,
+        "height": 26,
+        "normX": 0.5194,
+        "normY": 0.962,
+        "normWidth": 0.0181,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "swatch-btn",
+        "ariaLabel": "Snow Marshmallow"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14691
+      },
+      "id": 6,
+      "durationMs": 387
+    },
+    {
+      "kind": "click",
+      "label": "L",
+      "startMs": 16344,
+      "endMs": 16734,
+      "point": {
+        "x": 630.2,
+        "y": 975,
+        "normX": 0.4376,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 615.5,
+        "y": 960.2,
+        "width": 29.4,
+        "height": 29.6,
+        "normX": 0.4275,
+        "normY": 0.9602,
+        "normWidth": 0.0204,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "L"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15715
+      },
+      "id": 7,
+      "durationMs": 390
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 16741,
+      "endMs": 17193,
+      "point": {
+        "x": 720,
+        "y": 234.3,
+        "normX": 0.5,
+        "normY": 0.2343
+      },
+      "id": 8,
+      "durationMs": 452
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 19521,
+      "endMs": 19961,
+      "point": {
+        "x": 720,
+        "y": 378.9,
+        "normX": 0.5,
+        "normY": 0.3789
+      },
+      "id": 9,
+      "durationMs": 440
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 23309,
+      "endMs": 23754,
+      "point": {
+        "x": 720,
+        "y": 551.2,
+        "normX": 0.5,
+        "normY": 0.5512
+      },
+      "id": 10,
+      "durationMs": 445
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 28878,
+      "endMs": 29195,
+      "point": {
+        "x": 720,
+        "y": 284.9,
+        "normX": 0.5,
+        "normY": 0.2849
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28446
+      },
+      "id": 11,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 29625,
+      "endMs": 29945,
+      "point": {
+        "x": 720,
+        "y": 453.6,
+        "normX": 0.5,
+        "normY": 0.4536
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29203
+      },
+      "id": 12,
+      "durationMs": 320
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 30375,
+      "endMs": 30693,
+      "point": {
+        "x": 720,
+        "y": 652.4,
+        "normX": 0.5,
+        "normY": 0.6524
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29952
+      },
+      "id": 13,
+      "durationMs": 318
+    },
+    {
+      "kind": "click",
+      "label": "🍬 Candy",
+      "startMs": 31354,
+      "endMs": 31745,
+      "point": {
+        "x": 721.3,
+        "y": 934.2,
+        "normX": 0.5009,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 677.5,
+        "y": 918.4,
+        "width": 87.7,
+        "height": 31.6,
+        "normX": 0.4705,
+        "normY": 0.9184,
+        "normWidth": 0.0609,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🍬 Candy"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30693
+      },
+      "id": 14,
+      "durationMs": 391
+    },
+    {
+      "kind": "click",
+      "label": "Gumdrop",
+      "startMs": 32375,
+      "endMs": 32768,
+      "point": {
+        "x": 854.6,
+        "y": 975,
+        "normX": 0.5935,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 813.2,
+        "y": 960.2,
+        "width": 82.9,
+        "height": 29.6,
+        "normX": 0.5647,
+        "normY": 0.9602,
+        "normWidth": 0.0576,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Gumdrop"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31746
+      },
+      "id": 15,
+      "durationMs": 393
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 33219,
+      "endMs": 33539,
+      "point": {
+        "x": 720,
+        "y": 417.5,
+        "normX": 0.5,
+        "normY": 0.4175
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32777
+      },
+      "id": 16,
+      "durationMs": 320
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 33994,
+      "endMs": 34311,
+      "point": {
+        "x": 720,
+        "y": 465.7,
+        "normX": 0.5,
+        "normY": 0.4657
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33550
+      },
+      "id": 17,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 34739,
+      "endMs": 35053,
+      "point": {
+        "x": 720,
+        "y": 513.8,
+        "normX": 0.5,
+        "normY": 0.5138
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34320
+      },
+      "id": 18,
+      "durationMs": 314
+    },
+    {
+      "kind": "click",
+      "label": "Red Hot",
+      "startMs": 35699,
+      "endMs": 36094,
+      "point": {
+        "x": 416.9,
+        "y": 975,
+        "normX": 0.2895,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 380.1,
+        "y": 960.2,
+        "width": 73.5,
+        "height": 29.6,
+        "normX": 0.264,
+        "normY": 0.9602,
+        "normWidth": 0.0511,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Red Hot"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35054
+      },
+      "id": 19,
+      "durationMs": 395
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36538,
+      "endMs": 36855,
+      "point": {
+        "x": 698.3,
+        "y": 272.9,
+        "normX": 0.4849,
+        "normY": 0.2729
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36105
+      },
+      "id": 20,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 37275,
+      "endMs": 37591,
+      "point": {
+        "x": 741.7,
+        "y": 272.9,
+        "normX": 0.5151,
+        "normY": 0.2729
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36866
+      },
+      "id": 21,
+      "durationMs": 316
+    },
+    {
+      "kind": "click",
+      "label": "🎀 Icing",
+      "startMs": 38257,
+      "endMs": 38647,
+      "point": {
+        "x": 813.1,
+        "y": 934.2,
+        "normX": 0.5647,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 773.2,
+        "y": 918.4,
+        "width": 79.9,
+        "height": 31.6,
+        "normX": 0.5369,
+        "normY": 0.9184,
+        "normWidth": 0.0555,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🎀 Icing"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37591
+      },
+      "id": 22,
+      "durationMs": 390
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 38655,
+      "endMs": 39113,
+      "point": {
+        "x": 653.7,
+        "y": 357.2,
+        "normX": 0.454,
+        "normY": 0.3572
+      },
+      "id": 23,
+      "durationMs": 458
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-snowman-cookie",
+      "startMs": 40366,
+      "endMs": 40534,
+      "data": {
+        "slug": "01-snowman-cookie",
+        "narrative": "Snow Marshmallow snowman cookie with gumdrop buttons and a piped scarf.",
+        "imageRelPath": "screenshots/01-01-snowman-cookie.png",
+        "index": 1
+      },
+      "id": 24,
+      "durationMs": 168
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 40534,
+      "endMs": 52054,
+      "durationMs": 11520,
+      "data": {
+        "cueIndex": 3,
+        "text": "Save your baking sheet into the Cookie Tin so you can reopen it anytime, or open Share to copy a link that packs your whole tray inside the URL — or export a PNG postcard.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 25
+    },
+    {
+      "kind": "click",
+      "label": "tin-btn",
+      "startMs": 41177,
+      "endMs": 41584,
+      "point": {
+        "x": 1143.3,
+        "y": 22.5,
+        "normX": 0.794,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 1088.9,
+        "y": 7.7,
+        "width": 108.9,
+        "height": 29.6,
+        "normX": 0.7562,
+        "normY": 0.0077,
+        "normWidth": 0.0756,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "tin-btn",
+        "className": "btn",
+        "text": "🎁 Cookie Tin"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40534
+      },
+      "id": 26,
+      "durationMs": 407
+    },
+    {
+      "kind": "click",
+      "label": "tin-save-name",
+      "startMs": 42242,
+      "endMs": 42415,
+      "point": {
+        "x": 647.6,
+        "y": 478.2,
+        "normX": 0.4497,
+        "normY": 0.4782
+      },
+      "box": {
+        "x": 441,
+        "y": 461.2,
+        "width": 413.1,
+        "height": 34,
+        "normX": 0.3063,
+        "normY": 0.4612,
+        "normWidth": 0.2869,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "tin-save-name",
+        "className": "text-input"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41605
+      },
+      "id": 27,
+      "durationMs": 173
+    },
+    {
+      "kind": "type",
+      "label": "tin-save-name",
+      "startMs": 42415,
+      "endMs": 43137,
+      "point": {
+        "x": 647.6,
+        "y": 478.2,
+        "normX": 0.4497,
+        "normY": 0.4782
+      },
+      "box": {
+        "x": 441,
+        "y": 461.2,
+        "width": 413.1,
+        "height": 34,
+        "normX": 0.3063,
+        "normY": 0.4612,
+        "normWidth": 0.2869,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "tin-save-name",
+        "className": "text-input"
+      },
+      "data": {
+        "text": "Frosty Batch"
+      },
+      "id": 28,
+      "durationMs": 722
+    },
+    {
+      "kind": "click",
+      "label": "tin-save-btn",
+      "startMs": 43758,
+      "endMs": 44193,
+      "point": {
+        "x": 930.6,
+        "y": 478.2,
+        "normX": 0.6462,
+        "normY": 0.4782
+      },
+      "box": {
+        "x": 862.1,
+        "y": 461.2,
+        "width": 136.9,
+        "height": 34,
+        "normX": 0.5987,
+        "normY": 0.4612,
+        "normWidth": 0.095,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "id": "tin-save-btn",
+        "className": "btn btn-primary",
+        "text": "Save Current Tray"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43137
+      },
+      "id": 29,
+      "durationMs": 435
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-cookie-tin-gallery",
+      "startMs": 52522,
+      "endMs": 52639,
+      "data": {
+        "slug": "02-cookie-tin-gallery",
+        "narrative": "Airtight Cookie Tin gallery storing saved cookie batches with live thumbnails.",
+        "imageRelPath": "screenshots/02-02-cookie-tin-gallery.png",
+        "index": 2
+      },
+      "id": 30,
+      "durationMs": 117
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 52640,
+      "endMs": 52929,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 31,
+      "durationMs": 289
+    },
+    {
+      "kind": "click",
+      "label": "share-btn",
+      "startMs": 53580,
+      "endMs": 53977,
+      "point": {
+        "x": 1263,
+        "y": 22.5,
+        "normX": 0.8771,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 1203.8,
+        "y": 7.7,
+        "width": 118.5,
+        "height": 29.6,
+        "normX": 0.8359,
+        "normY": 0.0077,
+        "normWidth": 0.0823,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "share-btn",
+        "className": "btn",
+        "text": "📤 Share / PNG"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52929
+      },
+      "id": 32,
+      "durationMs": 397
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 53992,
+      "endMs": 54282,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 33,
+      "durationMs": 290
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 54282,
+      "endMs": 62122,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 4,
+        "text": "Whenever you feel inspired to bake for real, click Recipe to pull up the full ingredients list and microwave directions right inside the studio.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 34
+    },
+    {
+      "kind": "click",
+      "label": "recipe-btn",
+      "startMs": 54893,
+      "endMs": 55285,
+      "point": {
+        "x": 1040.8,
+        "y": 22.5,
+        "normX": 0.7228,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 998.7,
+        "y": 7.7,
+        "width": 84.2,
+        "height": 29.6,
+        "normX": 0.6935,
+        "normY": 0.0077,
+        "normWidth": 0.0585,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "recipe-btn",
+        "className": "btn",
+        "text": "📖 Recipe"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54282
+      },
+      "id": 35,
+      "durationMs": 392
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-recipe-card",
+      "startMs": 62586,
+      "endMs": 62706,
+      "data": {
+        "slug": "03-recipe-card",
+        "narrative": "Built-in Christmas Cornflake Wreaths recipe card with ingredients and directions.",
+        "imageRelPath": "screenshots/03-03-recipe-card.png",
+        "index": 3
+      },
+      "id": 36,
+      "durationMs": 120
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 62706,
+      "endMs": 62996,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 37,
+      "durationMs": 290
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 62996,
+      "endMs": 72836,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 5,
+        "text": "Xmas Cookies also includes Classic Mode for traditional green-and-red wreaths, plus all eight Cognotik themes so the interface looks crisp in light or dark mode.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 38
+    },
+    {
+      "kind": "click",
+      "label": "classic-btn",
+      "startMs": 63607,
+      "endMs": 64001,
+      "point": {
+        "x": 269.4,
+        "y": 22.5,
+        "normX": 0.1871,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 226.9,
+        "y": 7.7,
+        "width": 85.1,
+        "height": 29.6,
+        "normX": 0.1576,
+        "normY": 0.0077,
+        "normWidth": 0.0591,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "classic-btn",
+        "className": "btn",
+        "text": "🎄 Classic"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 62996
+      },
+      "id": 39,
+      "durationMs": 394
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-theme-showcase",
+      "startMs": 73306,
+      "endMs": 73461,
+      "data": {
+        "slug": "04-theme-showcase",
+        "narrative": "Studio in Synthwave theme with Classic Mode active while food colors stay crisp.",
+        "imageRelPath": "screenshots/04-04-theme-showcase.png",
+        "index": 4
+      },
+      "id": 40,
+      "durationMs": 155
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 73553,
+      "endMs": 79953,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 6,
+        "text": "Grab a spoon, shape your favorite holiday cookies, and share your baking sheet with friends. Thanks for watching!",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 41
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Xmas Cookies",
+      "startMs": 80420,
+      "endMs": 84293,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Xmas Cookies",
+        "repoUrl": "https://games.cognotik.com/games/xmas-cookies/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 42,
+      "durationMs": 3873
+    }
+  ]
+}

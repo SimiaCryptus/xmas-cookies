@@ -1,0 +1,1259 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-candy-pantry-and-shapes",
+  "title": "Episode 2 — Trees, Monograms & Candy Pantry",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:52:31.971Z",
+  "clockOriginEpochMs": 1796982681447,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 64480,
+    "rawVideoDurationMs": 63960
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2465,
+      "durationMs": 2463,
+      "label": "Trees, Monograms & Candy Pantry"
+    },
+    "gameplay": {
+      "startMs": 2465,
+      "endMs": 60187,
+      "durationMs": 57722,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 60187,
+      "endMs": 64054,
+      "durationMs": 3867,
+      "label": "Explore Xmas Cookies"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Build a Christmas tree, decorate with candies, and trace a monogram",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 64056,
+        "durationMs": 64091
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Trees, Monograms & Candy Pantry",
+      "startMs": 2,
+      "endMs": 2465,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Trees, Monograms & Candy Pantry",
+        "subtitle": "Multi-color dough tints, M&M's, sprinkles, peppermints, and A–Z letter stencils.",
+        "commands": [
+          "Tree Guide",
+          "M&M's & Sprinkles",
+          "Monogram A–Z",
+          "Undo / Scrape"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2463
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2610,
+      "endMs": 10610,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 1,
+        "text": "Cornflake cookies can be any shape you imagine — trees, stars, snowmen, candy canes, or even monogram letters.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11067,
+      "endMs": 19547,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's pick the Christmas Tree stencil, switch to Pine Forest green, and scoop out three lush evergreen tiers with a warm Hot Cocoa trunk.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "select",
+      "label": "stencil-select",
+      "startMs": 11068,
+      "endMs": 12127,
+      "point": {
+        "x": 516.6,
+        "y": 22.5,
+        "normX": 0.3588,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 448.1,
+        "y": 7.7,
+        "width": 137,
+        "height": 29.6,
+        "normX": 0.3112,
+        "normY": 0.0077,
+        "normWidth": 0.0951,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "select",
+        "id": "stencil-select",
+        "className": "select-ctrl",
+        "ariaLabel": "Wax-paper tracing guide",
+        "text": "Blank Tray Classic Wreath 6-Wreath Batch Christmas Tree Holiday Star Candy Cane "
+      },
+      "data": {
+        "value": "tree"
+      },
+      "id": 4,
+      "durationMs": 1059
+    },
+    {
+      "kind": "click",
+      "label": "Pine Forest",
+      "startMs": 12783,
+      "endMs": 13174,
+      "point": {
+        "x": 698.9,
+        "y": 975,
+        "normX": 0.4853,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 685.9,
+        "y": 962,
+        "width": 26,
+        "height": 26,
+        "normX": 0.4763,
+        "normY": 0.962,
+        "normWidth": 0.0181,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "swatch-btn",
+        "ariaLabel": "Pine Forest"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12127
+      },
+      "id": 5,
+      "durationMs": 391
+    },
+    {
+      "kind": "click",
+      "label": "L",
+      "startMs": 13806,
+      "endMs": 14202,
+      "point": {
+        "x": 630.2,
+        "y": 975,
+        "normX": 0.4376,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 615.5,
+        "y": 960.2,
+        "width": 29.4,
+        "height": 29.6,
+        "normX": 0.4275,
+        "normY": 0.9602,
+        "normWidth": 0.0204,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "L"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13174
+      },
+      "id": 6,
+      "durationMs": 396
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 14211,
+      "endMs": 14653,
+      "point": {
+        "x": 720,
+        "y": 230.7,
+        "normX": 0.5,
+        "normY": 0.2307
+      },
+      "id": 7,
+      "durationMs": 442
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 15232,
+      "endMs": 15670,
+      "point": {
+        "x": 720,
+        "y": 363.2,
+        "normX": 0.5,
+        "normY": 0.3632
+      },
+      "id": 8,
+      "durationMs": 438
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 16449,
+      "endMs": 16886,
+      "point": {
+        "x": 720,
+        "y": 525.9,
+        "normX": 0.5,
+        "normY": 0.5259
+      },
+      "id": 9,
+      "durationMs": 437
+    },
+    {
+      "kind": "click",
+      "label": "Hot Cocoa",
+      "startMs": 18488,
+      "endMs": 18877,
+      "point": {
+        "x": 822.9,
+        "y": 975,
+        "normX": 0.5715,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 809.9,
+        "y": 962,
+        "width": 26,
+        "height": 26,
+        "normX": 0.5624,
+        "normY": 0.962,
+        "normWidth": 0.0181,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "swatch-btn",
+        "ariaLabel": "Hot Cocoa"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17882
+      },
+      "id": 10,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "M",
+      "startMs": 19527,
+      "endMs": 19914,
+      "point": {
+        "x": 593.4,
+        "y": 975,
+        "normX": 0.4121,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 576.3,
+        "y": 960.2,
+        "width": 34.3,
+        "height": 29.6,
+        "normX": 0.4002,
+        "normY": 0.9602,
+        "normWidth": 0.0238,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "M"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18878
+      },
+      "id": 11,
+      "durationMs": 387
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 19923,
+      "endMs": 20386,
+      "point": {
+        "x": 701.9,
+        "y": 718.7,
+        "normX": 0.4874,
+        "normY": 0.7187
+      },
+      "id": 12,
+      "durationMs": 463
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-tree-stencil",
+      "startMs": 21258,
+      "endMs": 21412,
+      "data": {
+        "slug": "01-tree-stencil",
+        "narrative": "Layered Pine Forest cornflake tree with a Hot Cocoa trunk.",
+        "imageRelPath": "screenshots/01-01-tree-stencil.png",
+        "index": 1
+      },
+      "id": 13,
+      "durationMs": 154
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21413,
+      "endMs": 30693,
+      "durationMs": 9280,
+      "data": {
+        "cueIndex": 3,
+        "text": "Open the Candy pantry to decorate with festive M and M ornaments, scatter holiday sprinkles across the branches, and add peppermint swirls and sugar pearls.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "🍬 Candy",
+      "startMs": 22050,
+      "endMs": 22438,
+      "point": {
+        "x": 721.3,
+        "y": 934.2,
+        "normX": 0.5009,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 677.5,
+        "y": 918.4,
+        "width": 87.7,
+        "height": 31.6,
+        "normX": 0.4705,
+        "normY": 0.9184,
+        "normWidth": 0.0609,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🍬 Candy"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21413
+      },
+      "id": 15,
+      "durationMs": 388
+    },
+    {
+      "kind": "click",
+      "label": "M&M",
+      "startMs": 23070,
+      "endMs": 23460,
+      "point": {
+        "x": 576.6,
+        "y": 975,
+        "normX": 0.4004,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 548.5,
+        "y": 960.2,
+        "width": 56.3,
+        "height": 29.6,
+        "normX": 0.3809,
+        "normY": 0.9602,
+        "normWidth": 0.0391,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "M&M"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22439
+      },
+      "id": 16,
+      "durationMs": 390
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 23908,
+      "endMs": 24226,
+      "point": {
+        "x": 720,
+        "y": 272.9,
+        "normX": 0.5,
+        "normY": 0.2729
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23468
+      },
+      "id": 17,
+      "durationMs": 318
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24671,
+      "endMs": 24990,
+      "point": {
+        "x": 665.8,
+        "y": 411.4,
+        "normX": 0.4623,
+        "normY": 0.4114
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24233
+      },
+      "id": 18,
+      "durationMs": 319
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 25434,
+      "endMs": 25753,
+      "point": {
+        "x": 774.2,
+        "y": 435.5,
+        "normX": 0.5377,
+        "normY": 0.4355
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24998
+      },
+      "id": 19,
+      "durationMs": 319
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 26209,
+      "endMs": 26523,
+      "point": {
+        "x": 611.6,
+        "y": 592.2,
+        "normX": 0.4247,
+        "normY": 0.5922
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25765
+      },
+      "id": 20,
+      "durationMs": 314
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 26946,
+      "endMs": 27259,
+      "point": {
+        "x": 720,
+        "y": 616.3,
+        "normX": 0.5,
+        "normY": 0.6163
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26531
+      },
+      "id": 21,
+      "durationMs": 313
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 27703,
+      "endMs": 28017,
+      "point": {
+        "x": 834.5,
+        "y": 598.2,
+        "normX": 0.5795,
+        "normY": 0.5982
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27266
+      },
+      "id": 22,
+      "durationMs": 314
+    },
+    {
+      "kind": "click",
+      "label": "Jimmies",
+      "startMs": 28676,
+      "endMs": 29069,
+      "point": {
+        "x": 525.9,
+        "y": 975,
+        "normX": 0.3652,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 488.9,
+        "y": 960.2,
+        "width": 73.9,
+        "height": 29.6,
+        "normX": 0.3395,
+        "normY": 0.9602,
+        "normWidth": 0.0513,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Jimmies"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28018
+      },
+      "id": 23,
+      "durationMs": 393
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 29078,
+      "endMs": 29518,
+      "point": {
+        "x": 659.8,
+        "y": 327.1,
+        "normX": 0.4582,
+        "normY": 0.3271
+      },
+      "id": 24,
+      "durationMs": 440
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 29924,
+      "endMs": 30374,
+      "point": {
+        "x": 599.5,
+        "y": 489.8,
+        "normX": 0.4163,
+        "normY": 0.4898
+      },
+      "id": 25,
+      "durationMs": 450
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 30864,
+      "endMs": 31308,
+      "point": {
+        "x": 545.3,
+        "y": 652.4,
+        "normX": 0.3787,
+        "normY": 0.6524
+      },
+      "id": 26,
+      "durationMs": 444
+    },
+    {
+      "kind": "click",
+      "label": "Mint",
+      "startMs": 32376,
+      "endMs": 32763,
+      "point": {
+        "x": 668.9,
+        "y": 975,
+        "normX": 0.4645,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 642.7,
+        "y": 960.2,
+        "width": 52.4,
+        "height": 29.6,
+        "normX": 0.4463,
+        "normY": 0.9602,
+        "normWidth": 0.0364,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Mint"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31719
+      },
+      "id": 27,
+      "durationMs": 387
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 33208,
+      "endMs": 33531,
+      "point": {
+        "x": 720,
+        "y": 212.6,
+        "normX": 0.5,
+        "normY": 0.2126
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32771
+      },
+      "id": 28,
+      "durationMs": 323
+    },
+    {
+      "kind": "click",
+      "label": "Pearls",
+      "startMs": 34210,
+      "endMs": 34603,
+      "point": {
+        "x": 719.7,
+        "y": 975,
+        "normX": 0.4998,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 688.7,
+        "y": 960.2,
+        "width": 62,
+        "height": 29.6,
+        "normX": 0.4783,
+        "normY": 0.9602,
+        "normWidth": 0.0431,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Pearls"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33531
+      },
+      "id": 29,
+      "durationMs": 393
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 34613,
+      "endMs": 35056,
+      "point": {
+        "x": 683.9,
+        "y": 387.3,
+        "normX": 0.4749,
+        "normY": 0.3873
+      },
+      "id": 30,
+      "durationMs": 443
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-decorated-tree",
+      "startMs": 35555,
+      "endMs": 35714,
+      "data": {
+        "slug": "02-decorated-tree",
+        "narrative": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls.",
+        "imageRelPath": "screenshots/02-02-decorated-tree.png",
+        "index": 2
+      },
+      "id": 31,
+      "durationMs": 159
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35714,
+      "endMs": 44114,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 4,
+        "text": "Want personalized holiday cookies? Choose the Monogram Letter guide, type any letter from A to Z, and trace it in Golden Honey cornflakes.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 32
+    },
+    {
+      "kind": "click",
+      "label": "clear-btn",
+      "startMs": 36379,
+      "endMs": 36773,
+      "point": {
+        "x": 1400.2,
+        "y": 22.5,
+        "normX": 0.9723,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 1372.3,
+        "y": 7.7,
+        "width": 55.7,
+        "height": 29.6,
+        "normX": 0.953,
+        "normY": 0.0077,
+        "normWidth": 0.0387,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "clear-btn",
+        "className": "btn btn-danger",
+        "text": "Clear"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35714
+      },
+      "id": 33,
+      "durationMs": 394
+    },
+    {
+      "kind": "select",
+      "label": "stencil-select",
+      "startMs": 36773,
+      "endMs": 37845,
+      "point": {
+        "x": 516.6,
+        "y": 22.5,
+        "normX": 0.3588,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 448.1,
+        "y": 7.7,
+        "width": 137,
+        "height": 29.6,
+        "normX": 0.3112,
+        "normY": 0.0077,
+        "normWidth": 0.0951,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "select",
+        "id": "stencil-select",
+        "className": "select-ctrl",
+        "ariaLabel": "Wax-paper tracing guide",
+        "text": "Blank Tray Classic Wreath 6-Wreath Batch Christmas Tree Holiday Star Candy Cane "
+      },
+      "data": {
+        "value": "letter"
+      },
+      "id": 34,
+      "durationMs": 1072
+    },
+    {
+      "kind": "click",
+      "label": "letter-input",
+      "startMs": 38469,
+      "endMs": 38637,
+      "point": {
+        "x": 612.1,
+        "y": 22.5,
+        "normX": 0.4251,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 591.1,
+        "y": 8.5,
+        "width": 42,
+        "height": 28,
+        "normX": 0.4105,
+        "normY": 0.0085,
+        "normWidth": 0.0292,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "input",
+        "id": "letter-input",
+        "className": "letter-input",
+        "ariaLabel": "Monogram letter"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37867
+      },
+      "id": 35,
+      "durationMs": 168
+    },
+    {
+      "kind": "type",
+      "label": "letter-input",
+      "startMs": 38637,
+      "endMs": 39009,
+      "point": {
+        "x": 612.1,
+        "y": 22.5,
+        "normX": 0.4251,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 591.1,
+        "y": 8.5,
+        "width": 42,
+        "height": 28,
+        "normX": 0.4105,
+        "normY": 0.0085,
+        "normWidth": 0.0292,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "input",
+        "id": "letter-input",
+        "className": "letter-input",
+        "ariaLabel": "Monogram letter"
+      },
+      "data": {
+        "text": "S"
+      },
+      "id": 36,
+      "durationMs": 372
+    },
+    {
+      "kind": "click",
+      "label": "🥄 Scoop",
+      "startMs": 39679,
+      "endMs": 40068,
+      "point": {
+        "x": 531.1,
+        "y": 934.2,
+        "normX": 0.3688,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 488.3,
+        "y": 918.4,
+        "width": 85.6,
+        "height": 31.6,
+        "normX": 0.3391,
+        "normY": 0.9184,
+        "normWidth": 0.0594,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🥄 Scoop"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39009
+      },
+      "id": 37,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "Golden Honey",
+      "startMs": 40708,
+      "endMs": 41097,
+      "point": {
+        "x": 791.9,
+        "y": 975,
+        "normX": 0.5499,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 778.9,
+        "y": 962,
+        "width": 26,
+        "height": 26,
+        "normX": 0.5409,
+        "normY": 0.962,
+        "normWidth": 0.0181,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "swatch-btn",
+        "ariaLabel": "Golden Honey"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40068
+      },
+      "id": 38,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "L",
+      "startMs": 41724,
+      "endMs": 42112,
+      "point": {
+        "x": 630.2,
+        "y": 975,
+        "normX": 0.4376,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 615.5,
+        "y": 960.2,
+        "width": 29.4,
+        "height": 29.6,
+        "normX": 0.4275,
+        "normY": 0.9602,
+        "normWidth": 0.0204,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "L"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41097
+      },
+      "id": 39,
+      "durationMs": 388
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 42123,
+      "endMs": 42572,
+      "point": {
+        "x": 840.5,
+        "y": 315,
+        "normX": 0.5837,
+        "normY": 0.315
+      },
+      "id": 40,
+      "durationMs": 449
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-monogram-letter",
+      "startMs": 44574,
+      "endMs": 44717,
+      "data": {
+        "slug": "03-monogram-letter",
+        "narrative": "Golden Honey monogram 'S' cookie traced over the under-paper letter guide.",
+        "imageRelPath": "screenshots/03-03-monogram-letter.png",
+        "index": 3
+      },
+      "id": 41,
+      "durationMs": 143
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44717,
+      "endMs": 52237,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 5,
+        "text": "Undo, Redo, and the Scrape spatula make it effortless to tidy edges or lift stray candies without starting over.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 42
+    },
+    {
+      "kind": "click",
+      "label": "🍬 Candy",
+      "startMs": 45360,
+      "endMs": 45751,
+      "point": {
+        "x": 721.3,
+        "y": 934.2,
+        "normX": 0.5009,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 677.5,
+        "y": 918.4,
+        "width": 87.7,
+        "height": 31.6,
+        "normX": 0.4705,
+        "normY": 0.9184,
+        "normWidth": 0.0609,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🍬 Candy"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44717
+      },
+      "id": 43,
+      "durationMs": 391
+    },
+    {
+      "kind": "click",
+      "label": "Gumdrop",
+      "startMs": 46388,
+      "endMs": 46782,
+      "point": {
+        "x": 741.5,
+        "y": 975,
+        "normX": 0.515,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 700.1,
+        "y": 960.2,
+        "width": 82.9,
+        "height": 29.6,
+        "normX": 0.4862,
+        "normY": 0.9602,
+        "normWidth": 0.0576,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "Gumdrop"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45751
+      },
+      "id": 44,
+      "durationMs": 394
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 47231,
+      "endMs": 47549,
+      "point": {
+        "x": 720,
+        "y": 260.8,
+        "normX": 0.5,
+        "normY": 0.2608
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46794
+      },
+      "id": 45,
+      "durationMs": 318
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 47978,
+      "endMs": 48291,
+      "point": {
+        "x": 720,
+        "y": 471.7,
+        "normX": 0.5,
+        "normY": 0.4717
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47561
+      },
+      "id": 46,
+      "durationMs": 313
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 48704,
+      "endMs": 49021,
+      "point": {
+        "x": 720,
+        "y": 700.6,
+        "normX": 0.5,
+        "normY": 0.7006
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48297
+      },
+      "id": 47,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "undo-btn",
+      "startMs": 49702,
+      "endMs": 50093,
+      "point": {
+        "x": 773,
+        "y": 22.5,
+        "normX": 0.5368,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 737,
+        "y": 7.7,
+        "width": 72,
+        "height": 29.6,
+        "normX": 0.5118,
+        "normY": 0.0077,
+        "normWidth": 0.05,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "undo-btn",
+        "className": "btn",
+        "text": "↩ Undo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49021
+      },
+      "id": 48,
+      "durationMs": 391
+    },
+    {
+      "kind": "click",
+      "label": "redo-btn",
+      "startMs": 50739,
+      "endMs": 51132,
+      "point": {
+        "x": 850,
+        "y": 22.5,
+        "normX": 0.5903,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 815,
+        "y": 7.7,
+        "width": 69.9,
+        "height": 29.6,
+        "normX": 0.566,
+        "normY": 0.0077,
+        "normWidth": 0.0486,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "redo-btn",
+        "className": "btn",
+        "text": "↪ Redo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 50093
+      },
+      "id": 49,
+      "durationMs": 393
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-candy-pantry-detail",
+      "startMs": 52697,
+      "endMs": 52845,
+      "data": {
+        "slug": "04-candy-pantry-detail",
+        "narrative": "Monogram cookie accented with sugar-dusted holiday gumdrops.",
+        "imageRelPath": "screenshots/04-04-candy-pantry-detail.png",
+        "index": 4
+      },
+      "id": 50,
+      "durationMs": 148
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 52845,
+      "endMs": 59725,
+      "durationMs": 6880,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every color and candy is always at your fingertips — next, let's step into Kitchen Prep and Holiday Orders.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 51
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Xmas Cookies",
+      "startMs": 60187,
+      "endMs": 64054,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Xmas Cookies",
+        "repoUrl": "https://games.cognotik.com/games/xmas-cookies/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 52,
+      "durationMs": 3867
+    }
+  ]
+}

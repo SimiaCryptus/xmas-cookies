@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-kitchen-prep-and-orders",
+  "title": "Episode 3 — Kitchen Prep & Holiday Orders",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:53:50.127Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 71.56,
+    "cueCount": 7
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Play interactive Kitchen Prep and complete a 3-star Holiday Order",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Kitchen Prep Step 1: Unrolling waxed paper onto the baking sheet.",
+          "imageRelPath": "screenshots/01-01-prep-wax-paper.png",
+          "alt": "Kitchen Prep Step 1: Unrolling waxed paper onto the baking sheet."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Kitchen Prep Step 3: Folding crispy cornflakes into tinted marshmallow glaze.",
+          "imageRelPath": "screenshots/02-02-prep-melt-and-coat.png",
+          "alt": "Kitchen Prep Step 3: Folding crispy cornflakes into tinted marshmallow glaze."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Holiday Orders mode displaying Grandma Clara's Classic Cornflake Wreath ticket.",
+          "imageRelPath": "screenshots/03-03-holiday-order-ticket.png",
+          "alt": "Holiday Orders mode displaying Grandma Clara's Classic Cornflake Wreath ticket."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles.",
+          "imageRelPath": "screenshots/04-04-three-star-order.png",
+          "alt": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles."
+        }
+      ],
+      "durationMs": 71133
+    }
+  ]
+}

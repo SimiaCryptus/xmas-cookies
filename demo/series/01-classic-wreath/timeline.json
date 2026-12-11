@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-classic-wreath",
+  "title": "Episode 1 — Classic Cornflake Wreaths",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:51:21.360Z",
+  "clockOriginEpochMs": 1796982608766,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 66480,
+    "rawVideoDurationMs": 65960
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2540,
+      "durationMs": 2531,
+      "label": "Classic Cornflake Wreaths"
+    },
+    "gameplay": {
+      "startMs": 2540,
+      "endMs": 62118,
+      "durationMs": 59578,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 62118,
+      "endMs": 65993,
+      "durationMs": 3875,
+      "label": "Explore Xmas Cookies"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Scoop, sculpt, decorate, and set a classic wreath",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 65996,
+        "durationMs": 66039
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Classic Cornflake Wreaths",
+      "startMs": 9,
+      "endMs": 2540,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Classic Cornflake Wreaths",
+        "subtitle": "Scoop glossy cornflakes, hollow the wreath, add red hots, and cool to set.",
+        "commands": [
+          "Scoop (1)",
+          "Sculpt (2)",
+          "Candy (3)",
+          "Cool & Set (C)"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2531
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2816,
+      "endMs": 11936,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Xmas Cookies — a cozy holiday cookie studio where you scoop, sculpt, and decorate marshmallow cornflake cookies right on waxed paper.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-opening-tray",
+      "startMs": 12406,
+      "endMs": 12535,
+      "data": {
+        "slug": "01-opening-tray",
+        "narrative": "Fresh waxed-paper baking sheet with the Classic Wreath guide.",
+        "imageRelPath": "screenshots/01-01-opening-tray.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 129
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12535,
+      "endMs": 21895,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 2,
+        "text": "Drag with the Scoop tool to lay down glossy holly-green cornflake clusters. Every stroke builds textured, overlapping flakes instead of flat paint.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "L",
+      "startMs": 13227,
+      "endMs": 13623,
+      "point": {
+        "x": 630.2,
+        "y": 975,
+        "normX": 0.4376,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 615.5,
+        "y": 960.2,
+        "width": 29.4,
+        "height": 29.6,
+        "normX": 0.4275,
+        "normY": 0.9602,
+        "normWidth": 0.0204,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn",
+        "text": "L"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12536
+      },
+      "id": 5,
+      "durationMs": 396
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 13632,
+      "endMs": 14081,
+      "point": {
+        "x": 720,
+        "y": 290.9,
+        "normX": 0.5,
+        "normY": 0.2909
+      },
+      "id": 6,
+      "durationMs": 449
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-holly-wreath-dough",
+      "startMs": 22360,
+      "endMs": 22512,
+      "data": {
+        "slug": "02-holly-wreath-dough",
+        "narrative": "Holly-green marshmallow cornflakes scooped around the wreath.",
+        "imageRelPath": "screenshots/02-02-holly-wreath-dough.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 152
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22512,
+      "endMs": 30592,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switch to the Sculpt tool — lightly greased fingers — to poke and hollow out the center of your wreath, keeping the edges round and inviting.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "✋ Sculpt",
+      "startMs": 23166,
+      "endMs": 23563,
+      "point": {
+        "x": 625.7,
+        "y": 934.2,
+        "normX": 0.4345,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 581.9,
+        "y": 918.4,
+        "width": 87.6,
+        "height": 31.6,
+        "normX": 0.4041,
+        "normY": 0.9184,
+        "normWidth": 0.0608,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "✋ Sculpt"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22512
+      },
+      "id": 9,
+      "durationMs": 397
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24022,
+      "endMs": 24343,
+      "point": {
+        "x": 720,
+        "y": 477.7,
+        "normX": 0.5,
+        "normY": 0.4777
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23583
+      },
+      "id": 10,
+      "durationMs": 321
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24786,
+      "endMs": 25104,
+      "point": {
+        "x": 720,
+        "y": 477.7,
+        "normX": 0.5,
+        "normY": 0.4777
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24351
+      },
+      "id": 11,
+      "durationMs": 318
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31051,
+      "endMs": 39851,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 4,
+        "text": "Now pick Cinnamon Red Hots from the Candy tray for a classic three-berry holly cluster, then pipe a glossy red royal icing bow underneath.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "🍬 Candy",
+      "startMs": 31693,
+      "endMs": 32107,
+      "point": {
+        "x": 721.3,
+        "y": 934.2,
+        "normX": 0.5009,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 677.5,
+        "y": 918.4,
+        "width": 87.7,
+        "height": 31.6,
+        "normX": 0.4705,
+        "normY": 0.9184,
+        "normWidth": 0.0609,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🍬 Candy"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31052
+      },
+      "id": 13,
+      "durationMs": 414
+    },
+    {
+      "kind": "click",
+      "label": "Red Hot",
+      "startMs": 32759,
+      "endMs": 33150,
+      "point": {
+        "x": 506.7,
+        "y": 975,
+        "normX": 0.3519,
+        "normY": 0.975
+      },
+      "box": {
+        "x": 470,
+        "y": 960.2,
+        "width": 73.5,
+        "height": 29.6,
+        "normX": 0.3264,
+        "normY": 0.9602,
+        "normWidth": 0.0511,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip-btn active",
+        "text": "Red Hot"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32107
+      },
+      "id": 14,
+      "durationMs": 391
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 33600,
+      "endMs": 33918,
+      "point": {
+        "x": 720,
+        "y": 290.9,
+        "normX": 0.5,
+        "normY": 0.2909
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33163
+      },
+      "id": 15,
+      "durationMs": 318
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 34349,
+      "endMs": 34666,
+      "point": {
+        "x": 703.1,
+        "y": 301.8,
+        "normX": 0.4883,
+        "normY": 0.3018
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33930
+      },
+      "id": 16,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35120,
+      "endMs": 35435,
+      "point": {
+        "x": 736.9,
+        "y": 301.8,
+        "normX": 0.5117,
+        "normY": 0.3018
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34684
+      },
+      "id": 17,
+      "durationMs": 315
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35868,
+      "endMs": 36184,
+      "point": {
+        "x": 898.3,
+        "y": 477.7,
+        "normX": 0.6238,
+        "normY": 0.4777
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35444
+      },
+      "id": 18,
+      "durationMs": 316
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36617,
+      "endMs": 36930,
+      "point": {
+        "x": 888.7,
+        "y": 460.8,
+        "normX": 0.6171,
+        "normY": 0.4608
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36195
+      },
+      "id": 19,
+      "durationMs": 313
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 37367,
+      "endMs": 37681,
+      "point": {
+        "x": 888.7,
+        "y": 494.6,
+        "normX": 0.6171,
+        "normY": 0.4946
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36942
+      },
+      "id": 20,
+      "durationMs": 314
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 38121,
+      "endMs": 38442,
+      "point": {
+        "x": 541.7,
+        "y": 477.7,
+        "normX": 0.3762,
+        "normY": 0.4777
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37696
+      },
+      "id": 21,
+      "durationMs": 321
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 38887,
+      "endMs": 39206,
+      "point": {
+        "x": 551.3,
+        "y": 460.8,
+        "normX": 0.3829,
+        "normY": 0.4608
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38452
+      },
+      "id": 22,
+      "durationMs": 319
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 39636,
+      "endMs": 39953,
+      "point": {
+        "x": 551.3,
+        "y": 494.6,
+        "normX": 0.3829,
+        "normY": 0.4946
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39214
+      },
+      "id": 23,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "🎀 Icing",
+      "startMs": 40624,
+      "endMs": 41014,
+      "point": {
+        "x": 813.1,
+        "y": 934.2,
+        "normX": 0.5647,
+        "normY": 0.9342
+      },
+      "box": {
+        "x": 773.2,
+        "y": 918.4,
+        "width": 79.9,
+        "height": 31.6,
+        "normX": 0.5369,
+        "normY": 0.9184,
+        "normWidth": 0.0555,
+        "normHeight": 0.0316
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn tool-btn",
+        "text": "🎀 Icing"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39954
+      },
+      "id": 24,
+      "durationMs": 390
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 41029,
+      "endMs": 41469,
+      "point": {
+        "x": 720,
+        "y": 664.5,
+        "normX": 0.5,
+        "normY": 0.6645
+      },
+      "id": 25,
+      "durationMs": 440
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 43346,
+      "endMs": 43792,
+      "point": {
+        "x": 715.2,
+        "y": 668.1,
+        "normX": 0.4967,
+        "normY": 0.6681
+      },
+      "id": 26,
+      "durationMs": 446
+    },
+    {
+      "kind": "hover",
+      "label": "hover",
+      "startMs": 44189,
+      "endMs": 44612,
+      "point": {
+        "x": 724.8,
+        "y": 668.1,
+        "normX": 0.5033,
+        "normY": 0.6681
+      },
+      "id": 27,
+      "durationMs": 423
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-red-hots-and-bow",
+      "startMs": 45008,
+      "endMs": 45154,
+      "data": {
+        "slug": "03-red-hots-and-bow",
+        "narrative": "Cinnamon red hot berry clusters and a piped royal icing bow.",
+        "imageRelPath": "screenshots/03-03-red-hots-and-bow.png",
+        "index": 3
+      },
+      "id": 28,
+      "durationMs": 146
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45154,
+      "endMs": 53314,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 5,
+        "text": "When your baking sheet looks delicious, click Cool and Set to fast-forward the fifteen-minute chill and lock every candy into the glaze.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 29
+    },
+    {
+      "kind": "click",
+      "label": "cool-btn",
+      "startMs": 45804,
+      "endMs": 46197,
+      "point": {
+        "x": 941.8,
+        "y": 22.5,
+        "normX": 0.654,
+        "normY": 0.0225
+      },
+      "box": {
+        "x": 891,
+        "y": 7.7,
+        "width": 101.7,
+        "height": 29.6,
+        "normX": 0.6187,
+        "normY": 0.0077,
+        "normWidth": 0.0706,
+        "normHeight": 0.0296
+      },
+      "target": {
+        "tag": "button",
+        "id": "cool-btn",
+        "className": "btn btn-primary",
+        "text": "❄ Cool & Set"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45154
+      },
+      "id": 30,
+      "durationMs": 393
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-cooled-and-set",
+      "startMs": 53790,
+      "endMs": 53969,
+      "data": {
+        "slug": "04-cooled-and-set",
+        "narrative": "Cooled and set wreath ready for the Cookie Tin.",
+        "imageRelPath": "screenshots/04-04-cooled-and-set.png",
+        "index": 4
+      },
+      "id": 31,
+      "durationMs": 179
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 53969,
+      "endMs": 61649,
+      "durationMs": 7680,
+      "data": {
+        "cueIndex": 6,
+        "text": "That is a classic Christmas cornflake wreath — up next, we explore trees, monograms, and the full candy pantry.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 32
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Xmas Cookies",
+      "startMs": 62118,
+      "endMs": 65993,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Xmas Cookies",
+        "repoUrl": "https://games.cognotik.com/games/xmas-cookies/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 33,
+      "durationMs": 3875
+    }
+  ]
+}

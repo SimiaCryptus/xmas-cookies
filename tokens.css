@@ -1,0 +1,154 @@
+/* Point-CAD theme — 15 colours, themes: mainMenu, newGame, hardcoreMode, synthwave, hydroZone, jungleBiome, questLog, powerUp */
+:root {
+  --color-canvas: oklch(20.911% 0.01467 266.87);
+  --color-brand: oklch(79.071% 0.16875 152.53);
+  --color-surface-1: oklch(24.911% 0.01467 266.87);
+  --color-surface-2: oklch(28.911% 0.01467 266.87);
+  --color-text: oklch(94% 0.01 255);
+  --color-text-muted: oklch(74% 0.01 255);
+  --color-border: oklch(54% 0.01 255);
+  --color-brand-hover: oklch(73.071% 0.16875 152.53);
+  --color-accent: oklch(76% 0.13 302.53);
+  --color-on-brand: oklch(16% 0.015 152.53);
+  --color-on-accent: oklch(16% 0.015 302.53);
+  --color-link: oklch(78% 0.13 152.53);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="mainMenu"] {
+  --color-canvas: oklch(20.911% 0.01467 266.87);
+  --color-brand: oklch(79.071% 0.16875 152.53);
+  --color-surface-1: oklch(24.911% 0.01467 266.87);
+  --color-surface-2: oklch(28.911% 0.01467 266.87);
+  --color-text: oklch(94% 0.01 255);
+  --color-text-muted: oklch(74% 0.01 255);
+  --color-border: oklch(54% 0.01 255);
+  --color-brand-hover: oklch(73.071% 0.16875 152.53);
+  --color-accent: oklch(76% 0.13 302.53);
+  --color-on-brand: oklch(16% 0.015 152.53);
+  --color-on-accent: oklch(16% 0.015 302.53);
+  --color-link: oklch(78% 0.13 152.53);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="newGame"] {
+  --color-canvas: oklch(97.03% 0.00697 88.64);
+  --color-brand: oklch(52.44% 0.12608 151.55);
+  --color-surface-1: oklch(94.03% 0.00697 88.64);
+  --color-surface-2: oklch(91.03% 0.00697 88.64);
+  --color-text: oklch(20% 0.01 255);
+  --color-text-muted: oklch(42% 0.01 255);
+  --color-border: oklch(54% 0.01 255);
+  --color-brand-hover: oklch(46.461% 0.12413 151.55);
+  --color-accent: oklch(45% 0.13 301.55);
+  --color-on-brand: oklch(98% 0.015 151.55);
+  --color-on-accent: oklch(97.784% 0.01245 301.55);
+  --color-link: oklch(44.219% 0.1212 151.55);
+  --color-success: oklch(46.128% 0.13544 148);
+  --color-warning: oklch(46.427% 0.11161 74);
+  --color-danger: oklch(46% 0.16 25);
+}
+[data-theme="hardcoreMode"] {
+  --color-canvas: oklch(0% 0 0);
+  --color-brand: oklch(87.177% 0.25472 147.64);
+  --color-surface-1: oklch(14% 0 0);
+  --color-surface-2: oklch(22% 0 0);
+  --color-text: oklch(99% 0 0);
+  --color-text-muted: oklch(84% 0 0);
+  --color-border: oklch(70% 0 0);
+  --color-brand-hover: oklch(81.365% 0.23846 147.64);
+  --color-accent: oklch(76% 0.13 297.64);
+  --color-on-brand: oklch(12% 0.015 147.64);
+  --color-on-accent: oklch(12% 0.015 297.64);
+  --color-link: oklch(78% 0.13 147.64);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="synthwave"] {
+  --color-canvas: oklch(15.904% 0.02569 275.87);
+  --color-brand: oklch(88.434% 0.19195 162.7);
+  --color-surface-1: oklch(19.904% 0.02569 275.87);
+  --color-surface-2: oklch(23.904% 0.02569 275.87);
+  --color-text: oklch(94% 0.02 260);
+  --color-text-muted: oklch(74% 0.02 260);
+  --color-border: oklch(54% 0.02 260);
+  --color-brand-hover: oklch(82.543% 0.17944 162.7);
+  --color-accent: oklch(76% 0.13 337.7);
+  --color-on-brand: oklch(16% 0.015 162.7);
+  --color-on-accent: oklch(16% 0.015 337.7);
+  --color-link: oklch(78% 0.13 162.7);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="hydroZone"] {
+  --color-canvas: oklch(22.134% 0.03151 249.42);
+  --color-brand: oklch(80.786% 0.12887 225.5);
+  --color-surface-1: oklch(26.134% 0.03151 249.42);
+  --color-surface-2: oklch(30.134% 0.03151 249.42);
+  --color-text: oklch(94% 0.015 225);
+  --color-text-muted: oklch(74% 0.015 225);
+  --color-border: oklch(54% 0.015 225);
+  --color-brand-hover: oklch(74.786% 0.12887 225.5);
+  --color-accent: oklch(76% 0.13 15.5);
+  --color-on-brand: oklch(16% 0.015 225.5);
+  --color-on-accent: oklch(16% 0.015 15.5);
+  --color-link: oklch(78% 0.13 225.5);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="jungleBiome"] {
+  --color-canvas: oklch(22.269% 0.02604 160.01);
+  --color-brand: oklch(81.166% 0.17388 150.12);
+  --color-surface-1: oklch(26.269% 0.02604 160.01);
+  --color-surface-2: oklch(30.269% 0.02604 160.01);
+  --color-text: oklch(94% 0.015 150);
+  --color-text-muted: oklch(74% 0.015 150);
+  --color-border: oklch(54% 0.015 150);
+  --color-brand-hover: oklch(75.166% 0.17388 150.12);
+  --color-accent: oklch(76% 0.13 300.12);
+  --color-on-brand: oklch(16% 0.015 150.12);
+  --color-on-accent: oklch(16% 0.015 300.12);
+  --color-link: oklch(78% 0.13 150.12);
+  --color-success: oklch(76% 0.14 148);
+  --color-warning: oklch(76% 0.14 74);
+  --color-danger: oklch(75.184% 0.14927 25);
+}
+[data-theme="questLog"] {
+  --color-canvas: oklch(94.011% 0.02621 82.38);
+  --color-brand: oklch(54.018% 0.15729 33);
+  --color-surface-1: oklch(90.511% 0.02621 82.38);
+  --color-surface-2: oklch(87.011% 0.02621 82.38);
+  --color-text: oklch(22% 0.025 55);
+  --color-text-muted: oklch(42% 0.025 55);
+  --color-border: oklch(52% 0.025 55);
+  --color-brand-hover: oklch(48.018% 0.15729 33);
+  --color-accent: oklch(44.765% 0.09052 183);
+  --color-on-brand: oklch(97.72% 0.01129 33);
+  --color-on-accent: oklch(98% 0.015 183);
+  --color-link: oklch(42% 0.13 33);
+  --color-success: oklch(44.217% 0.13201 148);
+  --color-warning: oklch(44.364% 0.11111 74);
+  --color-danger: oklch(44% 0.16 25);
+}
+[data-theme="powerUp"] {
+  --color-canvas: oklch(96.239% 0.01401 138.71);
+  --color-brand: oklch(52.364% 0.11608 154.85);
+  --color-surface-1: oklch(92.739% 0.01401 138.71);
+  --color-surface-2: oklch(89.239% 0.01401 138.71);
+  --color-text: oklch(20% 0.02 150);
+  --color-text-muted: oklch(42% 0.02 150);
+  --color-border: oklch(54% 0.02 150);
+  --color-brand-hover: oklch(46.372% 0.11524 154.85);
+  --color-accent: oklch(45% 0.13 304.85);
+  --color-on-brand: oklch(98% 0.015 154.85);
+  --color-on-accent: oklch(97.808% 0.01283 304.85);
+  --color-link: oklch(42.369% 0.11261 154.85);
+  --color-success: oklch(45.175% 0.13367 148);
+  --color-warning: oklch(45.4% 0.11125 74);
+  --color-danger: oklch(45% 0.16 25);
+}

@@ -1,0 +1,63 @@
+{
+  "projectName": "Xmas Cookies",
+  "tagline": "Scoop glossy marshmallow cornflakes, sculpt festive shapes, and decorate with holiday candies.",
+  "repoUrl": "games.cognotik.com/games/xmas-cookies/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#15181f",
+    "surface": "#1e2129",
+    "brand": "#52d984",
+    "accent": "#f25c66",
+    "text": "#f1f5f9",
+    "textMuted": "#9aa6b8"
+  },
+  "intro": {
+    "durationSec": 3.8,
+    "eyebrow": "Cognotik Games",
+    "title": "Xmas Cookies",
+    "subtitle": "Scoop, sculpt, and decorate marshmallow cornflake cookies.",
+    "badges": ["Free Bake", "Kitchen Prep", "Holiday Orders"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Bake Xmas Cookies",
+    "subtitle": "Free in your browser — save to your Cookie Tin or share your tray link.",
+    "url": "games.cognotik.com/games/xmas-cookies/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 14,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-classic-wreath",
+      "label": "Classic Cornflake Wreaths",
+      "maxDurationSec": 14
+    },
+    {
+      "slug": "02-candy-pantry-and-shapes",
+      "label": "Trees, Monograms & Candy Pantry",
+      "maxDurationSec": 14
+    },
+    {
+      "slug": "03-kitchen-prep-and-orders",
+      "label": "Kitchen Prep & Holiday Orders",
+      "maxDurationSec": 14
+    },
+    {
+      "slug": "04-recipe-tin-and-themes",
+      "label": "Cookie Tin, Recipe Card & Themes",
+      "maxDurationSec": 14
+    }
+  ]
+}

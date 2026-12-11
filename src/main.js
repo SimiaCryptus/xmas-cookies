@@ -1,0 +1,781 @@
+/**
+ * Xmas Cookies — Main Studio Controller.
+ * Connects headless CookieTrayModel, layered TrayRenderer, Kitchen Prep,
+ * Holiday Orders, URL settings, ThemeCAD sync, and procedural Web Audio SFX.
+ */
+
+import { CookieTrayModel } from './core/cookieModel.js';
+import {
+  DOUGH_TINTS,
+  DEFAULT_TINT_ID,
+  ICING_COLORS,
+  MM_COLORS,
+  GUMDROP_COLORS,
+} from './core/palette.js';
+import { CANDY_TYPES, getCandyDef } from './core/candies.js';
+import { sculptPush, sculptNudge, eraseAt } from './core/sculpt.js';
+import { STENCILS, sanitizeLetter } from './core/stencils.js';
+import { HOLIDAY_ORDERS, evaluateOrder } from './core/orders.js';
+import { decodeTrayHash, createCookieTin } from './core/serializer.js';
+
+import { TrayRenderer } from './render/trayRenderer.js';
+import { TrayFX } from './render/fx.js';
+import { KitchenSfxEngine } from './audio/sfxEngine.js';
+import { createAudioSync } from './audio/audioSync.js';
+import { createThemeSync } from './themeSync.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
+import { createPrepFlow } from './ui/prepFlow.js';
+import { setupModals } from './ui/modals.js';
+import { themes as THEMES } from '../themes.js';
+
+const model = new CookieTrayModel();
+const fx = new TrayFX();
+const sfx = new KitchenSfxEngine();
+const cookieTin = createCookieTin();
+
+// Linkable URL settings (preserves ?theme=, ?mute=, and #cookie=)
+const urlSettings = createUrlSettings({
+  schema: {
+    mode: {
+      default: 'free',
+      parse: parsers.enumOf(['free', 'orders'], 'free'),
+    },
+    classic: {
+      key: 'classic',
+      default: false,
+      parse: (raw) => raw === '1' || raw === 'true',
+      serialize: (val) => (val ? '1' : null),
+    },
+    stencil: {
+      default: 'wreath',
+      parse: parsers.enumOf(STENCILS.map((s) => s.id), 'wreath'),
+    },
+    letter: {
+      default: 'M',
+      parse: (raw) => sanitizeLetter(raw),
+    },
+    tint: {
+      default: DEFAULT_TINT_ID,
+      parse: parsers.enumOf(DOUGH_TINTS.map((t) => t.id), DEFAULT_TINT_ID),
+    },
+  },
+});
+
+const initialUrl = urlSettings.read();
+
+// Studio interactive state
+const state = {
+  mode: initialUrl.mode, // 'free' | 'orders'
+  classicMode: Boolean(initialUrl.classic),
+  tool: 'scoop', // 'scoop' | 'sculpt' | 'candy' | 'icing' | 'erase'
+  brushRadius: 28,
+  tintId: initialUrl.classic ? DEFAULT_TINT_ID : initialUrl.tint,
+  sculptMode: 'push', // 'push' (hollow wreath) | 'nudge' (drag shape)
+  sculptRadius: 54,
+  candyType: 'redhot',
+  candyVariant: 'mix',
+  icingColor: 'red',
+  icingWidth: 7,
+  eraseRadius: 34,
+  eraseTarget: 'all',
+  stencil: initialUrl.classic ? 'wreath' : initialUrl.stencil,
+  letter: initialUrl.letter,
+  orderIndex: 0,
+  lastOrderStars: 0,
+};
+
+// DOM references
+const canvas = document.getElementById('tray-canvas');
+const renderer = new TrayRenderer(canvas);
+const subControlsEl = document.getElementById('tool-subcontrols');
+const stencilSelect = document.getElementById('stencil-select');
+const letterInput = document.getElementById('letter-input');
+const modeFreeBtn = document.getElementById('mode-free-btn');
+const modeOrdersBtn = document.getElementById('mode-orders-btn');
+const classicBtn = document.getElementById('classic-btn');
+const prepBtn = document.getElementById('prep-btn');
+const undoBtn = document.getElementById('undo-btn');
+const redoBtn = document.getElementById('redo-btn');
+const coolBtn = document.getElementById('cool-btn');
+const muteBtn = document.getElementById('mute-btn');
+const clearBtn = document.getElementById('clear-btn');
+const orderCardEl = document.getElementById('order-card');
+const toastEl = document.getElementById('toast');
+
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2600);
+}
+
+// Render loop state (declared before createThemeSync / createAudioSync boot callbacks)
+const cursor = { visible: false, x: 0, y: 0, radius: 28, tool: 'scoop' };
+let rafScheduled = false;
+let lastFrameTs = 0;
+
+function requestRender() {
+  if (rafScheduled) return;
+  rafScheduled = true;
+  requestAnimationFrame(frame);
+}
+
+// Site-wide Theme & Audio Sync
+createThemeSync({
+  gameId: 'xmas-cookies',
+  themes: THEMES,
+  onApply: () => {
+    requestRender();
+  },
+});
+
+function updateMuteButton(muted) {
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+  muteBtn.title = muted ? 'Unmute kitchen sounds' : 'Mute kitchen sounds';
+  muteBtn.setAttribute('aria-pressed', String(Boolean(muted)));
+}
+
+const audioSync = createAudioSync({
+  onApply: (prefs) => {
+    sfx.setPrefs(prefs);
+    updateMuteButton(prefs.muted);
+  },
+});
+
+// Populate stencil select
+for (const s of STENCILS) {
+  const opt = document.createElement('option');
+  opt.value = s.id;
+  opt.textContent = s.name;
+  stencilSelect.appendChild(opt);
+}
+stencilSelect.value = state.stencil;
+letterInput.value = state.letter;
+letterInput.hidden = state.stencil !== 'letter';
+
+function syncUrl() {
+  urlSettings.write({
+    mode: state.mode,
+    classic: state.classicMode,
+    stencil: state.stencil,
+    letter: state.stencil === 'letter' ? state.letter : 'M',
+    tint: state.tintId,
+  });
+}
+
+function frame(ts) {
+  rafScheduled = false;
+  const dt = lastFrameTs ? Math.min(0.05, (ts - lastFrameTs) / 1000) : 0.016;
+  lastFrameTs = ts;
+
+  const fxActive = fx.update(dt);
+  renderer.render(model, {
+    stencilId: state.stencil,
+    letter: state.letter,
+    cursor,
+    fx,
+  });
+
+  if (fxActive) {
+    requestRender();
+  } else {
+    lastFrameTs = 0;
+  }
+}
+
+function updateToolbarButtons() {
+  undoBtn.disabled = !model.canUndo();
+  redoBtn.disabled = !model.canRedo();
+  coolBtn.textContent = model.cooled ? '❄ Set!' : '❄ Cool & Set';
+  coolBtn.classList.toggle('btn-success', model.cooled);
+
+  modeFreeBtn.classList.toggle('active', state.mode === 'free');
+  modeOrdersBtn.classList.toggle('active', state.mode === 'orders');
+  classicBtn.classList.toggle('btn-primary', state.classicMode);
+  classicBtn.setAttribute('aria-pressed', String(state.classicMode));
+  classicBtn.textContent = state.classicMode ? '🎄 Classic: ON' : '🎄 Classic';
+
+  document.querySelectorAll('[data-tool]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tool === state.tool);
+  });
+}
+
+// Render contextual sub-controls for the selected tool
+function renderSubControls() {
+  subControlsEl.innerHTML = '';
+
+  if (state.tool === 'scoop') {
+    // Size buttons
+    const sizeGroup = document.createElement('div');
+    sizeGroup.className = 'sub-group';
+    const sizes = [
+      { label: 'S', r: 18, title: 'Fine detail (letters & twigs)' },
+      { label: 'M', r: 28, title: 'Classic tablespoon scoop' },
+      { label: 'L', r: 40, title: 'Chunky wreath blob' },
+    ];
+    for (const sz of sizes) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (state.brushRadius === sz.r ? ' active' : '');
+      b.textContent = sz.label;
+      b.title = sz.title;
+      b.addEventListener('click', () => {
+        state.brushRadius = sz.r;
+        cursor.radius = sz.r;
+        renderSubControls();
+        requestRender();
+      });
+      sizeGroup.appendChild(b);
+    }
+    subControlsEl.appendChild(sizeGroup);
+
+    // Food coloring tint swatches
+    const swatchGroup = document.createElement('div');
+    swatchGroup.className = 'sub-group swatch-group';
+    for (const tint of DOUGH_TINTS) {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'swatch-btn' + (state.tintId === tint.id ? ' active' : '');
+      sw.style.background = tint.swatch;
+      sw.title = tint.name;
+      sw.setAttribute('aria-label', tint.name);
+      sw.addEventListener('click', () => {
+        state.tintId = tint.id;
+        syncUrl();
+        renderSubControls();
+      });
+      swatchGroup.appendChild(sw);
+    }
+    subControlsEl.appendChild(swatchGroup);
+  } else if (state.tool === 'sculpt') {
+    const modeGroup = document.createElement('div');
+    modeGroup.className = 'sub-group';
+    const modes = [
+      { id: 'push', label: 'Poke / Hollow Wreath' },
+      { id: 'nudge', label: 'Nudge / Pull Shape' },
+    ];
+    for (const m of modes) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (state.sculptMode === m.id ? ' active' : '');
+      b.textContent = m.label;
+      b.addEventListener('click', () => {
+        state.sculptMode = m.id;
+        renderSubControls();
+      });
+      modeGroup.appendChild(b);
+    }
+    subControlsEl.appendChild(modeGroup);
+
+    const sliderWrap = document.createElement('label');
+    sliderWrap.className = 'sub-slider';
+    sliderWrap.textContent = 'Size ';
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = '28';
+    input.max = '90';
+    input.value = String(state.sculptRadius);
+    input.addEventListener('input', () => {
+      state.sculptRadius = Number(input.value);
+      cursor.radius = state.sculptRadius;
+      requestRender();
+    });
+    sliderWrap.appendChild(input);
+    subControlsEl.appendChild(sliderWrap);
+  } else if (state.tool === 'candy') {
+    const candyGroup = document.createElement('div');
+    candyGroup.className = 'sub-group candy-group';
+    for (const c of CANDY_TYPES) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (state.candyType === c.id ? ' active' : '');
+      b.textContent = c.shortName;
+      b.title = c.description;
+      b.addEventListener('click', () => {
+        state.candyType = c.id;
+        state.candyVariant = c.id === 'sprinkles' || c.id === 'nonpareils' ? 'holiday' : 'mix';
+        renderSubControls();
+      });
+      candyGroup.appendChild(b);
+    }
+    subControlsEl.appendChild(candyGroup);
+
+    // Optional variant picker for M&Ms, Gumdrops, Sprinkles, Nonpareils
+    if (state.candyType === 'mm' || state.candyType === 'gumdrop') {
+      const varGroup = document.createElement('div');
+      varGroup.className = 'sub-group swatch-group';
+      const mixBtn = document.createElement('button');
+      mixBtn.type = 'button';
+      mixBtn.className = 'chip-btn' + (state.candyVariant === 'mix' ? ' active' : '');
+      mixBtn.textContent = 'Mix';
+      mixBtn.addEventListener('click', () => {
+        state.candyVariant = 'mix';
+        renderSubControls();
+      });
+      varGroup.appendChild(mixBtn);
+
+      const palette = state.candyType === 'mm' ? MM_COLORS : GUMDROP_COLORS;
+      for (const col of palette) {
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'swatch-btn' + (state.candyVariant === col.id ? ' active' : '');
+        sw.style.background = col.hex;
+        sw.title = col.id;
+        sw.addEventListener('click', () => {
+          state.candyVariant = col.id;
+          renderSubControls();
+        });
+        varGroup.appendChild(sw);
+      }
+      subControlsEl.appendChild(varGroup);
+    } else if (state.candyType === 'sprinkles' || state.candyType === 'nonpareils') {
+      const palGroup = document.createElement('div');
+      palGroup.className = 'sub-group';
+      for (const key of ['holiday', 'rainbow', 'snow']) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-btn' + (state.candyVariant === key ? ' active' : '');
+        b.textContent = key[0].toUpperCase() + key.slice(1);
+        b.addEventListener('click', () => {
+          state.candyVariant = key;
+          renderSubControls();
+        });
+        palGroup.appendChild(b);
+      }
+      subControlsEl.appendChild(palGroup);
+    }
+  } else if (state.tool === 'icing') {
+    const colGroup = document.createElement('div');
+    colGroup.className = 'sub-group swatch-group';
+    for (const ic of ICING_COLORS) {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'swatch-btn' + (state.icingColor === ic.id ? ' active' : '');
+      sw.style.background = ic.hex;
+      sw.title = ic.name;
+      sw.addEventListener('click', () => {
+        state.icingColor = ic.id;
+        renderSubControls();
+      });
+      colGroup.appendChild(sw);
+    }
+    subControlsEl.appendChild(colGroup);
+
+    const widthGroup = document.createElement('div');
+    widthGroup.className = 'sub-group';
+    for (const w of [
+      { label: 'Fine', v: 4 },
+      { label: 'Ribbon', v: 7 },
+      { label: 'Bold', v: 12 },
+    ]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (state.icingWidth === w.v ? ' active' : '');
+      b.textContent = w.label;
+      b.addEventListener('click', () => {
+        state.icingWidth = w.v;
+        renderSubControls();
+      });
+      widthGroup.appendChild(b);
+    }
+    subControlsEl.appendChild(widthGroup);
+  } else if (state.tool === 'erase') {
+    const targetGroup = document.createElement('div');
+    targetGroup.className = 'sub-group';
+    for (const t of [
+      { id: 'all', label: 'Scrape All' },
+      { id: 'candies', label: 'Candies Only' },
+      { id: 'icing', label: 'Icing Only' },
+    ]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (state.eraseTarget === t.id ? ' active' : '');
+      b.textContent = t.label;
+      b.addEventListener('click', () => {
+        state.eraseTarget = t.id;
+        renderSubControls();
+      });
+      targetGroup.appendChild(b);
+    }
+    subControlsEl.appendChild(targetGroup);
+  }
+}
+
+// Holiday Orders UI
+function updateOrderCard() {
+  if (state.mode !== 'orders') {
+    orderCardEl.hidden = true;
+    return;
+  }
+  orderCardEl.hidden = false;
+  const order = HOLIDAY_ORDERS[state.orderIndex % HOLIDAY_ORDERS.length];
+  const evalRes = evaluateOrder(model, order);
+
+  orderCardEl.querySelector('#order-title').textContent = order.title;
+  orderCardEl.querySelector('#order-customer').textContent = `For ${order.customer}`;
+  orderCardEl.querySelector('#order-note').textContent = order.note;
+  orderCardEl.querySelector('#order-stars').textContent =
+    '★'.repeat(evalRes.stars) + '☆'.repeat(3 - evalRes.stars);
+  orderCardEl.querySelector('#order-feedback').textContent = evalRes.message;
+
+  const listEl = orderCardEl.querySelector('#order-checks');
+  listEl.innerHTML = '';
+  for (const ch of evalRes.checks) {
+    const li = document.createElement('li');
+    li.className = ch.passed ? 'passed' : '';
+    li.textContent = `${ch.passed ? '✓' : '○'} ${ch.label}`;
+    listEl.appendChild(li);
+  }
+
+  if (evalRes.stars >= 2 && state.lastOrderStars < 2) {
+    sfx.playChime();
+    fx.celebrate(500, 350);
+    requestRender();
+  }
+  state.lastOrderStars = evalRes.stars;
+}
+
+function loadOrder(idx) {
+  state.orderIndex = ((idx % HOLIDAY_ORDERS.length) + HOLIDAY_ORDERS.length) % HOLIDAY_ORDERS.length;
+  state.lastOrderStars = 0;
+  const order = HOLIDAY_ORDERS[state.orderIndex];
+  state.stencil = order.stencil;
+  state.tintId = order.recommendedTint;
+  stencilSelect.value = state.stencil;
+  letterInput.hidden = state.stencil !== 'letter';
+  model.clear({ recordUndo: true });
+  renderSubControls();
+  updateOrderCard();
+  updateToolbarButtons();
+  syncUrl();
+  requestRender();
+}
+
+orderCardEl.querySelector('#order-next-btn').addEventListener('click', () => {
+  loadOrder(state.orderIndex + 1);
+});
+
+// Pointer interaction on the baking tray canvas
+let isPointerDown = false;
+let lastPt = null;
+let lastCandyPt = null;
+let activeIcingStroke = null;
+
+function getActiveCursorRadius() {
+  if (state.tool === 'scoop') return state.brushRadius;
+  if (state.tool === 'sculpt') return state.sculptRadius;
+  if (state.tool === 'erase') return state.eraseRadius;
+  if (state.tool === 'candy') {
+    const def = getCandyDef(state.candyType);
+    return def.mode === 'scatter' ? def.scatterRadius : def.radius + 3;
+  }
+  return state.icingWidth + 4;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  sfx.unlock();
+  isPointerDown = true;
+  canvas.setPointerCapture(e.pointerId);
+
+  const pt = renderer.clientToTray(e.clientX, e.clientY);
+  lastPt = pt;
+  lastCandyPt = pt;
+  cursor.visible = true;
+  cursor.x = pt.x;
+  cursor.y = pt.y;
+  cursor.tool = state.tool;
+  cursor.radius = getActiveCursorRadius();
+
+  model.pushUndo();
+
+  if (state.tool === 'scoop') {
+    model.addFlakeNode(pt.x, pt.y, { radius: state.brushRadius, tintId: state.tintId });
+    sfx.playCrunch();
+  } else if (state.tool === 'sculpt') {
+    if (state.sculptMode === 'push') {
+      sculptPush(model, pt.x, pt.y, { radius: state.sculptRadius, strength: 15 });
+      sfx.playSculpt();
+    }
+  } else if (state.tool === 'candy') {
+    const def = getCandyDef(state.candyType);
+    model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant });
+    if (def.mode === 'scatter') sfx.playSprinkle();
+    else sfx.playCandyPlink();
+  } else if (state.tool === 'icing') {
+    activeIcingStroke = model.startIcingStroke(pt.x, pt.y, {
+      color: state.icingColor,
+      width: state.icingWidth,
+    });
+    sfx.playSculpt();
+  } else if (state.tool === 'erase') {
+    eraseAt(model, pt.x, pt.y, { radius: state.eraseRadius, target: state.eraseTarget });
+  }
+
+  updateToolbarButtons();
+  updateOrderCard();
+  requestRender();
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  const pt = renderer.clientToTray(e.clientX, e.clientY);
+  cursor.visible = true;
+  cursor.x = pt.x;
+  cursor.y = pt.y;
+  cursor.tool = state.tool;
+  cursor.radius = getActiveCursorRadius();
+
+  if (!isPointerDown || !lastPt) {
+    requestRender();
+    return;
+  }
+
+  if (state.tool === 'scoop') {
+    const added = model.addFlakeSegment(lastPt.x, lastPt.y, pt.x, pt.y, {
+      radius: state.brushRadius,
+      tintId: state.tintId,
+    });
+    if (added.length) {
+      lastPt = pt;
+      sfx.playCrunch();
+    }
+  } else if (state.tool === 'sculpt') {
+    if (state.sculptMode === 'push') {
+      if (Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) >= 4) {
+        sculptPush(model, pt.x, pt.y, { radius: state.sculptRadius, strength: 11 });
+        lastPt = pt;
+        sfx.playSculpt();
+      }
+    } else {
+      const dx = pt.x - lastPt.x;
+      const dy = pt.y - lastPt.y;
+      if (Math.hypot(dx, dy) >= 2) {
+        sculptNudge(model, pt.x, pt.y, dx, dy, { radius: state.sculptRadius, strength: 0.72 });
+        lastPt = pt;
+        sfx.playSculpt();
+      }
+    }
+  } else if (state.tool === 'candy') {
+    const def = getCandyDef(state.candyType);
+    if (lastCandyPt && Math.hypot(pt.x - lastCandyPt.x, pt.y - lastCandyPt.y) >= def.minDragStep) {
+      model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant });
+      lastCandyPt = pt;
+      if (def.mode === 'scatter') sfx.playSprinkle();
+      else sfx.playCandyPlink();
+    }
+  } else if (state.tool === 'icing' && activeIcingStroke) {
+    model.extendIcingStroke(activeIcingStroke, pt.x, pt.y);
+  } else if (state.tool === 'erase') {
+    eraseAt(model, pt.x, pt.y, { radius: state.eraseRadius, target: state.eraseTarget });
+  }
+
+  updateOrderCard();
+  requestRender();
+});
+
+function endPointer() {
+  isPointerDown = false;
+  lastPt = null;
+  lastCandyPt = null;
+  activeIcingStroke = null;
+  updateToolbarButtons();
+}
+
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerleave', () => {
+  cursor.visible = false;
+  requestRender();
+});
+
+// Wire toolbar & header controls
+document.querySelectorAll('[data-tool]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.tool = btn.dataset.tool;
+    cursor.tool = state.tool;
+    cursor.radius = getActiveCursorRadius();
+    updateToolbarButtons();
+    renderSubControls();
+    requestRender();
+  });
+});
+
+stencilSelect.addEventListener('change', () => {
+  state.stencil = stencilSelect.value;
+  letterInput.hidden = state.stencil !== 'letter';
+  syncUrl();
+  requestRender();
+});
+
+letterInput.addEventListener('input', () => {
+  state.letter = sanitizeLetter(letterInput.value);
+  letterInput.value = state.letter;
+  syncUrl();
+  requestRender();
+});
+
+modeFreeBtn.addEventListener('click', () => {
+  state.mode = 'free';
+  updateToolbarButtons();
+  updateOrderCard();
+  syncUrl();
+});
+
+modeOrdersBtn.addEventListener('click', () => {
+  state.mode = 'orders';
+  loadOrder(state.orderIndex);
+});
+
+classicBtn.addEventListener('click', () => {
+  state.classicMode = !state.classicMode;
+  if (state.classicMode) {
+    state.tintId = DEFAULT_TINT_ID;
+    state.candyType = 'redhot';
+    state.stencil = 'wreath';
+    stencilSelect.value = 'wreath';
+    letterInput.hidden = true;
+    showToast('Classic Mode: Traditional Holly Green wreaths & Cinnamon Red Hots!');
+  } else {
+    showToast('Full Candy Pantry & Colors unlocked!');
+  }
+  updateToolbarButtons();
+  renderSubControls();
+  syncUrl();
+  requestRender();
+});
+
+undoBtn.addEventListener('click', () => {
+  if (model.undo()) {
+    updateToolbarButtons();
+    updateOrderCard();
+    requestRender();
+  }
+});
+
+redoBtn.addEventListener('click', () => {
+  if (model.redo()) {
+    updateToolbarButtons();
+    updateOrderCard();
+    requestRender();
+  }
+});
+
+coolBtn.addEventListener('click', () => {
+  sfx.unlock();
+  if (model.isEmpty()) {
+    showToast('Scoop some cornflakes onto the waxed paper first!');
+    return;
+  }
+  model.setCooled(true);
+  fx.startCooling(model.nodes);
+  sfx.playChime();
+  updateToolbarButtons();
+  showToast('Cooled & set (15 min fast-forward)! Ready for your Cookie Tin or Share.');
+  requestRender();
+});
+
+clearBtn.addEventListener('click', () => {
+  if (model.isEmpty()) return;
+  model.clear({ recordUndo: true });
+  updateToolbarButtons();
+  updateOrderCard();
+  requestRender();
+  showToast('Fresh sheet of waxed paper ready!');
+});
+
+muteBtn.addEventListener('click', () => {
+  sfx.unlock();
+  audioSync.toggleMute();
+});
+
+// Kitchen Prep flow & Modals
+const prepFlow = createPrepFlow({
+  modalEl: document.getElementById('prep-modal'),
+  sfx,
+  onFinish: ({ tintId, batchGloss }) => {
+    state.tintId = tintId;
+    state.tool = 'scoop';
+    model.batchGloss = batchGloss;
+    syncUrl();
+    updateToolbarButtons();
+    renderSubControls();
+    showToast('Warm coated cornflakes ready! Scoop onto the waxed paper.');
+    requestRender();
+  },
+});
+
+prepBtn.addEventListener('click', () => {
+  sfx.unlock();
+  prepFlow.open(state.tintId);
+});
+
+const modals = setupModals({
+  model,
+  renderer,
+  cookieTin,
+  sfx,
+  onTrayLoaded: () => {
+    updateToolbarButtons();
+    updateOrderCard();
+    requestRender();
+  },
+  showToast,
+});
+
+document.getElementById('recipe-btn').addEventListener('click', modals.openRecipe);
+document.getElementById('tin-btn').addEventListener('click', modals.openTin);
+document.getElementById('share-btn').addEventListener('click', modals.openShare);
+
+// Keyboard shortcuts
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') {
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    if (e.shiftKey) redoBtn.click();
+    else undoBtn.click();
+    return;
+  }
+  const toolMap = { '1': 'scoop', '2': 'sculpt', '3': 'candy', '4': 'icing', '5': 'erase' };
+  if (toolMap[e.key]) {
+    state.tool = toolMap[e.key];
+    updateToolbarButtons();
+    renderSubControls();
+    requestRender();
+  } else if (e.key === '[') {
+    state.brushRadius = Math.max(14, state.brushRadius - 4);
+    requestRender();
+  } else if (e.key === ']') {
+    state.brushRadius = Math.min(48, state.brushRadius + 4);
+    requestRender();
+  } else if (e.key.toLowerCase() === 'c') {
+    coolBtn.click();
+  } else if (e.key === 'Escape') {
+    modals.closeAll();
+    prepFlow.close();
+  }
+});
+
+// Resize observer for crisp high-DPI canvas
+const ro = new ResizeObserver(() => {
+  renderer.resize();
+  requestRender();
+});
+ro.observe(canvas);
+
+// Load shared #cookie= hash if present
+if (window.location.hash && window.location.hash.includes('cookie=')) {
+  const loaded = decodeTrayHash(window.location.hash, model);
+  if (loaded && !loaded.isEmpty()) {
+    showToast('Loaded shared cookie tray!');
+  }
+}
+
+// Initial UI setup
+updateToolbarButtons();
+renderSubControls();
+updateOrderCard();
+updateMuteButton(audioSync.isMuted());
+requestRender();

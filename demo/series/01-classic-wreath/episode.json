@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-classic-wreath",
+  "title": "Episode 1 — Classic Cornflake Wreaths",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:51:21.362Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 66.48,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Scoop, sculpt, decorate, and set a classic wreath",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Fresh waxed-paper baking sheet with the Classic Wreath guide.",
+          "imageRelPath": "screenshots/01-01-opening-tray.png",
+          "alt": "Fresh waxed-paper baking sheet with the Classic Wreath guide."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Holly-green marshmallow cornflakes scooped around the wreath.",
+          "imageRelPath": "screenshots/02-02-holly-wreath-dough.png",
+          "alt": "Holly-green marshmallow cornflakes scooped around the wreath."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cinnamon red hot berry clusters and a piped royal icing bow.",
+          "imageRelPath": "screenshots/03-03-red-hots-and-bow.png",
+          "alt": "Cinnamon red hot berry clusters and a piped royal icing bow."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cooled and set wreath ready for the Cookie Tin.",
+          "imageRelPath": "screenshots/04-04-cooled-and-set.png",
+          "alt": "Cooled and set wreath ready for the Cookie Tin."
+        }
+      ],
+      "durationMs": 66039
+    }
+  ]
+}

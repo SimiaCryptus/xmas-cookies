@@ -1,0 +1,19 @@
+{
+  "id": "xmas-cookies",
+  "title": "Xmas Cookies",
+  "category": "game",
+  "href": "index.html",
+  "readme": "README.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
+    "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
+    "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
+    "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
+  ],
+  "section": "games",
+  "icon": "🍪",
+  "launchLabel": "Open Xmas Cookies",
+  "pitch": "Scoop glossy marshmallow-coated cornflakes onto waxed paper, sculpt wreaths, trees, or letters with your fingers, and decorate them with cinnamon red hots, M&M's, sprinkles, and piped icing."
+}

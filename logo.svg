@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fbf6ea"/>
+      <stop offset="100%" stop-color="#e9dec8"/>
+    </radialGradient>
+    <radialGradient id="redhot" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff7a85"/>
+      <stop offset="50%" stop-color="#d91729"/>
+      <stop offset="100%" stop-color="#7d0712"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bg)" stroke="#b8a88d" stroke-width="4"/>
+  <!-- Cornflake wreath base -->
+  <g fill="#2da354" stroke="#165c2e" stroke-width="2.5">
+    <ellipse cx="64" cy="28" rx="16" ry="11" transform="rotate(-12 64 28)"/>
+    <ellipse cx="88" cy="36" rx="15" ry="11" transform="rotate(24 88 36)"/>
+    <ellipse cx="100" cy="60" rx="15" ry="11" transform="rotate(75 100 60)"/>
+    <ellipse cx="92" cy="86" rx="16" ry="11" transform="rotate(128 92 86)"/>
+    <ellipse cx="66" cy="99" rx="16" ry="11" transform="rotate(174 66 99)"/>
+    <ellipse cx="40" cy="90" rx="16" ry="11" transform="rotate(218 40 90)"/>
+    <ellipse cx="28" cy="66" rx="15" ry="11" transform="rotate(265 28 66)"/>
+    <ellipse cx="38" cy="40" rx="15" ry="11" transform="rotate(-48 38 40)"/>
+  </g>
+  <!-- Highlighted crinkled cornflakes -->
+  <g fill="#53c977" stroke="#1d753b" stroke-width="2">
+    <ellipse cx="52" cy="31" rx="11" ry="7" transform="rotate(-20 52 31)"/>
+    <ellipse cx="78" cy="31" rx="11" ry="7" transform="rotate(18 78 31)"/>
+    <ellipse cx="97" cy="49" rx="11" ry="7" transform="rotate(64 97 49)"/>
+    <ellipse cx="97" cy="76" rx="11" ry="7" transform="rotate(112 97 76)"/>
+    <ellipse cx="78" cy="96" rx="11" ry="7" transform="rotate(155 78 96)"/>
+    <ellipse cx="52" cy="96" rx="11" ry="7" transform="rotate(202 52 96)"/>
+    <ellipse cx="31" cy="77" rx="11" ry="7" transform="rotate(246 31 77)"/>
+    <ellipse cx="31" cy="51" rx="11" ry="7" transform="rotate(-64 31 51)"/>
+  </g>
+  <!-- Classic 3 cinnamon red hots cluster -->
+  <circle cx="64" cy="94" r="8" fill="url(#redhot)"/>
+  <circle cx="54" cy="87" r="7.5" fill="url(#redhot)"/>
+  <circle cx="74" cy="87" r="7.5" fill="url(#redhot)"/>
+  <circle cx="62" cy="91.5" r="2" fill="#fff" opacity="0.8"/>
+  <circle cx="52" cy="84.5" r="2" fill="#fff" opacity="0.8"/>
+  <circle cx="72" cy="84.5" r="2" fill="#fff" opacity="0.8"/>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-11T09:55:23.283Z",
+  "episodes": [
+    {
+      "slug": "01-classic-wreath",
+      "title": "Episode 1 — Classic Cornflake Wreaths",
+      "duration": "66.5s",
+      "durationSec": 66.48,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-candy-pantry-and-shapes",
+      "title": "Episode 2 — Trees, Monograms & Candy Pantry",
+      "duration": "64.5s",
+      "durationSec": 64.48,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-kitchen-prep-and-orders",
+      "title": "Episode 3 — Kitchen Prep & Holiday Orders",
+      "duration": "71.6s",
+      "durationSec": 71.56,
+      "provider": "elevenlabs",
+      "cueCount": 7,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-recipe-tin-and-themes",
+      "title": "Episode 4 — Cookie Tin, Recipe Card & Themes",
+      "duration": "84.8s",
+      "durationSec": 84.76,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}
