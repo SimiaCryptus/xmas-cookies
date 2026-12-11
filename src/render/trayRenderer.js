@@ -597,7 +597,10 @@ export class TrayRenderer {
   /**
    * Render full frame to the visible canvas.
    */
-  render(model, { stencilId = 'none', letter = 'M', cursor = null, fx = null } = {}) {
+  render(
+    model,
+    { stencilId = 'none', letter = 'M', cursor = null, fx = null, remoteCursors = null } = {}
+  ) {
     const stencilKey = `${stencilId}:${letter}`;
     if (this.cachedStencilKey !== stencilKey) {
       this._rebuildBackground(stencilId, letter);
@@ -645,6 +648,47 @@ export class TrayRenderer {
     // Layer 3: Particles & cooling wave
     if (fx) {
       fx.draw(ctx);
+    }
+
+    // Remote collaborator cursors (multiplayer)
+    if (Array.isArray(remoteCursors) && remoteCursors.length > 0) {
+      for (const rc of remoteCursors) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.2, Math.min(1, rc.alpha ?? 1));
+        const color = rc.color || '#4fd986';
+        const r = Math.max(10, rc.radius || 22);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash(rc.tool === 'sculpt' ? [5, 4] : []);
+        ctx.beginPath();
+        ctx.arc(rc.x, rc.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Center dot
+        ctx.setLineDash([]);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(rc.x, rc.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Name tag pill
+        const label = String(rc.name || 'Baker').slice(0, 14);
+        ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+        const tw = ctx.measureText(label).width;
+        const bx = Math.max(
+          PAPER_BOUNDS.left + 4,
+          Math.min(PAPER_BOUNDS.right - tw - 18, rc.x + 12)
+        );
+        const by = Math.max(PAPER_BOUNDS.top + 4, rc.y - r - 18);
+        roundRectPath(ctx, bx, by, tw + 14, 20, 10);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.fillStyle = '#0d141a';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, bx + 7, by + 10.5);
+        ctx.restore();
+      }
     }
 
     // Tool cursor preview

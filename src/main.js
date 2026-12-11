@@ -11,21 +11,26 @@ import {
   ICING_COLORS,
   MM_COLORS,
   GUMDROP_COLORS,
+  getDoughTint,
 } from './core/palette.js';
 import { CANDY_TYPES, getCandyDef } from './core/candies.js';
 import { sculptPush, sculptNudge, eraseAt } from './core/sculpt.js';
 import { STENCILS, sanitizeLetter } from './core/stencils.js';
 import { HOLIDAY_ORDERS, evaluateOrder } from './core/orders.js';
 import { decodeTrayHash, createCookieTin } from './core/serializer.js';
+import { hashSeed } from './core/rng.js';
+import { buildAutoTinName } from './core/mpProtocol.js';
 
 import { TrayRenderer } from './render/trayRenderer.js';
 import { TrayFX } from './render/fx.js';
+import { createTrayThumbnail } from './render/exporter.js';
 import { KitchenSfxEngine } from './audio/sfxEngine.js';
 import { createAudioSync } from './audio/audioSync.js';
 import { createThemeSync } from './themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 import { createPrepFlow } from './ui/prepFlow.js';
 import { setupModals } from './ui/modals.js';
+import { createMultiplayerAdapter } from './multiplayer.js';
 import { themes as THEMES } from '../themes.js';
 
 const model = new CookieTrayModel();
@@ -103,10 +108,47 @@ const prepBtn = document.getElementById('prep-btn');
 const undoBtn = document.getElementById('undo-btn');
 const redoBtn = document.getElementById('redo-btn');
 const coolBtn = document.getElementById('cool-btn');
+const tinBtn = document.getElementById('tin-btn');
 const muteBtn = document.getElementById('mute-btn');
 const clearBtn = document.getElementById('clear-btn');
 const orderCardEl = document.getElementById('order-card');
+const orderDeliverBtn = document.getElementById('order-deliver-btn');
+const mpHudEl = document.getElementById('mp-hud');
+const mpOrderQueueEl = document.getElementById('mp-order-queue');
 const toastEl = document.getElementById('toast');
+
+let lastAutoSavedVersion = -1;
+let soloAdvanceTimer = null;
+let mp = null;
+
+function updateTinButtonBadge() {
+  const count = cookieTin.list().length;
+  tinBtn.textContent = count > 0 ? `🎁 Cookie Tin (${count})` : '🎁 Cookie Tin';
+}
+
+function autoSaveCurrentTrayToTin({
+  mode = state.mode,
+  order = null,
+  stars = 0,
+  multiplayer = false,
+} = {}) {
+  if (model.isEmpty()) return null;
+  const tint = getDoughTint(state.tintId);
+  const name = buildAutoTinName({
+    mode,
+    order,
+    stars,
+    stencilId: state.stencil,
+    letter: state.letter,
+    tintName: tint ? tint.name : '',
+    multiplayer,
+  });
+  const thumb = createTrayThumbnail(renderer, model);
+  const saved = cookieTin.saveTray(name, model, thumb);
+  lastAutoSavedVersion = model.version;
+  updateTinButtonBadge();
+  return saved;
+}
 
 let toastTimer = null;
 function showToast(msg) {
@@ -176,14 +218,16 @@ function frame(ts) {
   lastFrameTs = ts;
 
   const fxActive = fx.update(dt);
+  const remoteCursors = mp ? mp.getRemoteCursors() : [];
   renderer.render(model, {
     stencilId: state.stencil,
     letter: state.letter,
     cursor,
     fx,
+    remoteCursors,
   });
 
-  if (fxActive) {
+  if (fxActive || (mp && mp.hasActiveRemoteCursors())) {
     requestRender();
   } else {
     lastFrameTs = 0;
@@ -191,10 +235,29 @@ function frame(ts) {
 }
 
 function updateToolbarButtons() {
-  undoBtn.disabled = !model.canUndo();
-  redoBtn.disabled = !model.canRedo();
-  coolBtn.textContent = model.cooled ? '❄ Set!' : '❄ Cool & Set';
-  coolBtn.classList.toggle('btn-success', model.cooled);
+  const mpActive = Boolean(mp && mp.isActive());
+  undoBtn.disabled = mpActive || !model.canUndo();
+  redoBtn.disabled = mpActive || !model.canRedo();
+  undoBtn.title = mpActive ? 'Undo is disabled in collaborative rooms' : 'Undo (Ctrl+Z)';
+  redoBtn.title = mpActive ? 'Redo is disabled in collaborative rooms' : 'Redo (Ctrl+Shift+Z)';
+
+  modeFreeBtn.disabled = mpActive;
+  modeOrdersBtn.disabled = mpActive;
+
+  if (state.mode === 'orders') {
+    const activeOrd = getCurrentOrder();
+    const ev = activeOrd ? evaluateOrder(model, activeOrd) : null;
+    if (ev && ev.completed) {
+      coolBtn.textContent = '❄ Cool & Deliver';
+      coolBtn.classList.add('btn-success');
+    } else {
+      coolBtn.textContent = model.cooled ? '❄ Set!' : '❄ Cool & Set';
+      coolBtn.classList.toggle('btn-success', model.cooled);
+    }
+  } else {
+    coolBtn.textContent = model.cooled ? '❄ Set & Saved!' : '❄ Cool & Set';
+    coolBtn.classList.toggle('btn-success', model.cooled);
+  }
 
   modeFreeBtn.classList.toggle('active', state.mode === 'free');
   modeOrdersBtn.classList.toggle('active', state.mode === 'orders');
@@ -408,6 +471,72 @@ function renderSubControls() {
   }
 }
 
+// Graphical icons & colors for Holiday Order progress bars
+function getCheckGraphic(ch) {
+  if (ch.kind === 'shape') {
+    return {
+      color: '#4fd986',
+      svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#4fd986" stroke-width="4" stroke-dasharray="3 2"/></svg>',
+    };
+  }
+  if (ch.kind === 'icing') {
+    return {
+      color: '#ff8da1',
+      svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13 Q7 4 10 10 T17 7" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"/></svg>',
+    };
+  }
+  switch (ch.candyType) {
+    case 'redhot':
+      return {
+        color: '#e63946',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="#e63946"/><circle cx="8" cy="8" r="2" fill="rgba(255,255,255,0.65)"/></svg>',
+      };
+    case 'mm':
+      return {
+        color: '#3b9eff',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="11" r="4.5" fill="#e63946"/><circle cx="13" cy="9" r="4.5" fill="#3b9eff"/><circle cx="10" cy="13.5" r="4" fill="#f4c430"/></svg>',
+      };
+    case 'sprinkles':
+      return {
+        color: '#f5a623',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="7" height="2.6" rx="1.3" transform="rotate(-25 6 6)" fill="#e63946"/><rect x="10" y="7" width="7" height="2.6" rx="1.3" transform="rotate(30 13 8)" fill="#4fd986"/><rect x="5" y="13" width="7" height="2.6" rx="1.3" transform="rotate(15 8 14)" fill="#f4c430"/></svg>',
+      };
+    case 'peppermint':
+      return {
+        color: '#ff5c77',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#fff5f5" stroke="#e63946" stroke-width="2"/><path d="M10 3 A7 7 0 0 1 17 10 M10 17 A7 7 0 0 1 3 10" fill="none" stroke="#e63946" stroke-width="2.5"/></svg>',
+      };
+    case 'gumdrop':
+      return {
+        color: '#b47cff',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15 Q4 5 10 5 Q16 5 16 15 Z" fill="#b47cff"/><circle cx="8.5" cy="9" r="1.4" fill="rgba(255,255,255,0.6)"/></svg>',
+      };
+    case 'marshmallow':
+      return {
+        color: '#dce8f5',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="5" width="12" height="10" rx="4" fill="#f7f9fc" stroke="#b9c7d9" stroke-width="1.5"/></svg>',
+      };
+    case 'nonpareils':
+      return {
+        color: '#f2c138',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="7" r="2.2" fill="#f2c138"/><circle cx="13" cy="6" r="2.2" fill="#eef6ff"/><circle cx="10" cy="12" r="2.4" fill="#f2c138"/><circle cx="6" cy="14" r="2" fill="#eef6ff"/><circle cx="14" cy="14" r="2" fill="#f2c138"/></svg>',
+      };
+    default:
+      return {
+        color: '#4fd986',
+        svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#4fd986"/></svg>',
+      };
+  }
+}
+
+function getCurrentOrder() {
+  if (mp && mp.isActive() && mp.getMode() === 'multi_orders') {
+    const mpOrd = mp.getActiveOrder();
+    if (mpOrd) return mpOrd;
+  }
+  return HOLIDAY_ORDERS[state.orderIndex % HOLIDAY_ORDERS.length];
+}
+
 // Holiday Orders UI
 function updateOrderCard() {
   if (state.mode !== 'orders') {
@@ -415,23 +544,70 @@ function updateOrderCard() {
     return;
   }
   orderCardEl.hidden = false;
-  const order = HOLIDAY_ORDERS[state.orderIndex % HOLIDAY_ORDERS.length];
+  const order = getCurrentOrder();
   const evalRes = evaluateOrder(model, order);
 
+  orderCardEl.classList.toggle('ready', evalRes.completed);
   orderCardEl.querySelector('#order-title').textContent = order.title;
   orderCardEl.querySelector('#order-customer').textContent = `For ${order.customer}`;
   orderCardEl.querySelector('#order-note').textContent = order.note;
   orderCardEl.querySelector('#order-stars').textContent =
     '★'.repeat(evalRes.stars) + '☆'.repeat(3 - evalRes.stars);
-  orderCardEl.querySelector('#order-feedback').textContent = evalRes.message;
+  orderCardEl.querySelector('#order-feedback').textContent = evalRes.completed
+    ? `${evalRes.message} Click ❄ Cool & Set to deliver!`
+    : evalRes.message;
 
+  // Overall graphical star-milestone meter
+  const meterFill = orderCardEl.querySelector('#order-meter-fill');
+  if (meterFill) {
+    meterFill.style.width = `${Math.round((evalRes.overallProgress || 0) * 100)}%`;
+  }
+  orderCardEl.querySelectorAll('.order-milestone').forEach((m) => {
+    const starNum = Number(m.dataset.star || 1);
+    m.classList.toggle('reached', evalRes.stars >= starNum);
+  });
+
+  // Graphical per-goal progress bars
   const listEl = orderCardEl.querySelector('#order-checks');
   listEl.innerHTML = '';
   for (const ch of evalRes.checks) {
     const li = document.createElement('li');
-    li.className = ch.passed ? 'passed' : '';
-    li.textContent = `${ch.passed ? '✓' : '○'} ${ch.label}`;
+    li.className = 'order-check-item' + (ch.passed ? ' passed' : '');
+    const graphic = getCheckGraphic(ch);
+    const pct = Math.round((ch.progress ?? (ch.passed ? 1 : 0)) * 100);
+    const countText =
+      ch.kind === 'shape'
+        ? `${ch.current}% / ${ch.target}%`
+        : ch.kind === 'icing'
+          ? ch.passed
+            ? 'Done ✓'
+            : '0 / 1'
+          : `${ch.current} / ${ch.target}`;
+
+    // Show discrete pip segments for small countable candy targets (2..10)
+    const showPips = ch.kind === 'candy' && ch.target >= 2 && ch.target <= 10;
+    const pipsHtml = showPips
+      ? `<div class="order-bar-pips">${'<span class="order-bar-pip"></span>'.repeat(ch.target)}</div>`
+      : '';
+
+    li.innerHTML = `
+      <div class="order-check-head">
+        <span class="order-check-label">
+          <span class="order-check-icon">${graphic.svg}</span>
+          <span>${ch.title || ch.label}</span>
+        </span>
+        <span class="order-check-count">${ch.passed ? '✓ ' : ''}${countText}</span>
+      </div>
+      <div class="order-bar-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+        <div class="order-bar-fill" style="width:${pct}%;--bar-color:${graphic.color}"></div>
+        ${pipsHtml}
+      </div>
+    `;
     listEl.appendChild(li);
+  }
+
+  if (orderDeliverBtn) {
+    orderDeliverBtn.hidden = !evalRes.completed;
   }
 
   if (evalRes.stars >= 2 && state.lastOrderStars < 2) {
@@ -442,26 +618,43 @@ function updateOrderCard() {
   state.lastOrderStars = evalRes.stars;
 }
 
-function loadOrder(idx) {
-  state.orderIndex =
-    ((idx % HOLIDAY_ORDERS.length) + HOLIDAY_ORDERS.length) % HOLIDAY_ORDERS.length;
+function applyOrderVisuals(order) {
+  if (!order) return;
   state.lastOrderStars = 0;
-  const order = HOLIDAY_ORDERS[state.orderIndex];
   state.stencil = order.stencil;
   state.tintId = order.recommendedTint;
   stencilSelect.value = state.stencil;
   letterInput.hidden = state.stencil !== 'letter';
-  model.clear({ recordUndo: true });
   renderSubControls();
   updateOrderCard();
   updateToolbarButtons();
+}
+
+function loadOrder(idx) {
+  clearTimeout(soloAdvanceTimer);
+  soloAdvanceTimer = null;
+  state.orderIndex =
+    ((idx % HOLIDAY_ORDERS.length) + HOLIDAY_ORDERS.length) % HOLIDAY_ORDERS.length;
+  const order = HOLIDAY_ORDERS[state.orderIndex];
+  model.clear({ recordUndo: true });
+  applyOrderVisuals(order);
   syncUrl();
   requestRender();
 }
 
 orderCardEl.querySelector('#order-next-btn').addEventListener('click', () => {
+  if (mp && mp.isActive() && mp.getMode() === 'multi_orders') {
+    mp.selectNextPendingOrder();
+    return;
+  }
   loadOrder(state.orderIndex + 1);
 });
+
+if (orderDeliverBtn) {
+  orderDeliverBtn.addEventListener('click', () => {
+    coolBtn.click();
+  });
+}
 
 // Pointer interaction on the baking tray canvas
 let isPointerDown = false;
@@ -495,19 +688,27 @@ canvas.addEventListener('pointerdown', (e) => {
   cursor.tool = state.tool;
   cursor.radius = getActiveCursorRadius();
 
-  model.pushUndo();
+  if (!mp || !mp.isActive()) {
+    model.pushUndo();
+  }
 
   if (state.tool === 'scoop') {
-    model.addFlakeNode(pt.x, pt.y, { radius: state.brushRadius, tintId: state.tintId });
+    const seed = hashSeed(model.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
+    model.addFlakeNode(pt.x, pt.y, { radius: state.brushRadius, tintId: state.tintId, seed });
+    if (mp) mp.queueScoop(pt.x, pt.y, { radius: state.brushRadius, tintId: state.tintId, seed });
     sfx.playCrunch();
   } else if (state.tool === 'sculpt') {
     if (state.sculptMode === 'push') {
       sculptPush(model, pt.x, pt.y, { radius: state.sculptRadius, strength: 15 });
+      if (mp)
+        mp.queueSculpt('push', pt.x, pt.y, 0, 0, { radius: state.sculptRadius, strength: 15 });
       sfx.playSculpt();
     }
   } else if (state.tool === 'candy') {
     const def = getCandyDef(state.candyType);
-    model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant });
+    const seed = hashSeed(model.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
+    model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant, seed });
+    if (mp) mp.queueCandy(state.candyType, state.candyVariant, pt.x, pt.y, seed);
     if (def.mode === 'scatter') sfx.playSprinkle();
     else sfx.playCandyPlink();
   } else if (state.tool === 'icing') {
@@ -518,6 +719,7 @@ canvas.addEventListener('pointerdown', (e) => {
     sfx.playSculpt();
   } else if (state.tool === 'erase') {
     eraseAt(model, pt.x, pt.y, { radius: state.eraseRadius, target: state.eraseTarget });
+    if (mp) mp.queueErase(state.eraseTarget, state.eraseRadius, pt.x, pt.y);
   }
 
   updateToolbarButtons();
@@ -533,6 +735,10 @@ canvas.addEventListener('pointermove', (e) => {
   cursor.tool = state.tool;
   cursor.radius = getActiveCursorRadius();
 
+  if (mp && mp.isActive()) {
+    mp.sendCursor(pt.x, pt.y, state.tool, cursor.radius);
+  }
+
   if (!isPointerDown || !lastPt) {
     requestRender();
     return;
@@ -544,6 +750,7 @@ canvas.addEventListener('pointermove', (e) => {
       tintId: state.tintId,
     });
     if (added.length) {
+      if (mp) mp.queueScoop(pt.x, pt.y, { radius: state.brushRadius, tintId: state.tintId });
       lastPt = pt;
       sfx.playCrunch();
     }
@@ -551,6 +758,9 @@ canvas.addEventListener('pointermove', (e) => {
     if (state.sculptMode === 'push') {
       if (Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) >= 4) {
         sculptPush(model, pt.x, pt.y, { radius: state.sculptRadius, strength: 11 });
+        if (mp) {
+          mp.queueSculpt('push', pt.x, pt.y, 0, 0, { radius: state.sculptRadius, strength: 11 });
+        }
         lastPt = pt;
         sfx.playSculpt();
       }
@@ -559,6 +769,12 @@ canvas.addEventListener('pointermove', (e) => {
       const dy = pt.y - lastPt.y;
       if (Math.hypot(dx, dy) >= 2) {
         sculptNudge(model, pt.x, pt.y, dx, dy, { radius: state.sculptRadius, strength: 0.72 });
+        if (mp) {
+          mp.queueSculpt('nudge', pt.x, pt.y, dx, dy, {
+            radius: state.sculptRadius,
+            strength: 0.72,
+          });
+        }
         lastPt = pt;
         sfx.playSculpt();
       }
@@ -566,7 +782,9 @@ canvas.addEventListener('pointermove', (e) => {
   } else if (state.tool === 'candy') {
     const def = getCandyDef(state.candyType);
     if (lastCandyPt && Math.hypot(pt.x - lastCandyPt.x, pt.y - lastCandyPt.y) >= def.minDragStep) {
-      model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant });
+      const seed = hashSeed(model.seedCounter++, Math.round(pt.x * 10), Math.round(pt.y * 10));
+      model.addCandy(state.candyType, pt.x, pt.y, { variant: state.candyVariant, seed });
+      if (mp) mp.queueCandy(state.candyType, state.candyVariant, pt.x, pt.y, seed);
       lastCandyPt = pt;
       if (def.mode === 'scatter') sfx.playSprinkle();
       else sfx.playCandyPlink();
@@ -575,13 +793,21 @@ canvas.addEventListener('pointermove', (e) => {
     model.extendIcingStroke(activeIcingStroke, pt.x, pt.y);
   } else if (state.tool === 'erase') {
     eraseAt(model, pt.x, pt.y, { radius: state.eraseRadius, target: state.eraseTarget });
+    if (mp) mp.queueErase(state.eraseTarget, state.eraseRadius, pt.x, pt.y);
   }
 
   updateOrderCard();
+  updateToolbarButtons();
   requestRender();
 });
 
 function endPointer() {
+  if (mp && mp.isActive()) {
+    if (activeIcingStroke) {
+      mp.sendIcingStroke(activeIcingStroke);
+    }
+    mp.flushStroke();
+  }
   isPointerDown = false;
   lastPt = null;
   lastCandyPt = null;
@@ -611,6 +837,7 @@ document.querySelectorAll('[data-tool]').forEach((btn) => {
 stencilSelect.addEventListener('change', () => {
   state.stencil = stencilSelect.value;
   letterInput.hidden = state.stencil !== 'letter';
+  if (mp && mp.isActive()) mp.sendStencil(state.stencil, state.letter);
   syncUrl();
   requestRender();
 });
@@ -618,11 +845,15 @@ stencilSelect.addEventListener('change', () => {
 letterInput.addEventListener('input', () => {
   state.letter = sanitizeLetter(letterInput.value);
   letterInput.value = state.letter;
+  if (mp && mp.isActive()) mp.sendStencil(state.stencil, state.letter);
   syncUrl();
   requestRender();
 });
 
 modeFreeBtn.addEventListener('click', () => {
+  if (mp && mp.isActive()) return;
+  clearTimeout(soloAdvanceTimer);
+  soloAdvanceTimer = null;
   state.mode = 'free';
   updateToolbarButtons();
   updateOrderCard();
@@ -630,6 +861,7 @@ modeFreeBtn.addEventListener('click', () => {
 });
 
 modeOrdersBtn.addEventListener('click', () => {
+  if (mp && mp.isActive()) return;
   state.mode = 'orders';
   loadOrder(state.orderIndex);
 });
@@ -674,17 +906,94 @@ coolBtn.addEventListener('click', () => {
     showToast('Scoop some cornflakes onto the waxed paper first!');
     return;
   }
-  model.setCooled(true);
+
+  const mpActive = Boolean(mp && mp.isActive());
+
+  // Holiday Orders mode: cool & auto-submit when ready
+  if (state.mode === 'orders') {
+    const order = getCurrentOrder();
+    const evalRes = evaluateOrder(model, order);
+
+    if (evalRes.completed) {
+      if (mpActive && mp.getMode() === 'multi_orders') {
+        const sent = mp.submitActiveOrder(evalRes.stars);
+        if (!sent) {
+          showToast('This order has already been delivered!');
+        }
+        return;
+      }
+
+      // Solo Holiday Order auto-submit
+      model.setCooled(true);
+      fx.startCooling(model.nodes);
+      fx.celebrate(500, 350);
+      sfx.playChime();
+      const saved = autoSaveCurrentTrayToTin({
+        mode: 'orders',
+        order,
+        stars: evalRes.stars,
+        multiplayer: false,
+      });
+      updateToolbarButtons();
+      requestRender();
+      const starStr = '★'.repeat(evalRes.stars);
+      showToast(
+        `Delivered to ${order.customer}! ${starStr}${saved ? ' Saved to Cookie Tin' : ''} — next order coming up…`
+      );
+      clearTimeout(soloAdvanceTimer);
+      soloAdvanceTimer = setTimeout(() => {
+        if (state.mode === 'orders' && !(mp && mp.isActive())) {
+          loadOrder(state.orderIndex + 1);
+        }
+      }, 1300);
+      return;
+    }
+
+    // Order not yet complete — still cool & set, and guide the player
+    model.setCooled(true);
+    fx.startCooling(model.nodes);
+    sfx.playChime();
+    if (mpActive) mp.sendCool();
+    updateToolbarButtons();
+    requestRender();
+    const remaining = evalRes.checks
+      .filter((c) => !c.passed)
+      .map((c) => c.title || c.label)
+      .join(', ');
+    showToast(
+      `Cooled & set! Finish ${remaining || 'the checklist'} to deliver to ${order.customer}.`
+    );
+    return;
+  }
+
+  // Free Bake mode: cool & auto-add to Cookie Tin
+  const alreadySaved = model.cooled && lastAutoSavedVersion === model.version;
+  if (!model.cooled) {
+    model.setCooled(true);
+  }
   fx.startCooling(model.nodes);
   sfx.playChime();
+  if (mpActive) mp.sendCool();
+
+  if (!alreadySaved) {
+    const saved = autoSaveCurrentTrayToTin({ mode: 'free', multiplayer: mpActive });
+    showToast(
+      saved
+        ? `Cooled & set! Saved "${saved.name}" to your Cookie Tin.`
+        : 'Cooled & set (15 min fast-forward)! Ready for your Cookie Tin or Share.'
+    );
+  } else {
+    showToast('Cooled & set! Already saved in your Cookie Tin.');
+  }
   updateToolbarButtons();
-  showToast('Cooled & set (15 min fast-forward)! Ready for your Cookie Tin or Share.');
   requestRender();
 });
 
 clearBtn.addEventListener('click', () => {
   if (model.isEmpty()) return;
-  model.clear({ recordUndo: true });
+  const mpActive = Boolean(mp && mp.isActive());
+  model.clear({ recordUndo: !mpActive });
+  if (mpActive) mp.sendClear();
   updateToolbarButtons();
   updateOrderCard();
   requestRender();
@@ -727,7 +1036,38 @@ const modals = setupModals({
     updateOrderCard();
     requestRender();
   },
+  onTinChanged: updateTinButtonBadge,
   showToast,
+});
+
+// Multiplayer adapter (zero network calls unless ?room= is in URL or player opens Multiplayer UI)
+mp = createMultiplayerAdapter({
+  model,
+  state,
+  fx,
+  sfx,
+  hudEl: mpHudEl,
+  orderQueueEl: mpOrderQueueEl,
+  onSyncUi: () => {
+    updateToolbarButtons();
+    updateOrderCard();
+  },
+  onStencilChange: (stencil, letter) => {
+    state.stencil = stencil;
+    state.letter = sanitizeLetter(letter);
+    stencilSelect.value = state.stencil;
+    letterInput.value = state.letter;
+    letterInput.hidden = state.stencil !== 'letter';
+    requestRender();
+  },
+  onApplyOrder: (order) => {
+    applyOrderVisuals(order);
+  },
+  onAutoSaveTin: (opts) => {
+    autoSaveCurrentTrayToTin(opts);
+  },
+  showToast,
+  requestRender,
 });
 
 document.getElementById('recipe-btn').addEventListener('click', modals.openRecipe);
@@ -786,6 +1126,7 @@ if (window.location.hash && window.location.hash.includes('cookie=')) {
 
 // Initial UI setup
 updateToolbarButtons();
+updateTinButtonBadge();
 renderSubControls();
 updateOrderCard();
 updateMuteButton(audioSync.isMuted());

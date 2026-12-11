@@ -5,7 +5,15 @@
 import { encodeTrayHash, deserializeTray } from '../core/serializer.js';
 import { exportTrayPng, createTrayThumbnail } from '../render/exporter.js';
 
-export function setupModals({ model, renderer, cookieTin, sfx, onTrayLoaded, showToast }) {
+export function setupModals({
+  model,
+  renderer,
+  cookieTin,
+  sfx,
+  onTrayLoaded,
+  onTinChanged,
+  showToast,
+}) {
   const recipeModal = document.getElementById('recipe-modal');
   const tinModal = document.getElementById('tin-modal');
   const shareModal = document.getElementById('share-modal');
@@ -78,6 +86,7 @@ export function setupModals({ model, renderer, cookieTin, sfx, onTrayLoaded, sho
       delBtn.addEventListener('click', () => {
         cookieTin.remove(item.id);
         renderTin();
+        if (onTinChanged) onTinChanged();
       });
 
       actions.appendChild(loadBtn);
@@ -99,6 +108,7 @@ export function setupModals({ model, renderer, cookieTin, sfx, onTrayLoaded, sho
     tinNameInput.value = '';
     sfx.playChime();
     renderTin();
+    if (onTinChanged) onTinChanged();
     showToast(`Saved "${name}" to your Cookie Tin!`);
   });
 

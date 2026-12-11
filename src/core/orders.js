@@ -4,6 +4,7 @@
  */
 
 import { evaluateStencilCoverage } from './stencils.js';
+import { mulberry32, hashSeed } from './rng.js';
 
 export const HOLIDAY_ORDERS = [
   {
@@ -95,6 +96,32 @@ export function getOrderById(id) {
 }
 
 /**
+ * Create a deterministic seeded multi-order shift queue for collaborative fulfillment.
+ */
+export function createOrderShift(seed, count = HOLIDAY_ORDERS.length) {
+  const safeCount = Math.max(
+    1,
+    Math.min(HOLIDAY_ORDERS.length, Number(count) || HOLIDAY_ORDERS.length)
+  );
+  const pool = HOLIDAY_ORDERS.map((o) => o.id);
+  const rng = mulberry32(hashSeed(Number(seed) || 1225, safeCount, 31));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+  }
+  return pool.slice(0, safeCount).map((orderId, slot) => ({
+    slot,
+    orderId,
+    status: 'pending', // 'pending' | 'completed'
+    stars: 0,
+    submittedBy: null,
+    submittedByName: '',
+  }));
+}
+
+/**
  * Gently evaluate a tray against an order. Always encouraging!
  */
 export function evaluateOrder(model, order) {
@@ -105,8 +132,18 @@ export function evaluateOrder(model, order) {
 
   const checks = [];
   const shapePassed = coverage >= minCov;
+  const covPct = Math.round(coverage * 100);
+  const targetCovPct = Math.round(minCov * 100);
+  const shapeProgress = minCov > 0 ? Math.min(1, coverage / minCov) : 1;
   checks.push({
-    label: `Shape (${Math.round(coverage * 100)}%)`,
+    id: 'shape',
+    kind: 'shape',
+    title: 'Cookie Shape',
+    label: `Shape (${covPct}%)`,
+    current: covPct,
+    target: targetCovPct,
+    unit: '%',
+    progress: shapeProgress,
     passed: shapePassed,
   });
 
@@ -117,7 +154,15 @@ export function evaluateOrder(model, order) {
     const passed = have >= cr.min;
     if (passed) candyChecksPassed++;
     checks.push({
+      id: `candy:${cr.type}`,
+      kind: 'candy',
+      candyType: cr.type,
+      title: cr.label,
       label: `${cr.label} (${have}/${cr.min})`,
+      current: have,
+      target: cr.min,
+      unit: '',
+      progress: cr.min > 0 ? Math.min(1, have / cr.min) : 1,
       passed,
     });
   }
@@ -126,7 +171,14 @@ export function evaluateOrder(model, order) {
   if (req.requireIcing) {
     icingPassed = stats.icingCount > 0;
     checks.push({
+      id: 'icing',
+      kind: 'icing',
+      title: 'Piped Icing Trim',
       label: 'Piped Icing Trim',
+      current: Math.min(1, stats.icingCount),
+      target: 1,
+      unit: '',
+      progress: icingPassed ? 1 : 0,
       passed: icingPassed,
     });
   }
@@ -141,6 +193,20 @@ export function evaluateOrder(model, order) {
     } else if (shapePassed || (allCandiesPassed && coverage >= minCov * 0.5)) {
       stars = 1;
     }
+  }
+
+  // Smooth 0..1 readiness meter aligned with star milestones:
+  // 0..0.67 tracks completion of all checklist goals (2★ ready),
+  // 0.67..1.0 tracks the extra polish needed for 3★ perfection.
+  const avgGoalProgress =
+    checks.length > 0 ? checks.reduce((acc, c) => acc + c.progress, 0) / checks.length : 0;
+  let overallProgress = avgGoalProgress * 0.67;
+  if (stars >= 3) {
+    overallProgress = 1;
+  } else if (shapePassed && allCandiesPassed) {
+    const extraCov = Math.min(1, Math.max(0, (coverage - minCov) / 0.18));
+    const extraNeat = Math.min(1, Math.max(0, neatness / 0.65));
+    overallProgress = 0.67 + Math.max(extraCov, extraNeat) * 0.33;
   }
 
   let message = 'Scoop some cornflakes onto the waxed paper to get started!';
@@ -159,6 +225,7 @@ export function evaluateOrder(model, order) {
     coverage,
     neatness,
     checks,
+    overallProgress: Math.max(0, Math.min(1, overallProgress)),
     completed: stars >= 2,
     message,
   };
