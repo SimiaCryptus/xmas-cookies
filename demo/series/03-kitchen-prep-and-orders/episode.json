@@ -3,7 +3,7 @@
   "slug": "03-kitchen-prep-and-orders",
   "title": "Episode 3 — Kitchen Prep & Holiday Orders",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-11T09:53:50.127Z",
+  "generatedAt": "2026-12-11T16:33:06.517Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 71.56,
+    "durationSec": 72,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles."
         }
       ],
-      "durationMs": 71133
+      "durationMs": 71576
     }
   ]
 }

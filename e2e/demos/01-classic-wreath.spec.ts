@@ -119,7 +119,7 @@ defineEpisode(
       await clickEl(page, "#cool-btn", paced);
       if (paced) await page.waitForTimeout(900);
     });
-    await expect(page.locator("#cool-btn")).toContainText("Set!");
+    await expect(page.locator("#cool-btn")).toContainText("Set & Saved!");
     await demo.capture(page, "04-cooled-and-set", "Cooled and set wreath ready for the Cookie Tin.");
 
     await narrator.say(page, NARRATION.closing);

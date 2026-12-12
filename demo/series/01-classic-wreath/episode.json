@@ -3,7 +3,7 @@
   "slug": "01-classic-wreath",
   "title": "Episode 1 — Classic Cornflake Wreaths",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-11T09:51:21.362Z",
+  "generatedAt": "2026-12-11T16:30:37.828Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 66.48,
+    "durationSec": 66.2,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Cooled and set wreath ready for the Cookie Tin."
         }
       ],
-      "durationMs": 66039
+      "durationMs": 65908
     }
   ]
 }

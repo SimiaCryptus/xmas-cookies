@@ -3,7 +3,7 @@
   "slug": "04-recipe-tin-and-themes",
   "title": "Episode 4 — Cookie Tin, Recipe Card & Themes",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-11T09:55:22.411Z",
+  "generatedAt": "2026-12-11T16:34:38.259Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 84.76,
+    "durationSec": 84.68,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Studio in Synthwave theme with Classic Mode active while food colors stay crisp."
         }
       ],
-      "durationMs": 84326
+      "durationMs": 84318
     }
   ]
 }

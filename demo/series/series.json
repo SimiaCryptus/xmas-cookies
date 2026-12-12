@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-11T09:55:23.283Z",
+  "generatedAt": "2026-12-11T16:34:38.823Z",
   "episodes": [
     {
       "slug": "01-classic-wreath",
       "title": "Episode 1 — Classic Cornflake Wreaths",
-      "duration": "66.5s",
-      "durationSec": 66.48,
+      "duration": "66.2s",
+      "durationSec": 66.2,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-candy-pantry-and-shapes",
       "title": "Episode 2 — Trees, Monograms & Candy Pantry",
-      "duration": "64.5s",
-      "durationSec": 64.48,
+      "duration": "64.9s",
+      "durationSec": 64.88,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-kitchen-prep-and-orders",
       "title": "Episode 3 — Kitchen Prep & Holiday Orders",
-      "duration": "71.6s",
-      "durationSec": 71.56,
+      "duration": "72.0s",
+      "durationSec": 72,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-recipe-tin-and-themes",
       "title": "Episode 4 — Cookie Tin, Recipe Card & Themes",
-      "duration": "84.8s",
-      "durationSec": 84.76,
+      "duration": "84.7s",
+      "durationSec": 84.68,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
