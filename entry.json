@@ -1,6 +1,9 @@
 {
   "id": "xmas-cookies",
   "title": "Xmas Cookies",
+  "tags": [
+    "Creative & Sandbox"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
