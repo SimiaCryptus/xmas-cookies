@@ -94,7 +94,7 @@ export class TrayRenderer {
     return { x: lx, y: ly };
   }
 
-  _rebuildBackground(stencilId, letter) {
+  _rebuildBackground(stencilId, letter, stencilOpacity = 1.0) {
     const ctx = this.bgCtx;
     ctx.clearRect(0, 0, TRAY_WIDTH, TRAY_HEIGHT);
 
@@ -174,11 +174,16 @@ export class TrayRenderer {
 
     // 3. Optional faint under-paper tracing stencil
     const shapes = getStencilShapes(stencilId, letter);
+    const opacityScale = Math.max(0.05, Math.min(1.6, Number(stencilOpacity) || 1.0));
     if (shapes.length > 0) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(65, 118, 158, 0.34)';
-      ctx.fillStyle = 'rgba(72, 132, 176, 0.08)';
-      ctx.lineWidth = 3;
+      const strokeAlpha = Math.min(0.85, 0.34 * opacityScale);
+      const fillAlpha = Math.min(0.24, 0.08 * opacityScale);
+      const polyFillAlpha = Math.min(0.28, 0.11 * opacityScale);
+      const polyStrokeAlpha = Math.min(0.85, 0.36 * opacityScale);
+      ctx.strokeStyle = `rgba(65, 118, 158, ${strokeAlpha.toFixed(3)})`;
+      ctx.fillStyle = `rgba(72, 132, 176, ${fillAlpha.toFixed(3)})`;
+      ctx.lineWidth = opacityScale > 1.15 ? 3.5 : 3;
       ctx.setLineDash([10, 8]);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -212,11 +217,11 @@ export class TrayRenderer {
           s.points.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
           ctx.lineWidth = s.width;
           ctx.setLineDash([]);
-          ctx.strokeStyle = 'rgba(72, 132, 176, 0.11)';
+          ctx.strokeStyle = `rgba(72, 132, 176, ${polyFillAlpha.toFixed(3)})`;
           ctx.stroke();
-          ctx.lineWidth = 3;
+          ctx.lineWidth = opacityScale > 1.15 ? 3.5 : 3;
           ctx.setLineDash([10, 8]);
-          ctx.strokeStyle = 'rgba(65, 118, 158, 0.36)';
+          ctx.strokeStyle = `rgba(65, 118, 158, ${polyStrokeAlpha.toFixed(3)})`;
           ctx.stroke();
           ctx.restore();
         }
@@ -599,11 +604,18 @@ export class TrayRenderer {
    */
   render(
     model,
-    { stencilId = 'none', letter = 'M', cursor = null, fx = null, remoteCursors = null } = {}
+    {
+      stencilId = 'none',
+      letter = 'M',
+      stencilOpacity = 1.0,
+      cursor = null,
+      fx = null,
+      remoteCursors = null,
+    } = {}
   ) {
-    const stencilKey = `${stencilId}:${letter}`;
+    const stencilKey = `${stencilId}:${letter}:${stencilOpacity}`;
     if (this.cachedStencilKey !== stencilKey) {
-      this._rebuildBackground(stencilId, letter);
+      this._rebuildBackground(stencilId, letter, stencilOpacity);
       this.cachedStencilKey = stencilKey;
     }
 
@@ -729,8 +741,8 @@ export class TrayRenderer {
       ctx.drawImage(this.bgCanvas, 0, 0);
       this.cachedStencilKey = null;
       if (prevKey) {
-        const [sid, ch] = prevKey.split(':');
-        this._rebuildBackground(sid, ch);
+        const [sid, ch, op] = prevKey.split(':');
+        this._rebuildBackground(sid, ch, op ? Number(op) : 1.0);
         this.cachedStencilKey = prevKey;
       }
     }

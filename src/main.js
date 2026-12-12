@@ -27,6 +27,8 @@ import { createTrayThumbnail } from './render/exporter.js';
 import { KitchenSfxEngine } from './audio/sfxEngine.js';
 import { createAudioSync } from './audio/audioSync.js';
 import { createThemeSync } from './themeSync.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 import { createPrepFlow } from './ui/prepFlow.js';
 import { setupModals } from './ui/modals.js';
@@ -69,6 +71,10 @@ const urlSettings = createUrlSettings({
         DEFAULT_TINT_ID
       ),
     },
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+    },
   },
 });
 
@@ -93,6 +99,8 @@ const state = {
   letter: initialUrl.letter,
   orderIndex: 0,
   lastOrderStars: 0,
+  difficultyId: DEFAULT_DIFFICULTY,
+  difficultyConfig: getDifficultyConfig(DEFAULT_DIFFICULTY),
 };
 
 // DOM references
@@ -100,6 +108,7 @@ const canvas = document.getElementById('tray-canvas');
 const renderer = new TrayRenderer(canvas);
 const subControlsEl = document.getElementById('tool-subcontrols');
 const stencilSelect = document.getElementById('stencil-select');
+const difficultySelect = document.getElementById('difficulty-select');
 const letterInput = document.getElementById('letter-input');
 const modeFreeBtn = document.getElementById('mode-free-btn');
 const modeOrdersBtn = document.getElementById('mode-orders-btn');
@@ -113,12 +122,16 @@ const muteBtn = document.getElementById('mute-btn');
 const clearBtn = document.getElementById('clear-btn');
 const orderCardEl = document.getElementById('order-card');
 const orderDeliverBtn = document.getElementById('order-deliver-btn');
+const orderTimerEl = document.getElementById('order-timer');
 const mpHudEl = document.getElementById('mp-hud');
 const mpOrderQueueEl = document.getElementById('mp-order-queue');
 const toastEl = document.getElementById('toast');
 
 let lastAutoSavedVersion = -1;
 let soloAdvanceTimer = null;
+let orderTimerInterval = null;
+let orderTimeRemaining = 0;
+let difficultyBooted = false;
 let mp = null;
 
 function updateTinButtonBadge() {
@@ -209,7 +222,61 @@ function syncUrl() {
     stencil: state.stencil,
     letter: state.stencil === 'letter' ? state.letter : 'M',
     tint: state.tintId,
+    difficulty: state.difficultyId,
   });
+}
+
+function formatTimer(sec) {
+  const safe = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function stopOrderTimer() {
+  clearInterval(orderTimerInterval);
+  orderTimerInterval = null;
+  orderTimeRemaining = 0;
+  if (orderTimerEl) {
+    orderTimerEl.hidden = true;
+    orderTimerEl.classList.remove('warning');
+  }
+}
+
+function renderOrderTimer() {
+  if (!orderTimerEl) return;
+  orderTimerEl.hidden = false;
+  orderTimerEl.textContent = `⏱ ${formatTimer(orderTimeRemaining)}`;
+  orderTimerEl.classList.toggle('warning', orderTimeRemaining <= 15);
+}
+
+function startOrderTimer() {
+  const limit = state.difficultyConfig.orderTimeLimitSec;
+  const mpActive = Boolean(mp && mp.isActive());
+  if (state.mode !== 'orders' || mpActive || !limit) {
+    stopOrderTimer();
+    return;
+  }
+  clearInterval(orderTimerInterval);
+  orderTimeRemaining = limit;
+  renderOrderTimer();
+  orderTimerInterval = setInterval(() => {
+    if (state.mode !== 'orders' || (mp && mp.isActive())) {
+      stopOrderTimer();
+      return;
+    }
+    orderTimeRemaining = Math.max(0, orderTimeRemaining - 1);
+    renderOrderTimer();
+    if (orderTimeRemaining <= 0) {
+      stopOrderTimer();
+      const order = getCurrentOrder();
+      showToast(`Time's up for ${order.title}! Fresh sheet ready — give it another go!`);
+      model.clear({ recordUndo: true });
+      applyOrderVisuals(order);
+      startOrderTimer();
+      requestRender();
+    }
+  }, 1000);
 }
 
 function frame(ts) {
@@ -222,6 +289,7 @@ function frame(ts) {
   renderer.render(model, {
     stencilId: state.stencil,
     letter: state.letter,
+    stencilOpacity: state.difficultyConfig.stencilOpacity,
     cursor,
     fx,
     remoteCursors,
@@ -246,7 +314,7 @@ function updateToolbarButtons() {
 
   if (state.mode === 'orders') {
     const activeOrd = getCurrentOrder();
-    const ev = activeOrd ? evaluateOrder(model, activeOrd) : null;
+    const ev = activeOrd ? evaluateOrder(model, activeOrd, state.difficultyConfig) : null;
     if (ev && ev.completed) {
       coolBtn.textContent = '❄ Cool & Deliver';
       coolBtn.classList.add('btn-success');
@@ -485,6 +553,18 @@ function getCheckGraphic(ch) {
       svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13 Q7 4 10 10 T17 7" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"/></svg>',
     };
   }
+  if (ch.kind === 'neatness') {
+    return {
+      color: '#6ec6ff',
+      svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="3" fill="none" stroke="#6ec6ff" stroke-width="2.5"/><path d="M7 10.5 L9.2 12.6 L13.5 7.8" fill="none" stroke="#6ec6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+  }
+  if (ch.kind === 'tint') {
+    return {
+      color: '#f2c138',
+      svg: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 C10 3 5 9.5 5 12.8 A5 5 0 0 0 15 12.8 C15 9.5 10 3 10 3 Z" fill="#f2c138"/></svg>',
+    };
+  }
   switch (ch.candyType) {
     case 'redhot':
       return {
@@ -545,7 +625,7 @@ function updateOrderCard() {
   }
   orderCardEl.hidden = false;
   const order = getCurrentOrder();
-  const evalRes = evaluateOrder(model, order);
+  const evalRes = evaluateOrder(model, order, state.difficultyConfig);
 
   orderCardEl.classList.toggle('ready', evalRes.completed);
   orderCardEl.querySelector('#order-title').textContent = order.title;
@@ -576,7 +656,7 @@ function updateOrderCard() {
     const graphic = getCheckGraphic(ch);
     const pct = Math.round((ch.progress ?? (ch.passed ? 1 : 0)) * 100);
     const countText =
-      ch.kind === 'shape'
+      ch.kind === 'shape' || ch.kind === 'neatness' || ch.kind === 'tint'
         ? `${ch.current}% / ${ch.target}%`
         : ch.kind === 'icing'
           ? ch.passed
@@ -638,6 +718,7 @@ function loadOrder(idx) {
   const order = HOLIDAY_ORDERS[state.orderIndex];
   model.clear({ recordUndo: true });
   applyOrderVisuals(order);
+  startOrderTimer();
   syncUrl();
   requestRender();
 }
@@ -854,6 +935,7 @@ modeFreeBtn.addEventListener('click', () => {
   if (mp && mp.isActive()) return;
   clearTimeout(soloAdvanceTimer);
   soloAdvanceTimer = null;
+  stopOrderTimer();
   state.mode = 'free';
   updateToolbarButtons();
   updateOrderCard();
@@ -912,7 +994,7 @@ coolBtn.addEventListener('click', () => {
   // Holiday Orders mode: cool & auto-submit when ready
   if (state.mode === 'orders') {
     const order = getCurrentOrder();
-    const evalRes = evaluateOrder(model, order);
+    const evalRes = evaluateOrder(model, order, state.difficultyConfig);
 
     if (evalRes.completed) {
       if (mpActive && mp.getMode() === 'multi_orders') {
@@ -924,6 +1006,7 @@ coolBtn.addEventListener('click', () => {
       }
 
       // Solo Holiday Order auto-submit
+      stopOrderTimer();
       model.setCooled(true);
       fx.startCooling(model.nodes);
       fx.celebrate(500, 350);
@@ -1124,10 +1207,49 @@ if (window.location.hash && window.location.hash.includes('cookie=')) {
   }
 }
 
+// Site-wide Difficulty Sync (Grades 3–10 [Normal], Hard, Very Hard, Insane)
+const difficultySync = createDifficultySync({
+  onApply: (info, { source }) => {
+    const prevLimit = state.difficultyConfig.orderTimeLimitSec;
+    state.difficultyId = info.id;
+    state.difficultyConfig = getDifficultyConfig(info.id);
+    if (difficultySelect && difficultySelect.options.length > 0) {
+      difficultySelect.value = info.id;
+    }
+    if (!difficultyBooted) return;
+    syncUrl();
+    updateToolbarButtons();
+    updateOrderCard();
+    if (state.mode === 'orders' && !(mp && mp.isActive())) {
+      const nextLimit = state.difficultyConfig.orderTimeLimitSec;
+      if (!nextLimit) {
+        stopOrderTimer();
+      } else if (!prevLimit || orderTimeRemaining > nextLimit) {
+        startOrderTimer();
+      }
+    }
+    requestRender();
+    if (source === 'bar' || source === 'storage') {
+      showToast(`Difficulty: ${info.label}`);
+    }
+  },
+});
+
+if (difficultySelect) {
+  difficultySync.populateSelect(difficultySelect);
+  difficultySelect.addEventListener('change', () => {
+    difficultySync.set(difficultySelect.value);
+  });
+}
+difficultyBooted = true;
+
 // Initial UI setup
 updateToolbarButtons();
 updateTinButtonBadge();
 renderSubControls();
 updateOrderCard();
+if (state.mode === 'orders') {
+  startOrderTimer();
+}
 updateMuteButton(audioSync.isMuted());
 requestRender();

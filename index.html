@@ -44,6 +44,12 @@
             class="select-ctrl"
             aria-label="Wax-paper tracing guide"
           ></select>
+          <select
+            id="difficulty-select"
+            class="select-ctrl difficulty-select"
+            aria-label="Difficulty level"
+            title="Difficulty level (Grades 3–10 & Challenge Tiers)"
+          ></select>
           <input
             id="letter-input"
             class="letter-input"
@@ -94,7 +100,10 @@
             <h3 id="order-title">Classic Cornflake Wreath</h3>
             <span id="order-stars" class="order-stars">☆☆☆</span>
           </div>
-          <p id="order-customer" class="order-customer"></p>
+          <div class="order-meta-row">
+            <p id="order-customer" class="order-customer"></p>
+            <span id="order-timer" class="order-timer" hidden aria-live="off"></span>
+          </div>
           <div id="order-meter" class="order-meter" aria-label="Order readiness progress">
             <div class="order-meter-track">
               <div id="order-meter-fill" class="order-meter-fill" style="width: 0%"></div>

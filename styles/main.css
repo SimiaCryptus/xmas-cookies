@@ -230,10 +230,36 @@ input:focus-visible {
   white-space: nowrap;
 }
 
+.order-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+
 .order-customer {
   font-size: 12px;
   color: var(--color-text-muted, #9aa6b8);
-  margin: 2px 0 8px;
+  margin: 0;
+}
+
+.order-timer {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--color-surface-2, #252c38);
+  border: 1px solid var(--color-border, #394252);
+  color: var(--color-text, #eef2f7);
+  white-space: nowrap;
+}
+
+.order-timer.warning {
+  background: rgba(242, 92, 102, 0.18);
+  border-color: var(--color-danger, #f25c66);
+  color: var(--color-danger, #f25c66);
 }
 
 /* Overall Order Readiness Milestone Meter */

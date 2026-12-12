@@ -5,6 +5,7 @@
 
 import { evaluateStencilCoverage } from './stencils.js';
 import { mulberry32, hashSeed } from './rng.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 export const HOLIDAY_ORDERS = [
   {
@@ -121,14 +122,34 @@ export function createOrderShift(seed, count = HOLIDAY_ORDERS.length) {
   }));
 }
 
+function formatScaledCandyTitle(label, target) {
+  if (typeof label !== 'string') return `${target}+ Candies`;
+  if (/^\d+\+/.test(label)) {
+    return label.replace(/^\d+\+/, `${target}+`);
+  }
+  return label;
+}
+
 /**
  * Gently evaluate a tray against an order. Always encouraging!
+ * Accepts an optional difficulty ID or config from getDifficultyConfig().
  */
-export function evaluateOrder(model, order) {
+export function evaluateOrder(model, order, difficultyOrConfig = 'grade-10') {
+  const cfg =
+    difficultyOrConfig &&
+    typeof difficultyOrConfig === 'object' &&
+    typeof difficultyOrConfig.coverageMultiplier === 'number'
+      ? difficultyOrConfig
+      : getDifficultyConfig(difficultyOrConfig);
+
   const { coverage, neatness } = evaluateStencilCoverage(model, order.stencil);
   const stats = model.getStats();
   const req = order.requirements || {};
-  const minCov = req.minCoverage ?? 0.4;
+  const baseMinCov = req.minCoverage ?? 0.4;
+  const minCov =
+    cfg.coverageMultiplier === 1
+      ? baseMinCov
+      : Math.min(0.82, Math.max(0.15, baseMinCov * cfg.coverageMultiplier));
 
   const checks = [];
   const shapePassed = coverage >= minCov;
@@ -150,19 +171,22 @@ export function evaluateOrder(model, order) {
   let candyChecksPassed = 0;
   const candyReqs = req.candies || [];
   for (const cr of candyReqs) {
+    const targetCount =
+      cfg.candyMultiplier === 1 ? cr.min : Math.max(1, Math.round(cr.min * cfg.candyMultiplier));
     const have = stats.candyCounts[cr.type] || 0;
-    const passed = have >= cr.min;
+    const passed = have >= targetCount;
     if (passed) candyChecksPassed++;
+    const title = targetCount === cr.min ? cr.label : formatScaledCandyTitle(cr.label, targetCount);
     checks.push({
       id: `candy:${cr.type}`,
       kind: 'candy',
       candyType: cr.type,
-      title: cr.label,
-      label: `${cr.label} (${have}/${cr.min})`,
+      title,
+      label: `${title} (${have}/${targetCount})`,
       current: have,
-      target: cr.min,
+      target: targetCount,
       unit: '',
-      progress: cr.min > 0 ? Math.min(1, have / cr.min) : 1,
+      progress: targetCount > 0 ? Math.min(1, have / targetCount) : 1,
       passed,
     });
   }
@@ -183,12 +207,60 @@ export function evaluateOrder(model, order) {
     });
   }
 
+  let neatnessPassed = true;
+  if (cfg.minNeatness > 0) {
+    const neatPct = Math.round(neatness * 100);
+    const targetNeatPct = Math.round(cfg.minNeatness * 100);
+    neatnessPassed = stats.nodeCount > 0 && neatness >= cfg.minNeatness;
+    checks.push({
+      id: 'neatness',
+      kind: 'neatness',
+      title: 'Neat Edges',
+      label: `Neat Edges (${neatPct}%)`,
+      current: neatPct,
+      target: targetNeatPct,
+      unit: '%',
+      progress: cfg.minNeatness > 0 ? Math.min(1, neatness / cfg.minNeatness) : 1,
+      passed: neatnessPassed,
+    });
+  }
+
+  let tintPassed = true;
+  if (cfg.requireTintMatch && order.recommendedTint) {
+    let matchingNodes = 0;
+    for (let i = 0; i < model.nodes.length; i++) {
+      if (model.nodes[i].tintId === order.recommendedTint) matchingNodes++;
+    }
+    const tintRatio = model.nodes.length > 0 ? matchingNodes / model.nodes.length : 0;
+    const tintPct = Math.round(tintRatio * 100);
+    const targetTintPct = Math.round(cfg.tintMatchRatio * 100);
+    tintPassed = model.nodes.length > 0 && tintRatio >= cfg.tintMatchRatio;
+    checks.push({
+      id: 'tint',
+      kind: 'tint',
+      title: 'Recipe Color',
+      label: `Recipe Color (${tintPct}%)`,
+      current: tintPct,
+      target: targetTintPct,
+      unit: '%',
+      progress: cfg.tintMatchRatio > 0 ? Math.min(1, tintRatio / cfg.tintMatchRatio) : 1,
+      passed: tintPassed,
+    });
+  }
+
   const allCandiesPassed = candyChecksPassed === candyReqs.length && icingPassed;
+  const allExtraChecksPassed = neatnessPassed && tintPassed;
+  const allGoalsPassed = shapePassed && allCandiesPassed && allExtraChecksPassed;
+  const threeStarCovTarget = Math.min(0.92, minCov + cfg.threeStarExtraCoverage);
+
   let stars = 0;
   if (stats.nodeCount > 0) {
-    if (shapePassed && allCandiesPassed && (coverage >= minCov + 0.18 || neatness >= 0.65)) {
+    const meetsThreeStar = cfg.strictThreeStar
+      ? allGoalsPassed && coverage >= threeStarCovTarget && neatness >= cfg.threeStarNeatness
+      : allGoalsPassed && (coverage >= threeStarCovTarget || neatness >= cfg.threeStarNeatness);
+    if (meetsThreeStar) {
       stars = 3;
-    } else if (shapePassed && allCandiesPassed) {
+    } else if (allGoalsPassed) {
       stars = 2;
     } else if (shapePassed || (allCandiesPassed && coverage >= minCov * 0.5)) {
       stars = 1;
@@ -203,10 +275,14 @@ export function evaluateOrder(model, order) {
   let overallProgress = avgGoalProgress * 0.67;
   if (stars >= 3) {
     overallProgress = 1;
-  } else if (shapePassed && allCandiesPassed) {
-    const extraCov = Math.min(1, Math.max(0, (coverage - minCov) / 0.18));
-    const extraNeat = Math.min(1, Math.max(0, neatness / 0.65));
-    overallProgress = 0.67 + Math.max(extraCov, extraNeat) * 0.33;
+  } else if (allGoalsPassed) {
+    const extraSpan = Math.max(0.01, threeStarCovTarget - minCov);
+    const extraCov = Math.min(1, Math.max(0, (coverage - minCov) / extraSpan));
+    const extraNeat = Math.min(1, Math.max(0, neatness / Math.max(0.01, cfg.threeStarNeatness)));
+    const polish = cfg.strictThreeStar
+      ? Math.min(extraCov, extraNeat)
+      : Math.max(extraCov, extraNeat);
+    overallProgress = 0.67 + polish * 0.33;
   }
 
   let message = 'Scoop some cornflakes onto the waxed paper to get started!';
@@ -228,5 +304,6 @@ export function evaluateOrder(model, order) {
     overallProgress: Math.max(0, Math.min(1, overallProgress)),
     completed: stars >= 2,
     message,
+    difficultyId: cfg.id,
   };
 }
