@@ -1,24 +1,24 @@
 1
-00:00:02,748 --> 00:00:11,868
+00:00:02,735 --> 00:00:11,855
 Welcome to Xmas Cookies — a cozy holiday cookie studio where you scoop, sculpt, and decorate marshmallow cornflake cookies right on waxed paper.
 
 2
-00:00:12,467 --> 00:00:21,827
+00:00:12,456 --> 00:00:21,816
 Drag with the Scoop tool to lay down glossy holly-green cornflake clusters. Every stroke builds textured, overlapping flakes instead of flat paint.
 
 3
-00:00:22,460 --> 00:00:30,540
+00:00:22,433 --> 00:00:30,513
 Switch to the Sculpt tool — lightly greased fingers — to poke and hollow out the center of your wreath, keeping the edges round and inviting.
 
 4
-00:00:30,998 --> 00:00:39,798
+00:00:30,970 --> 00:00:39,770
 Now pick Cinnamon Red Hots from the Candy tray for a classic three-berry holly cluster, then pipe a glossy red royal icing bow underneath.
 
 5
-00:00:44,944 --> 00:00:53,104
+00:00:45,024 --> 00:00:53,184
 When your baking sheet looks delicious, click Cool and Set to fast-forward the fifteen-minute chill and lock every candy into the glaze.
 
 6
-00:00:53,746 --> 00:01:01,426
+00:00:53,814 --> 00:01:01,494
 That is a classic Christmas cornflake wreath — up next, we explore trees, monograms, and the full candy pantry.
 

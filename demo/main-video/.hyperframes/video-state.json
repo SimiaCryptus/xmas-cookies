@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "fc26fb58-531d-4bb9-a040-8205bc4820be",
-  "currentRevision": null,
+  "currentRevision": "ee10472f-c1bc-4549-b623-f3961329f2c7",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -69,8 +69,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/e2/e21a3aaf07d8409f7645015661f1be1162e856186f331a43781b3740a6be0d10"
     },
     "index.html": {
-      "hash": "3da455ed1622ac65ca27ae3c9210a440d3dd58c3475ed1a5ce3fe658e359fe39",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/3d/3da455ed1622ac65ca27ae3c9210a440d3dd58c3475ed1a5ce3fe658e359fe39"
+      "hash": "be139f34de8c3467564f0ed1758259e1d2c1e89b614245b0387cbccdc75b01ab",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/be/be139f34de8c3467564f0ed1758259e1d2c1e89b614245b0387cbccdc75b01ab"
     },
     "render.sh": {
       "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
@@ -81,29 +81,99 @@
       "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/87/87c3d4981d48d58d649dcebb69497cca8d6e9b59a4e0837fad3922c7089de18d"
     },
     "assets/clips/01-classic-wreath.mp4": {
-      "hash": "be4fe9e143e9ba45818e096a39764a58f1a44f3086ea254888d7d6b0d4492205",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/be/be4fe9e143e9ba45818e096a39764a58f1a44f3086ea254888d7d6b0d4492205"
+      "hash": "27b6c861588ebdda7593284ba32c7231de9e1bf5a460d74159c4cf2e7ea10bc0",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/27/27b6c861588ebdda7593284ba32c7231de9e1bf5a460d74159c4cf2e7ea10bc0"
     },
     "assets/clips/02-candy-pantry-and-shapes.mp4": {
-      "hash": "a663f44e5f7c2417b64b5a5526510ca361a0b486f51eccffbe42a2679226ea81",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/a6/a663f44e5f7c2417b64b5a5526510ca361a0b486f51eccffbe42a2679226ea81"
+      "hash": "6b76a22a648de0db878425946f217e56b6ceac7c83256b5f57e357e8ea8240ed",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/6b/6b76a22a648de0db878425946f217e56b6ceac7c83256b5f57e357e8ea8240ed"
     },
     "assets/clips/03-kitchen-prep-and-orders.mp4": {
-      "hash": "5ecad59e9a81036abb0a22e9935f404ea6214b72da1deffbec9f230dbf755a21",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5e/5ecad59e9a81036abb0a22e9935f404ea6214b72da1deffbec9f230dbf755a21"
+      "hash": "e8774715797c20c082a1bb52c18dba971896e9db63914b7c4c666a00af32c9cc",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/e8/e8774715797c20c082a1bb52c18dba971896e9db63914b7c4c666a00af32c9cc"
     },
     "assets/clips/04-recipe-tin-and-themes.mp4": {
-      "hash": "62405f263b4838a47ce0492154aa495f13ceeff1ff3ce2ea6cdee4bcac710c41",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/62/62405f263b4838a47ce0492154aa495f13ceeff1ff3ce2ea6cdee4bcac710c41"
+      "hash": "aa99be1691d44ae5bcd80c0c1041bcf58fa9f0f3edbbb44fee6cd95b0d8cb578",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/aa/aa99be1691d44ae5bcd80c0c1041bcf58fa9f0f3edbbb44fee6cd95b0d8cb578"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "ee10472f-c1bc-4549-b623-f3961329f2c7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797489086127,
+      "endedAt": 1797489086153,
+      "files": {
+        "assets/clips/01-classic-wreath.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/be/be4fe9e143e9ba45818e096a39764a58f1a44f3086ea254888d7d6b0d4492205",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/27/27b6c861588ebdda7593284ba32c7231de9e1bf5a460d74159c4cf2e7ea10bc0"
+        },
+        "assets/clips/02-candy-pantry-and-shapes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/a6/a663f44e5f7c2417b64b5a5526510ca361a0b486f51eccffbe42a2679226ea81",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/6b/6b76a22a648de0db878425946f217e56b6ceac7c83256b5f57e357e8ea8240ed"
+        },
+        "assets/clips/03-kitchen-prep-and-orders.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5e/5ecad59e9a81036abb0a22e9935f404ea6214b72da1deffbec9f230dbf755a21",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/e8/e8774715797c20c082a1bb52c18dba971896e9db63914b7c4c666a00af32c9cc"
+        },
+        "assets/clips/04-recipe-tin-and-themes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/62/62405f263b4838a47ce0492154aa495f13ceeff1ff3ce2ea6cdee4bcac710c41",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/aa/aa99be1691d44ae5bcd80c0c1041bcf58fa9f0f3edbbb44fee6cd95b0d8cb578"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/3d/3da455ed1622ac65ca27ae3c9210a440d3dd58c3475ed1a5ce3fe658e359fe39",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/be/be139f34de8c3467564f0ed1758259e1d2c1e89b614245b0387cbccdc75b01ab"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": {
-      "revision": null,
-      "id": "21e11f91-77f1-42c6-8cfe-5982a10504c5"
+      "revision": "ee10472f-c1bc-4549-b623-f3961329f2c7",
+      "id": "1f2da85f-3d54-4b9f-9e04-f2d4201567da"
     },
-    "revisions": {},
+    "revisions": {
+      "ee10472f-c1bc-4549-b623-f3961329f2c7": [
+        {
+          "id": "1f2da85f-3d54-4b9f-9e04-f2d4201567da",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/xmas-cookies/demo/main-video/.hyperframes/artifacts/checks/1f2da85f-3d54-4b9f-9e04-f2d4201567da.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797489092227,
+          "contentHash": "a9ba99daa93b5e3bb2ed9c797ac4046c4285e6102dc21947b910c29836a3d85e",
+          "revision": "ee10472f-c1bc-4549-b623-f3961329f2c7",
+          "inputFingerprint": "af681f01473e5ffdeac1b6a129d41d6bead2988a7569931daa46a3f50d272c21",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
         "id": "21e11f91-77f1-42c6-8cfe-5982a10504c5",

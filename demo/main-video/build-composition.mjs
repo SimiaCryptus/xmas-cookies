@@ -108,6 +108,10 @@ function writeInstancedScene(templateFile, instanceId, templateId) {
     .replaceAll(
       `window.__timelines["${templateId}"]`,
       `window.__timelines["${instanceId}"]`,
+    )
+    .replaceAll(
+      `window.__timelines['${templateId}']`,
+      `window.__timelines['${instanceId}']`,
     );
   writeFileSync(path.join(genDir, `${instanceId}.html`), instanced, "utf8");
   return `compositions/generated/${instanceId}.html`;
