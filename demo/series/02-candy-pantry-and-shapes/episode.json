@@ -3,7 +3,7 @@
   "slug": "02-candy-pantry-and-shapes",
   "title": "Episode 2 — Trees, Monograms & Candy Pantry",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-17T06:28:34.578Z",
+  "generatedAt": "2026-12-17T15:14:44.630Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 64.88,
+    "durationSec": 77.48,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Monogram cookie accented with sugar-dusted holiday gumdrops."
         }
       ],
-      "durationMs": 64504
+      "durationMs": 77051
     }
   ]
 }
