@@ -10,10 +10,10 @@
   "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
-    "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
-    "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
-    "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
+    "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.webp",
+    "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.webp",
+    "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.webp",
+    "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.webp"
   ],
   "section": "games",
   "icon": "🍪",

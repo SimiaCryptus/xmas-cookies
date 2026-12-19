@@ -334,7 +334,7 @@
       "data": {
         "slug": "01-tree-stencil",
         "narrative": "Layered Pine Forest cornflake tree with a Hot Cocoa trunk.",
-        "imageRelPath": "screenshots/01-01-tree-stencil.png",
+        "imageRelPath": "screenshots/01-01-tree-stencil.webp",
         "index": 1
       },
       "id": 13,
@@ -709,7 +709,7 @@
       "data": {
         "slug": "02-decorated-tree",
         "narrative": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls.",
-        "imageRelPath": "screenshots/02-02-decorated-tree.png",
+        "imageRelPath": "screenshots/02-02-decorated-tree.webp",
         "index": 2
       },
       "id": 31,
@@ -985,7 +985,7 @@
       "data": {
         "slug": "03-monogram-letter",
         "narrative": "Golden Honey monogram 'S' cookie traced over the under-paper letter guide.",
-        "imageRelPath": "screenshots/03-03-monogram-letter.png",
+        "imageRelPath": "screenshots/03-03-monogram-letter.webp",
         "index": 3
       },
       "id": 41,
@@ -1201,7 +1201,7 @@
       "data": {
         "slug": "04-candy-pantry-detail",
         "narrative": "Monogram cookie accented with sugar-dusted holiday gumdrops.",
-        "imageRelPath": "screenshots/04-04-candy-pantry-detail.png",
+        "imageRelPath": "screenshots/04-04-candy-pantry-detail.webp",
         "index": 4
       },
       "id": 50,

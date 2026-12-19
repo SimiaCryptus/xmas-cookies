@@ -179,7 +179,7 @@
       "data": {
         "slug": "01-prep-wax-paper",
         "narrative": "Kitchen Prep Step 1: Unrolling waxed paper onto the baking sheet.",
-        "imageRelPath": "screenshots/01-01-prep-wax-paper.png",
+        "imageRelPath": "screenshots/01-01-prep-wax-paper.webp",
         "index": 1
       },
       "id": 6,
@@ -584,7 +584,7 @@
       "data": {
         "slug": "02-prep-melt-and-coat",
         "narrative": "Kitchen Prep Step 3: Folding crispy cornflakes into tinted marshmallow glaze.",
-        "imageRelPath": "screenshots/02-02-prep-melt-and-coat.png",
+        "imageRelPath": "screenshots/02-02-prep-melt-and-coat.webp",
         "index": 2
       },
       "id": 20,
@@ -679,7 +679,7 @@
       "data": {
         "slug": "03-holiday-order-ticket",
         "narrative": "Holiday Orders mode displaying Grandma Clara's Classic Cornflake Wreath ticket.",
-        "imageRelPath": "screenshots/03-03-holiday-order-ticket.png",
+        "imageRelPath": "screenshots/03-03-holiday-order-ticket.webp",
         "index": 3
       },
       "id": 24,
@@ -907,7 +907,7 @@
       "data": {
         "slug": "04-three-star-order",
         "narrative": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles.",
-        "imageRelPath": "screenshots/04-04-three-star-order.png",
+        "imageRelPath": "screenshots/04-04-three-star-order.webp",
         "index": 4
       },
       "id": 34,

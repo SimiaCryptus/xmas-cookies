@@ -7,7 +7,7 @@
 
 > **Scoop glossy marshmallow-coated cornflakes onto waxed paper, sculpt wreaths, trees, or letters with your fingers, and decorate them with cinnamon red hots, M&M's, sprinkles, and piped icing.**
 
-![Xmas Cookies screenshot](demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png)
+![Xmas Cookies screenshot](demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.webp)
 
 ## Play Online
 

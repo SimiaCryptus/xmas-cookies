@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Layered Pine Forest cornflake tree with a Hot Cocoa trunk.",
-          "imageRelPath": "screenshots/01-01-tree-stencil.png",
+          "imageRelPath": "screenshots/01-01-tree-stencil.webp",
           "alt": "Layered Pine Forest cornflake tree with a Hot Cocoa trunk."
         },
         {
           "kind": "screenshot",
           "text": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls.",
-          "imageRelPath": "screenshots/02-02-decorated-tree.png",
+          "imageRelPath": "screenshots/02-02-decorated-tree.webp",
           "alt": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls."
         },
         {
           "kind": "screenshot",
           "text": "Golden Honey monogram 'S' cookie traced over the under-paper letter guide.",
-          "imageRelPath": "screenshots/03-03-monogram-letter.png",
+          "imageRelPath": "screenshots/03-03-monogram-letter.webp",
           "alt": "Golden Honey monogram 'S' cookie traced over the under-paper letter guide."
         },
         {
           "kind": "screenshot",
           "text": "Monogram cookie accented with sugar-dusted holiday gumdrops.",
-          "imageRelPath": "screenshots/04-04-candy-pantry-detail.png",
+          "imageRelPath": "screenshots/04-04-candy-pantry-detail.webp",
           "alt": "Monogram cookie accented with sugar-dusted holiday gumdrops."
         }
       ],

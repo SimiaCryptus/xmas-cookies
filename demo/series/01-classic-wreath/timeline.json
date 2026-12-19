@@ -98,7 +98,7 @@
       "data": {
         "slug": "01-opening-tray",
         "narrative": "Fresh waxed-paper baking sheet with the Classic Wreath guide.",
-        "imageRelPath": "screenshots/01-01-opening-tray.png",
+        "imageRelPath": "screenshots/01-01-opening-tray.webp",
         "index": 1
       },
       "id": 3,
@@ -173,7 +173,7 @@
       "data": {
         "slug": "02-holly-wreath-dough",
         "narrative": "Holly-green marshmallow cornflakes scooped around the wreath.",
-        "imageRelPath": "screenshots/02-02-holly-wreath-dough.png",
+        "imageRelPath": "screenshots/02-02-holly-wreath-dough.webp",
         "index": 2
       },
       "id": 7,
@@ -587,7 +587,7 @@
       "data": {
         "slug": "03-red-hots-and-bow",
         "narrative": "Cinnamon red hot berry clusters and a piped royal icing bow.",
-        "imageRelPath": "screenshots/03-03-red-hots-and-bow.png",
+        "imageRelPath": "screenshots/03-03-red-hots-and-bow.webp",
         "index": 3
       },
       "id": 28,
@@ -649,7 +649,7 @@
       "data": {
         "slug": "04-cooled-and-set",
         "narrative": "Cooled and set wreath ready for the Cookie Tin.",
-        "imageRelPath": "screenshots/04-04-cooled-and-set.png",
+        "imageRelPath": "screenshots/04-04-cooled-and-set.webp",
         "index": 4
       },
       "id": 31,

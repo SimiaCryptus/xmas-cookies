@@ -577,7 +577,7 @@
       "data": {
         "slug": "01-snowman-cookie",
         "narrative": "Snow Marshmallow snowman cookie with gumdrop buttons and a piped scarf.",
-        "imageRelPath": "screenshots/01-01-snowman-cookie.png",
+        "imageRelPath": "screenshots/01-01-snowman-cookie.webp",
         "index": 1
       },
       "id": 24,
@@ -738,7 +738,7 @@
       "data": {
         "slug": "02-cookie-tin-gallery",
         "narrative": "Airtight Cookie Tin gallery storing saved cookie batches with live thumbnails.",
-        "imageRelPath": "screenshots/02-02-cookie-tin-gallery.png",
+        "imageRelPath": "screenshots/02-02-cookie-tin-gallery.webp",
         "index": 2
       },
       "id": 30,
@@ -856,7 +856,7 @@
       "data": {
         "slug": "03-recipe-card",
         "narrative": "Built-in Christmas Cornflake Wreaths recipe card with ingredients and directions.",
-        "imageRelPath": "screenshots/03-03-recipe-card.png",
+        "imageRelPath": "screenshots/03-03-recipe-card.webp",
         "index": 3
       },
       "id": 36,
@@ -929,7 +929,7 @@
       "data": {
         "slug": "04-theme-showcase",
         "narrative": "Studio in Synthwave theme with Classic Mode active while food colors stay crisp.",
-        "imageRelPath": "screenshots/04-04-theme-showcase.png",
+        "imageRelPath": "screenshots/04-04-theme-showcase.webp",
         "index": 4
       },
       "id": 40,

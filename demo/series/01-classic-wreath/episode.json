@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Fresh waxed-paper baking sheet with the Classic Wreath guide.",
-          "imageRelPath": "screenshots/01-01-opening-tray.png",
+          "imageRelPath": "screenshots/01-01-opening-tray.webp",
           "alt": "Fresh waxed-paper baking sheet with the Classic Wreath guide."
         },
         {
           "kind": "screenshot",
           "text": "Holly-green marshmallow cornflakes scooped around the wreath.",
-          "imageRelPath": "screenshots/02-02-holly-wreath-dough.png",
+          "imageRelPath": "screenshots/02-02-holly-wreath-dough.webp",
           "alt": "Holly-green marshmallow cornflakes scooped around the wreath."
         },
         {
           "kind": "screenshot",
           "text": "Cinnamon red hot berry clusters and a piped royal icing bow.",
-          "imageRelPath": "screenshots/03-03-red-hots-and-bow.png",
+          "imageRelPath": "screenshots/03-03-red-hots-and-bow.webp",
           "alt": "Cinnamon red hot berry clusters and a piped royal icing bow."
         },
         {
           "kind": "screenshot",
           "text": "Cooled and set wreath ready for the Cookie Tin.",
-          "imageRelPath": "screenshots/04-04-cooled-and-set.png",
+          "imageRelPath": "screenshots/04-04-cooled-and-set.webp",
           "alt": "Cooled and set wreath ready for the Cookie Tin."
         }
       ],
