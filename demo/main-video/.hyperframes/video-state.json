@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "fc26fb58-531d-4bb9-a040-8205bc4820be",
-  "currentRevision": "e042a52c-7932-4e1b-8d34-5162284121d4",
+  "currentRevision": "2e7f49ef-cc41-4927-aba5-72da02cd2e0a",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -57,8 +57,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/d3/d3bb8cc836bb6d4f30cee04351beaddceb80e931c011da797303e0fea423c3a8"
     },
     "compositions/generated/fx-4-2.html": {
-      "hash": "94fa839eae84e11bf1af54b0d1f79a4983eba370845a0ead9b46d201cf0a0448",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/94/94fa839eae84e11bf1af54b0d1f79a4983eba370845a0ead9b46d201cf0a0448"
+      "hash": "0f02bb1b5ced4d44b0ee4421bbd3061aca3c112dff7b265bc065134a3a1df35b",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/0f/0f02bb1b5ced4d44b0ee4421bbd3061aca3c112dff7b265bc065134a3a1df35b"
     },
     "compositions/intro.html": {
       "hash": "677adc5f283261df172a1f06bf9246722bb131f84cf980bb12dcc7a7eea3e31d",
@@ -69,8 +69,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/e2/e21a3aaf07d8409f7645015661f1be1162e856186f331a43781b3740a6be0d10"
     },
     "index.html": {
-      "hash": "5ff4e4868553aeedb0cd1e5b23e8af039c3bd4849214c86ed77b3e8df484b9fc",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5f/5ff4e4868553aeedb0cd1e5b23e8af039c3bd4849214c86ed77b3e8df484b9fc"
+      "hash": "2cbc3dfb2eee032e0aa012b6e357eb68da1d8d9060b07c2a5a27b63958d71db7",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/2c/2cbc3dfb2eee032e0aa012b6e357eb68da1d8d9060b07c2a5a27b63958d71db7"
     },
     "render.sh": {
       "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
@@ -81,20 +81,20 @@
       "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/87/87c3d4981d48d58d649dcebb69497cca8d6e9b59a4e0837fad3922c7089de18d"
     },
     "assets/clips/01-classic-wreath.mp4": {
-      "hash": "ebf1c0821f081c20bce9df1a810b06dde2cc997a2355f60b6c11811cf4a9518f",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/eb/ebf1c0821f081c20bce9df1a810b06dde2cc997a2355f60b6c11811cf4a9518f"
+      "hash": "5c835327cbc79d0026a8dcc87c18c20b67b54a0877927549b1137ca32d81b629",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5c/5c835327cbc79d0026a8dcc87c18c20b67b54a0877927549b1137ca32d81b629"
     },
     "assets/clips/02-candy-pantry-and-shapes.mp4": {
-      "hash": "cf54b1bb158b495ad08c24a877d455dae6b7ee3fb27a806ef847fa561c746339",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/cf/cf54b1bb158b495ad08c24a877d455dae6b7ee3fb27a806ef847fa561c746339"
+      "hash": "838f409e128daafcc3093973a04838abb92e5cdd548bd6172c809719c063cdfc",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/83/838f409e128daafcc3093973a04838abb92e5cdd548bd6172c809719c063cdfc"
     },
     "assets/clips/03-kitchen-prep-and-orders.mp4": {
-      "hash": "0c52ee99a84ddf432a952102c4bd08017619b60f33a308b03b1e0228e1bd385e",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/0c/0c52ee99a84ddf432a952102c4bd08017619b60f33a308b03b1e0228e1bd385e"
+      "hash": "f878aff90a820b38b6e8d0dd4eb5c93bc0f99f955ed0bdb2f1d0a6874c2bb686",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/f8/f878aff90a820b38b6e8d0dd4eb5c93bc0f99f955ed0bdb2f1d0a6874c2bb686"
     },
     "assets/clips/04-recipe-tin-and-themes.mp4": {
-      "hash": "349d5b68e6f5ac3110a7b7bb1c143f60c762e1eb98bc6fb3b50c22aa204b8661",
-      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/34/349d5b68e6f5ac3110a7b7bb1c143f60c762e1eb98bc6fb3b50c22aa204b8661"
+      "hash": "77afb872159acecfc087f5f459cd5adf69b4b3408accb3c439b3b01cbdfa949a",
+      "content": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/77/77afb872159acecfc087f5f459cd5adf69b4b3408accb3c439b3b01cbdfa949a"
     }
   },
   "revisions": {
@@ -203,12 +203,47 @@
           "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5f/5ff4e4868553aeedb0cd1e5b23e8af039c3bd4849214c86ed77b3e8df484b9fc"
         }
       }
+    },
+    "2e7f49ef-cc41-4927-aba5-72da02cd2e0a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798174096288,
+      "endedAt": 1798174096338,
+      "files": {
+        "assets/clips/01-classic-wreath.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/eb/ebf1c0821f081c20bce9df1a810b06dde2cc997a2355f60b6c11811cf4a9518f",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5c/5c835327cbc79d0026a8dcc87c18c20b67b54a0877927549b1137ca32d81b629"
+        },
+        "assets/clips/02-candy-pantry-and-shapes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/cf/cf54b1bb158b495ad08c24a877d455dae6b7ee3fb27a806ef847fa561c746339",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/83/838f409e128daafcc3093973a04838abb92e5cdd548bd6172c809719c063cdfc"
+        },
+        "assets/clips/03-kitchen-prep-and-orders.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/0c/0c52ee99a84ddf432a952102c4bd08017619b60f33a308b03b1e0228e1bd385e",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/f8/f878aff90a820b38b6e8d0dd4eb5c93bc0f99f955ed0bdb2f1d0a6874c2bb686"
+        },
+        "assets/clips/04-recipe-tin-and-themes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/34/349d5b68e6f5ac3110a7b7bb1c143f60c762e1eb98bc6fb3b50c22aa204b8661",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/77/77afb872159acecfc087f5f459cd5adf69b4b3408accb3c439b3b01cbdfa949a"
+        },
+        "compositions/generated/fx-4-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/94/94fa839eae84e11bf1af54b0d1f79a4983eba370845a0ead9b46d201cf0a0448",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/0f/0f02bb1b5ced4d44b0ee4421bbd3061aca3c112dff7b265bc065134a3a1df35b"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/5f/5ff4e4868553aeedb0cd1e5b23e8af039c3bd4849214c86ed77b3e8df484b9fc",
+          "after": "/home/andrew/.cache/hyperframes/history/fc26fb58-531d-4bb9-a040-8205bc4820be/blobs/2c/2cbc3dfb2eee032e0aa012b6e357eb68da1d8d9060b07c2a5a27b63958d71db7"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "e042a52c-7932-4e1b-8d34-5162284121d4",
-      "id": "22f37bb9-7572-44e9-b2ea-eaf411599ec3"
+      "revision": "2e7f49ef-cc41-4927-aba5-72da02cd2e0a",
+      "id": "2f2851b3-b2a0-490f-bf72-6af3a35c902a"
     },
     "revisions": {
       "ee10472f-c1bc-4549-b623-f3961329f2c7": [
@@ -285,6 +320,43 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "2e7f49ef-cc41-4927-aba5-72da02cd2e0a": [
+        {
+          "id": "2f2851b3-b2a0-490f-bf72-6af3a35c902a",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/xmas-cookies/demo/main-video/.hyperframes/artifacts/checks/2f2851b3-b2a0-490f-bf72-6af3a35c902a.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798174103058,
+          "contentHash": "16b6169fc9872015eb4136d941c62c225f7c770f8e6c25d93949fb18bb72244a",
+          "revision": "2e7f49ef-cc41-4927-aba5-72da02cd2e0a",
+          "inputFingerprint": "60c1d24a920db7be95a7c7c9f591b42944e632c383fff02c834ebea7753a0589",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -332,15 +404,15 @@
   },
   "renders": {
     "latest": {
-      "id": "0feeb731-9f47-4279-a7fa-a14ed76e7000",
-      "completedAt": 1797520783655,
+      "id": "fd2e1bf9-30c4-473c-beab-09534d7c96ba",
+      "completedAt": 1798174172738,
       "output": "/home/andrew/code/cognotik-sites/Games/games/xmas-cookies/demo/demo.mp4",
       "status": "completed",
-      "revision": "e042a52c-7932-4e1b-8d34-5162284121d4"
+      "revision": "2e7f49ef-cc41-4927-aba5-72da02cd2e0a"
     },
     "retainedRevisions": [
-      "e042a52c-7932-4e1b-8d34-5162284121d4",
-      "5eefdb33-df83-47a4-8c80-a697274b9ade"
+      "2e7f49ef-cc41-4927-aba5-72da02cd2e0a",
+      "e042a52c-7932-4e1b-8d34-5162284121d4"
     ]
   },
   "pendingArtifactCleanup": []

@@ -3,8 +3,8 @@
   "slug": "02-candy-pantry-and-shapes",
   "title": "Episode 2 — Trees, Monograms & Candy Pantry",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-17T15:14:44.628Z",
-  "clockOriginEpochMs": 1797520393948,
+  "generatedAt": "2026-12-25T03:16:24.966Z",
+  "clockOriginEpochMs": 1798168511793,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 77480,
-    "rawVideoDurationMs": 76960
+    "durationMs": 67480,
+    "rawVideoDurationMs": 66960
   },
   "segments": {
     "introSplash": {
-      "startMs": 6,
-      "endMs": 2520,
-      "durationMs": 2514,
+      "startMs": 3,
+      "endMs": 2473,
+      "durationMs": 2470,
       "label": "Trees, Monograms & Candy Pantry"
     },
     "gameplay": {
-      "startMs": 2520,
-      "endMs": 72908,
-      "durationMs": 70388,
+      "startMs": 2473,
+      "endMs": 63151,
+      "durationMs": 60678,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 72908,
-      "endMs": 76972,
-      "durationMs": 4064,
+      "startMs": 63151,
+      "endMs": 67037,
+      "durationMs": 3886,
       "label": "Explore Xmas Cookies"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Build a Christmas tree, decorate with candies, and trace a monogram",
         "status": "passed",
         "startMs": 0,
-        "endMs": 76973,
-        "durationMs": 77051
+        "endMs": 67038,
+        "durationMs": 67098
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Trees, Monograms & Candy Pantry",
-      "startMs": 6,
-      "endMs": 2520,
+      "startMs": 3,
+      "endMs": 2473,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.7,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 2",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2514
+      "durationMs": 2470
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2751,
-      "endMs": 10751,
+      "startMs": 2646,
+      "endMs": 10646,
       "durationMs": 8000,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11212,
-      "endMs": 19692,
+      "startMs": 11105,
+      "endMs": 19585,
       "durationMs": 8480,
       "data": {
         "cueIndex": 2,
@@ -107,20 +107,20 @@
     {
       "kind": "select",
       "label": "stencil-select",
-      "startMs": 11213,
-      "endMs": 12292,
+      "startMs": 11105,
+      "endMs": 12183,
       "point": {
-        "x": 606.1,
+        "x": 517.1,
         "y": 21.8,
-        "normX": 0.4209,
+        "normX": 0.3591,
         "normY": 0.0218
       },
       "box": {
-        "x": 537.6,
+        "x": 448.6,
         "y": 7,
         "width": 137,
         "height": 29.6,
-        "normX": 0.3733,
+        "normX": 0.3115,
         "normY": 0.007,
         "normWidth": 0.0951,
         "normHeight": 0.0296
@@ -136,13 +136,13 @@
         "value": "tree"
       },
       "id": 4,
-      "durationMs": 1079
+      "durationMs": 1078
     },
     {
       "kind": "click",
       "label": "Pine Forest",
-      "startMs": 12989,
-      "endMs": 13404,
+      "startMs": 12890,
+      "endMs": 13293,
       "point": {
         "x": 698.9,
         "y": 975,
@@ -166,16 +166,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12292
+        "glideStartMs": 12183
       },
       "id": 5,
-      "durationMs": 415
+      "durationMs": 403
     },
     {
       "kind": "click",
       "label": "L",
-      "startMs": 14071,
-      "endMs": 14490,
+      "startMs": 13956,
+      "endMs": 14348,
       "point": {
         "x": 630.2,
         "y": 975,
@@ -199,16 +199,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13404
+        "glideStartMs": 13293
       },
       "id": 6,
-      "durationMs": 419
+      "durationMs": 392
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 14503,
-      "endMs": 14988,
+      "startMs": 14361,
+      "endMs": 14813,
       "point": {
         "x": 720,
         "y": 259.4,
@@ -216,13 +216,13 @@
         "normY": 0.2594
       },
       "id": 7,
-      "durationMs": 485
+      "durationMs": 452
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 15636,
-      "endMs": 16090,
+      "startMs": 15471,
+      "endMs": 15902,
       "point": {
         "x": 720,
         "y": 386.2,
@@ -230,13 +230,13 @@
         "normY": 0.3862
       },
       "id": 8,
-      "durationMs": 454
+      "durationMs": 431
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 16921,
-      "endMs": 17377,
+      "startMs": 16747,
+      "endMs": 17184,
       "point": {
         "x": 720,
         "y": 541.9,
@@ -244,13 +244,13 @@
         "normY": 0.5419
       },
       "id": 9,
-      "durationMs": 456
+      "durationMs": 437
     },
     {
       "kind": "click",
       "label": "Hot Cocoa",
-      "startMs": 19081,
-      "endMs": 19486,
+      "startMs": 18987,
+      "endMs": 19385,
       "point": {
         "x": 822.9,
         "y": 975,
@@ -274,16 +274,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18433
+        "glideStartMs": 18306
       },
       "id": 10,
-      "durationMs": 405
+      "durationMs": 398
     },
     {
       "kind": "click",
       "label": "M",
-      "startMs": 20149,
-      "endMs": 20560,
+      "startMs": 20042,
+      "endMs": 20432,
       "point": {
         "x": 593.4,
         "y": 975,
@@ -307,16 +307,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19486
+        "glideStartMs": 19385
       },
       "id": 11,
-      "durationMs": 411
+      "durationMs": 390
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 20570,
-      "endMs": 21152,
+      "startMs": 20444,
+      "endMs": 20894,
       "point": {
         "x": 702.7,
         "y": 726.4,
@@ -324,13 +324,13 @@
         "normY": 0.7264
       },
       "id": 12,
-      "durationMs": 582
+      "durationMs": 450
     },
     {
       "kind": "screenshot",
       "label": "01-tree-stencil",
-      "startMs": 23017,
-      "endMs": 23318,
+      "startMs": 21803,
+      "endMs": 22359,
       "data": {
         "slug": "01-tree-stencil",
         "narrative": "Layered Pine Forest cornflake tree with a Hot Cocoa trunk.",
@@ -338,13 +338,13 @@
         "index": 1
       },
       "id": 13,
-      "durationMs": 301
+      "durationMs": 556
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23318,
-      "endMs": 32598,
+      "startMs": 22359,
+      "endMs": 31639,
       "durationMs": 9280,
       "data": {
         "cueIndex": 3,
@@ -357,8 +357,8 @@
     {
       "kind": "click",
       "label": "🍬 Candy",
-      "startMs": 24363,
-      "endMs": 24950,
+      "startMs": 23039,
+      "endMs": 23434,
       "point": {
         "x": 721.3,
         "y": 934.2,
@@ -382,16 +382,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23318
+        "glideStartMs": 22359
       },
       "id": 15,
-      "durationMs": 587
+      "durationMs": 395
     },
     {
       "kind": "click",
       "label": "M&M",
-      "startMs": 25969,
-      "endMs": 26466,
+      "startMs": 24094,
+      "endMs": 24484,
       "point": {
         "x": 576.6,
         "y": 975,
@@ -415,16 +415,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24950
+        "glideStartMs": 23434
       },
       "id": 16,
-      "durationMs": 497
+      "durationMs": 390
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 27277,
-      "endMs": 27680,
+      "startMs": 24950,
+      "endMs": 25267,
       "point": {
         "x": 720,
         "y": 299.8,
@@ -433,16 +433,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26575
+        "glideStartMs": 24505
       },
       "id": 17,
-      "durationMs": 403
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 28601,
-      "endMs": 29136,
+      "startMs": 25716,
+      "endMs": 26032,
       "point": {
         "x": 668.1,
         "y": 432.4,
@@ -451,16 +451,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27715
+        "glideStartMs": 25279
       },
       "id": 18,
-      "durationMs": 535
+      "durationMs": 316
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 30029,
-      "endMs": 30407,
+      "startMs": 26503,
+      "endMs": 26820,
       "point": {
         "x": 771.9,
         "y": 455.4,
@@ -469,16 +469,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29190
+        "glideStartMs": 26041
       },
       "id": 19,
-      "durationMs": 378
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 31277,
-      "endMs": 31640,
+      "startMs": 27251,
+      "endMs": 27568,
       "point": {
         "x": 616.2,
         "y": 605.3,
@@ -487,16 +487,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30467
+        "glideStartMs": 26833
       },
       "id": 20,
-      "durationMs": 363
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 32436,
-      "endMs": 32792,
+      "startMs": 28018,
+      "endMs": 28342,
       "point": {
         "x": 720,
         "y": 628.4,
@@ -505,16 +505,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31686
+        "glideStartMs": 27582
       },
       "id": 21,
-      "durationMs": 356
+      "durationMs": 324
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 33677,
-      "endMs": 34042,
+      "startMs": 28804,
+      "endMs": 29123,
       "point": {
         "x": 829.6,
         "y": 611.1,
@@ -523,16 +523,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32880
+        "glideStartMs": 28352
       },
       "id": 22,
-      "durationMs": 365
+      "durationMs": 319
     },
     {
       "kind": "click",
       "label": "Jimmies",
-      "startMs": 35205,
-      "endMs": 35836,
+      "startMs": 29787,
+      "endMs": 30180,
       "point": {
         "x": 525.9,
         "y": 975,
@@ -556,16 +556,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34042
+        "glideStartMs": 29123
       },
       "id": 23,
-      "durationMs": 631
+      "durationMs": 393
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 35882,
-      "endMs": 36700,
+      "startMs": 30192,
+      "endMs": 30674,
       "point": {
         "x": 662.3,
         "y": 351.7,
@@ -573,13 +573,13 @@
         "normY": 0.3517
       },
       "id": 24,
-      "durationMs": 818
+      "durationMs": 482
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 38069,
-      "endMs": 38902,
+      "startMs": 31225,
+      "endMs": 31672,
       "point": {
         "x": 604.7,
         "y": 507.3,
@@ -587,13 +587,13 @@
         "normY": 0.5073
       },
       "id": 25,
-      "durationMs": 833
+      "durationMs": 447
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 40150,
-      "endMs": 40939,
+      "startMs": 32201,
+      "endMs": 32646,
       "point": {
         "x": 552.8,
         "y": 663,
@@ -601,13 +601,13 @@
         "normY": 0.663
       },
       "id": 26,
-      "durationMs": 789
+      "durationMs": 445
     },
     {
       "kind": "click",
       "label": "Mint",
-      "startMs": 42927,
-      "endMs": 43411,
+      "startMs": 33798,
+      "endMs": 34189,
       "point": {
         "x": 668.9,
         "y": 975,
@@ -631,16 +631,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41895
+        "glideStartMs": 33160
       },
       "id": 27,
-      "durationMs": 484
+      "durationMs": 391
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 44231,
-      "endMs": 44575,
+      "startMs": 34643,
+      "endMs": 34959,
       "point": {
         "x": 720,
         "y": 242.1,
@@ -649,16 +649,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43454
+        "glideStartMs": 34197
       },
       "id": 28,
-      "durationMs": 344
+      "durationMs": 316
     },
     {
       "kind": "click",
       "label": "Pearls",
-      "startMs": 45668,
-      "endMs": 46250,
+      "startMs": 35599,
+      "endMs": 35985,
       "point": {
         "x": 719.7,
         "y": 975,
@@ -682,16 +682,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44575
+        "glideStartMs": 34959
       },
       "id": 29,
-      "durationMs": 582
+      "durationMs": 386
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 46311,
-      "endMs": 46980,
+      "startMs": 36001,
+      "endMs": 36509,
       "point": {
         "x": 685.4,
         "y": 409.3,
@@ -699,13 +699,13 @@
         "normY": 0.4093
       },
       "id": 30,
-      "durationMs": 669
+      "durationMs": 508
     },
     {
       "kind": "screenshot",
       "label": "02-decorated-tree",
-      "startMs": 47817,
-      "endMs": 48047,
+      "startMs": 37097,
+      "endMs": 37724,
       "data": {
         "slug": "02-decorated-tree",
         "narrative": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls.",
@@ -713,13 +713,13 @@
         "index": 2
       },
       "id": 31,
-      "durationMs": 230
+      "durationMs": 627
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 48047,
-      "endMs": 56447,
+      "startMs": 37724,
+      "endMs": 46124,
       "durationMs": 8400,
       "data": {
         "cueIndex": 4,
@@ -732,20 +732,20 @@
     {
       "kind": "click",
       "label": "clear-btn",
-      "startMs": 48835,
-      "endMs": 49252,
+      "startMs": 38466,
+      "endMs": 38877,
       "point": {
-        "x": 764.5,
+        "x": 675.5,
         "y": 60.4,
-        "normX": 0.5309,
+        "normX": 0.4691,
         "normY": 0.0604
       },
       "box": {
-        "x": 736.6,
+        "x": 647.6,
         "y": 45.6,
         "width": 55.7,
         "height": 29.6,
-        "normX": 0.5115,
+        "normX": 0.4497,
         "normY": 0.0456,
         "normWidth": 0.0387,
         "normHeight": 0.0296
@@ -758,28 +758,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48047
+        "glideStartMs": 37724
       },
       "id": 33,
-      "durationMs": 417
+      "durationMs": 411
     },
     {
       "kind": "select",
       "label": "stencil-select",
-      "startMs": 49252,
-      "endMs": 50487,
+      "startMs": 38877,
+      "endMs": 40039,
       "point": {
-        "x": 606.1,
+        "x": 517.1,
         "y": 21.8,
-        "normX": 0.4209,
+        "normX": 0.3591,
         "normY": 0.0218
       },
       "box": {
-        "x": 537.6,
+        "x": 448.6,
         "y": 7,
         "width": 137,
         "height": 29.6,
-        "normX": 0.3733,
+        "normX": 0.3115,
         "normY": 0.007,
         "normWidth": 0.0951,
         "normHeight": 0.0296
@@ -795,25 +795,25 @@
         "value": "letter"
       },
       "id": 34,
-      "durationMs": 1235
+      "durationMs": 1162
     },
     {
       "kind": "click",
       "label": "letter-input",
-      "startMs": 51198,
-      "endMs": 51389,
+      "startMs": 40683,
+      "endMs": 40861,
       "point": {
-        "x": 861.6,
+        "x": 772.6,
         "y": 21.8,
-        "normX": 0.5983,
+        "normX": 0.5365,
         "normY": 0.0218
       },
       "box": {
-        "x": 840.6,
+        "x": 751.6,
         "y": 7.8,
         "width": 42,
         "height": 28,
-        "normX": 0.5837,
+        "normX": 0.5219,
         "normY": 0.0078,
         "normWidth": 0.0292,
         "normHeight": 0.028
@@ -826,28 +826,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50519
+        "glideStartMs": 40061
       },
       "id": 35,
-      "durationMs": 191
+      "durationMs": 178
     },
     {
       "kind": "type",
       "label": "letter-input",
-      "startMs": 51389,
-      "endMs": 51768,
+      "startMs": 40861,
+      "endMs": 41233,
       "point": {
-        "x": 861.6,
+        "x": 772.6,
         "y": 21.8,
-        "normX": 0.5983,
+        "normX": 0.5365,
         "normY": 0.0218
       },
       "box": {
-        "x": 840.6,
+        "x": 751.6,
         "y": 7.8,
         "width": 42,
         "height": 28,
-        "normX": 0.5837,
+        "normX": 0.5219,
         "normY": 0.0078,
         "normWidth": 0.0292,
         "normHeight": 0.028
@@ -862,13 +862,13 @@
         "text": "S"
       },
       "id": 36,
-      "durationMs": 379
+      "durationMs": 372
     },
     {
       "kind": "click",
       "label": "🥄 Scoop",
-      "startMs": 52498,
-      "endMs": 52921,
+      "startMs": 41908,
+      "endMs": 42336,
       "point": {
         "x": 530.7,
         "y": 934.2,
@@ -892,16 +892,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 51768
+        "glideStartMs": 41233
       },
       "id": 37,
-      "durationMs": 423
+      "durationMs": 428
     },
     {
       "kind": "click",
       "label": "Golden Honey",
-      "startMs": 53587,
-      "endMs": 53980,
+      "startMs": 42993,
+      "endMs": 43382,
       "point": {
         "x": 791.9,
         "y": 975,
@@ -925,16 +925,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52921
+        "glideStartMs": 42336
       },
       "id": 38,
-      "durationMs": 393
+      "durationMs": 389
     },
     {
       "kind": "click",
       "label": "L",
-      "startMs": 54649,
-      "endMs": 55037,
+      "startMs": 44043,
+      "endMs": 44433,
       "point": {
         "x": 630.2,
         "y": 975,
@@ -958,16 +958,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53980
+        "glideStartMs": 43382
       },
       "id": 39,
-      "durationMs": 388
+      "durationMs": 390
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 55050,
-      "endMs": 55497,
+      "startMs": 44444,
+      "endMs": 44892,
       "point": {
         "x": 835.3,
         "y": 340.1,
@@ -975,13 +975,13 @@
         "normY": 0.3401
       },
       "id": 40,
-      "durationMs": 447
+      "durationMs": 448
     },
     {
       "kind": "screenshot",
       "label": "03-monogram-letter",
-      "startMs": 57203,
-      "endMs": 57356,
+      "startMs": 46741,
+      "endMs": 47279,
       "data": {
         "slug": "03-monogram-letter",
         "narrative": "Golden Honey monogram 'S' cookie traced over the under-paper letter guide.",
@@ -989,13 +989,13 @@
         "index": 3
       },
       "id": 41,
-      "durationMs": 153
+      "durationMs": 538
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 57356,
-      "endMs": 64876,
+      "startMs": 47279,
+      "endMs": 54799,
       "durationMs": 7520,
       "data": {
         "cueIndex": 5,
@@ -1008,8 +1008,8 @@
     {
       "kind": "click",
       "label": "🍬 Candy",
-      "startMs": 58025,
-      "endMs": 58438,
+      "startMs": 47919,
+      "endMs": 48312,
       "point": {
         "x": 721.3,
         "y": 934.2,
@@ -1033,16 +1033,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57356
+        "glideStartMs": 47279
       },
       "id": 43,
-      "durationMs": 413
+      "durationMs": 393
     },
     {
       "kind": "click",
       "label": "Gumdrop",
-      "startMs": 59102,
-      "endMs": 59497,
+      "startMs": 48939,
+      "endMs": 49331,
       "point": {
         "x": 741.5,
         "y": 975,
@@ -1066,16 +1066,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 58438
+        "glideStartMs": 48313
       },
       "id": 44,
-      "durationMs": 395
+      "durationMs": 392
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 59951,
-      "endMs": 60280,
+      "startMs": 49775,
+      "endMs": 50092,
       "point": {
         "x": 720,
         "y": 288.2,
@@ -1084,16 +1084,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59513
+        "glideStartMs": 49344
       },
       "id": 45,
-      "durationMs": 329
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 60728,
-      "endMs": 61050,
+      "startMs": 50546,
+      "endMs": 50865,
       "point": {
         "x": 720,
         "y": 490,
@@ -1102,16 +1102,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 60291
+        "glideStartMs": 50101
       },
       "id": 46,
-      "durationMs": 322
+      "durationMs": 319
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 61525,
-      "endMs": 61849,
+      "startMs": 51324,
+      "endMs": 51641,
       "point": {
         "x": 720,
         "y": 709.1,
@@ -1120,28 +1120,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61068
+        "glideStartMs": 50878
       },
       "id": 47,
-      "durationMs": 324
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "undo-btn",
-      "startMs": 62550,
-      "endMs": 62989,
+      "startMs": 52318,
+      "endMs": 52715,
       "point": {
-        "x": 136.9,
+        "x": 47.9,
         "y": 60.4,
-        "normX": 0.0951,
+        "normX": 0.0333,
         "normY": 0.0604
       },
       "box": {
-        "x": 101,
+        "x": 12,
         "y": 45.6,
         "width": 71.8,
         "height": 29.6,
-        "normX": 0.0701,
+        "normX": 0.0083,
         "normY": 0.0456,
         "normWidth": 0.0498,
         "normHeight": 0.0296
@@ -1154,28 +1154,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61849
+        "glideStartMs": 51641
       },
       "id": 48,
-      "durationMs": 439
+      "durationMs": 397
     },
     {
       "kind": "click",
       "label": "redo-btn",
-      "startMs": 63712,
-      "endMs": 64361,
+      "startMs": 53362,
+      "endMs": 53757,
       "point": {
-        "x": 213.6,
+        "x": 124.6,
         "y": 60.4,
-        "normX": 0.1483,
+        "normX": 0.0865,
         "normY": 0.0604
       },
       "box": {
-        "x": 178.8,
+        "x": 89.8,
         "y": 45.6,
         "width": 69.7,
         "height": 29.6,
-        "normX": 0.1242,
+        "normX": 0.0623,
         "normY": 0.0456,
         "normWidth": 0.0484,
         "normHeight": 0.0296
@@ -1188,16 +1188,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62989
+        "glideStartMs": 52715
       },
       "id": 49,
-      "durationMs": 649
+      "durationMs": 395
     },
     {
       "kind": "screenshot",
       "label": "04-candy-pantry-detail",
-      "startMs": 65348,
-      "endMs": 65532,
+      "startMs": 55265,
+      "endMs": 55802,
       "data": {
         "slug": "04-candy-pantry-detail",
         "narrative": "Monogram cookie accented with sugar-dusted holiday gumdrops.",
@@ -1205,13 +1205,13 @@
         "index": 4
       },
       "id": 50,
-      "durationMs": 184
+      "durationMs": 537
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 65532,
-      "endMs": 72412,
+      "startMs": 55802,
+      "endMs": 62682,
       "durationMs": 6880,
       "data": {
         "cueIndex": 6,
@@ -1224,17 +1224,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Xmas Cookies",
-      "startMs": 72908,
-      "endMs": 76972,
+      "startMs": 63151,
+      "endMs": 67037,
       "box": {
-        "x": 164.3,
-        "y": 266.1,
-        "width": 1111.5,
-        "height": 486,
-        "normX": 0.1141,
-        "normY": 0.2661,
-        "normWidth": 0.7719,
-        "normHeight": 0.486
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
       },
       "data": {
         "heading": "Explore Xmas Cookies",
@@ -1242,18 +1242,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 951,
-          "y": 364.1,
-          "width": 254.9,
-          "height": 281.8,
-          "normX": 0.6604,
-          "normY": 0.3641,
-          "normWidth": 0.177,
-          "normHeight": 0.2818
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6594,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
         }
       },
       "id": 52,
-      "durationMs": 4064
+      "durationMs": 3886
     }
   ]
 }

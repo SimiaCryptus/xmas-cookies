@@ -3,8 +3,8 @@
   "slug": "03-kitchen-prep-and-orders",
   "title": "Episode 3 — Kitchen Prep & Holiday Orders",
   "projectName": "Xmas Cookies",
-  "generatedAt": "2026-12-17T15:16:17.554Z",
-  "clockOriginEpochMs": 1797520484732,
+  "generatedAt": "2026-12-25T03:17:45.625Z",
+  "clockOriginEpochMs": 1798168585071,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 80200,
-    "rawVideoDurationMs": 79680
+    "durationMs": 73960,
+    "rawVideoDurationMs": 73440
   },
   "segments": {
     "introSplash": {
       "startMs": 3,
-      "endMs": 2491,
-      "durationMs": 2488,
+      "endMs": 2471,
+      "durationMs": 2468,
       "label": "Kitchen Prep & Holiday Orders"
     },
     "gameplay": {
-      "startMs": 2491,
-      "endMs": 75825,
-      "durationMs": 73334,
+      "startMs": 2471,
+      "endMs": 69643,
+      "durationMs": 67172,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 75825,
-      "endMs": 79732,
-      "durationMs": 3907,
+      "startMs": 69643,
+      "endMs": 73520,
+      "durationMs": 3877,
       "label": "Explore Xmas Cookies"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Play interactive Kitchen Prep and complete a 3-star Holiday Order",
         "status": "passed",
         "startMs": 0,
-        "endMs": 79733,
-        "durationMs": 79798
+        "endMs": 73521,
+        "durationMs": 73582
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Kitchen Prep & Holiday Orders",
       "startMs": 3,
-      "endMs": 2491,
+      "endMs": 2471,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.7,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2488
+      "durationMs": 2468
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2970,
-      "endMs": 10410,
+      "startMs": 2631,
+      "endMs": 10071,
       "durationMs": 7440,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 10883,
-      "endMs": 18163,
+      "startMs": 10527,
+      "endMs": 17807,
       "durationMs": 7280,
       "data": {
         "cueIndex": 2,
@@ -107,20 +107,20 @@
     {
       "kind": "click",
       "label": "prep-btn",
-      "startMs": 11839,
-      "endMs": 12387,
+      "startMs": 11148,
+      "endMs": 11560,
       "point": {
-        "x": 469.4,
+        "x": 380.4,
         "y": 21.8,
-        "normX": 0.326,
+        "normX": 0.2642,
         "normY": 0.0218
       },
       "box": {
-        "x": 407.2,
+        "x": 318.2,
         "y": 7,
         "width": 124.4,
         "height": 29.6,
-        "normX": 0.2828,
+        "normX": 0.221,
         "normY": 0.007,
         "normWidth": 0.0864,
         "normHeight": 0.0296
@@ -133,16 +133,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 10883
+        "glideStartMs": 10528
       },
       "id": 4,
-      "durationMs": 548
+      "durationMs": 412
     },
     {
       "kind": "click",
       "label": "Unroll Waxed Paper",
-      "startMs": 13159,
-      "endMs": 13573,
+      "startMs": 12271,
+      "endMs": 12678,
       "point": {
         "x": 720,
         "y": 700.3,
@@ -166,16 +166,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12397
+        "glideStartMs": 11569
       },
       "id": 5,
-      "durationMs": 414
+      "durationMs": 407
     },
     {
       "kind": "screenshot",
       "label": "01-prep-wax-paper",
-      "startMs": 18699,
-      "endMs": 18937,
+      "startMs": 18267,
+      "endMs": 18748,
       "data": {
         "slug": "01-prep-wax-paper",
         "narrative": "Kitchen Prep Step 1: Unrolling waxed paper onto the baking sheet.",
@@ -183,13 +183,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 238
+      "durationMs": 481
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 18937,
-      "endMs": 27257,
+      "startMs": 18748,
+      "endMs": 27068,
       "durationMs": 8320,
       "data": {
         "cueIndex": 3,
@@ -202,8 +202,8 @@
     {
       "kind": "click",
       "label": "Waxed Paper Ready →",
-      "startMs": 19651,
-      "endMs": 20061,
+      "startMs": 19441,
+      "endMs": 19835,
       "point": {
         "x": 720,
         "y": 700.3,
@@ -227,16 +227,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18937
+        "glideStartMs": 18748
       },
       "id": 8,
-      "durationMs": 410
+      "durationMs": 394
     },
     {
       "kind": "click",
       "label": "Microwave 2 min (1/2)",
-      "startMs": 21325,
-      "endMs": 21864,
+      "startMs": 20504,
+      "endMs": 20896,
       "point": {
         "x": 720,
         "y": 680.5,
@@ -260,16 +260,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20061
+        "glideStartMs": 19835
       },
       "id": 9,
-      "durationMs": 539
+      "durationMs": 392
     },
     {
       "kind": "click",
       "label": "Stir with Spatula",
-      "startMs": 23418,
-      "endMs": 23921,
+      "startMs": 22379,
+      "endMs": 22766,
       "point": {
         "x": 720,
         "y": 720.1,
@@ -293,16 +293,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22678
+        "glideStartMs": 21700
       },
       "id": 10,
-      "durationMs": 503
+      "durationMs": 387
     },
     {
       "kind": "click",
       "label": "Microwave 2 min (2/2)",
-      "startMs": 25003,
-      "endMs": 25552,
+      "startMs": 23443,
+      "endMs": 23831,
       "point": {
         "x": 720,
         "y": 680.5,
@@ -326,16 +326,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23921
+        "glideStartMs": 22766
       },
       "id": 11,
-      "durationMs": 549
+      "durationMs": 388
     },
     {
       "kind": "click",
       "label": "Stir with Spatula",
-      "startMs": 27228,
-      "endMs": 27778,
+      "startMs": 25321,
+      "endMs": 25717,
       "point": {
         "x": 720,
         "y": 700.3,
@@ -359,16 +359,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26363
+        "glideStartMs": 24635
       },
       "id": 12,
-      "durationMs": 550
+      "durationMs": 396
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 27778,
-      "endMs": 36738,
+      "startMs": 27522,
+      "endMs": 36482,
       "durationMs": 8960,
       "data": {
         "cueIndex": 4,
@@ -381,8 +381,8 @@
     {
       "kind": "click",
       "label": "Next: Tint & Cornflakes →",
-      "startMs": 29120,
-      "endMs": 29577,
+      "startMs": 28160,
+      "endMs": 28560,
       "point": {
         "x": 720,
         "y": 739.9,
@@ -406,16 +406,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27778
+        "glideStartMs": 27522
       },
       "id": 14,
-      "durationMs": 457
+      "durationMs": 400
     },
     {
       "kind": "click",
       "label": "Cranberry Red",
-      "startMs": 30317,
-      "endMs": 30816,
+      "startMs": 29237,
+      "endMs": 29628,
       "point": {
         "x": 669,
         "y": 680.5,
@@ -439,16 +439,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29577
+        "glideStartMs": 28560
       },
       "id": 15,
-      "durationMs": 499
+      "durationMs": 391
     },
     {
       "kind": "click",
       "label": "Add Almond & Vanilla",
-      "startMs": 32014,
-      "endMs": 32577,
+      "startMs": 30264,
+      "endMs": 30668,
       "point": {
         "x": 630.2,
         "y": 718.3,
@@ -472,16 +472,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30816
+        "glideStartMs": 29628
       },
       "id": 16,
-      "durationMs": 563
+      "durationMs": 404
     },
     {
       "kind": "click",
       "label": "Pour 4 Cups Cornflakes",
-      "startMs": 33349,
-      "endMs": 33751,
+      "startMs": 31326,
+      "endMs": 31717,
       "point": {
         "x": 797.8,
         "y": 718.3,
@@ -505,16 +505,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32577
+        "glideStartMs": 30668
       },
       "id": 17,
-      "durationMs": 402
+      "durationMs": 391
     },
     {
       "kind": "click",
       "label": "Fold Gently (35%)",
-      "startMs": 34472,
-      "endMs": 35017,
+      "startMs": 32404,
+      "endMs": 32800,
       "point": {
         "x": 797.8,
         "y": 718.3,
@@ -538,16 +538,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33751
+        "glideStartMs": 31717
       },
       "id": 18,
-      "durationMs": 545
+      "durationMs": 396
     },
     {
       "kind": "click",
       "label": "Fold Gently (69%)",
-      "startMs": 36127,
-      "endMs": 36659,
+      "startMs": 33561,
+      "endMs": 33982,
       "point": {
         "x": 797.8,
         "y": 718.3,
@@ -571,16 +571,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35017
+        "glideStartMs": 32800
       },
       "id": 19,
-      "durationMs": 532
+      "durationMs": 421
     },
     {
       "kind": "screenshot",
       "label": "02-prep-melt-and-coat",
-      "startMs": 37210,
-      "endMs": 37377,
+      "startMs": 36946,
+      "endMs": 37566,
       "data": {
         "slug": "02-prep-melt-and-coat",
         "narrative": "Kitchen Prep Step 3: Folding crispy cornflakes into tinted marshmallow glaze.",
@@ -588,13 +588,13 @@
         "index": 2
       },
       "id": 20,
-      "durationMs": 167
+      "durationMs": 620
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 37377,
-      "endMs": 45057,
+      "startMs": 37566,
+      "endMs": 45246,
       "durationMs": 7680,
       "data": {
         "cueIndex": 5,
@@ -607,8 +607,8 @@
     {
       "kind": "click",
       "label": "Start Scooping Cookies →",
-      "startMs": 38115,
-      "endMs": 38683,
+      "startMs": 38210,
+      "endMs": 38600,
       "point": {
         "x": 872.8,
         "y": 718.3,
@@ -632,28 +632,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37377
+        "glideStartMs": 37566
       },
       "id": 22,
-      "durationMs": 568
+      "durationMs": 390
     },
     {
       "kind": "click",
       "label": "mode-orders-btn",
-      "startMs": 39864,
-      "endMs": 40453,
+      "startMs": 39280,
+      "endMs": 39723,
       "point": {
-        "x": 248.4,
+        "x": 159.4,
         "y": 21.8,
-        "normX": 0.1725,
+        "normX": 0.1107,
         "normY": 0.0218
       },
       "box": {
-        "x": 189.9,
+        "x": 100.9,
         "y": 9,
         "width": 117,
         "height": 25.6,
-        "normX": 0.1318,
+        "normX": 0.07,
         "normY": 0.009,
         "normWidth": 0.0813,
         "normHeight": 0.0256
@@ -666,16 +666,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38703
+        "glideStartMs": 38607
       },
       "id": 23,
-      "durationMs": 589
+      "durationMs": 443
     },
     {
       "kind": "screenshot",
       "label": "03-holiday-order-ticket",
-      "startMs": 45531,
-      "endMs": 45780,
+      "startMs": 45712,
+      "endMs": 46215,
       "data": {
         "slug": "03-holiday-order-ticket",
         "narrative": "Holiday Orders mode displaying Grandma Clara's Classic Cornflake Wreath ticket.",
@@ -683,13 +683,13 @@
         "index": 3
       },
       "id": 24,
-      "durationMs": 249
+      "durationMs": 503
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 45780,
-      "endMs": 54660,
+      "startMs": 46215,
+      "endMs": 55095,
       "durationMs": 8880,
       "data": {
         "cueIndex": 6,
@@ -702,8 +702,8 @@
     {
       "kind": "click",
       "label": "🥄 Scoop",
-      "startMs": 46583,
-      "endMs": 46994,
+      "startMs": 46887,
+      "endMs": 47285,
       "point": {
         "x": 530.7,
         "y": 934.2,
@@ -727,16 +727,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45780
+        "glideStartMs": 46215
       },
       "id": 26,
-      "durationMs": 411
+      "durationMs": 398
     },
     {
       "kind": "click",
       "label": "L",
-      "startMs": 47765,
-      "endMs": 48281,
+      "startMs": 47944,
+      "endMs": 48332,
       "point": {
         "x": 630.2,
         "y": 975,
@@ -760,16 +760,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46994
+        "glideStartMs": 47285
       },
       "id": 27,
-      "durationMs": 516
+      "durationMs": 388
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 48321,
-      "endMs": 49068,
+      "startMs": 48346,
+      "endMs": 48808,
       "point": {
         "x": 720,
         "y": 317.1,
@@ -777,13 +777,13 @@
         "normY": 0.3171
       },
       "id": 28,
-      "durationMs": 747
+      "durationMs": 462
     },
     {
       "kind": "click",
       "label": "🍬 Candy",
-      "startMs": 60577,
-      "endMs": 61119,
+      "startMs": 55757,
+      "endMs": 56153,
       "point": {
         "x": 721.3,
         "y": 934.2,
@@ -807,16 +807,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59858
+        "glideStartMs": 55109
       },
       "id": 29,
-      "durationMs": 542
+      "durationMs": 396
     },
     {
       "kind": "click",
       "label": "Red Hot",
-      "startMs": 62116,
-      "endMs": 62693,
+      "startMs": 56811,
+      "endMs": 57199,
       "point": {
         "x": 506.7,
         "y": 975,
@@ -840,16 +840,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61125
+        "glideStartMs": 56154
       },
       "id": 30,
-      "durationMs": 577
+      "durationMs": 388
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 63380,
-      "endMs": 63796,
+      "startMs": 57639,
+      "endMs": 57960,
       "point": {
         "x": 720,
         "y": 317.1,
@@ -858,16 +858,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62739
+        "glideStartMs": 57210
       },
       "id": 31,
-      "durationMs": 416
+      "durationMs": 321
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 64266,
-      "endMs": 64598,
+      "startMs": 58397,
+      "endMs": 58716,
       "point": {
         "x": 701.5,
         "y": 328.6,
@@ -876,16 +876,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 63813
+        "glideStartMs": 57968
       },
       "id": 32,
-      "durationMs": 332
+      "durationMs": 319
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 65223,
-      "endMs": 65875,
+      "startMs": 59145,
+      "endMs": 59559,
       "point": {
         "x": 738.5,
         "y": 328.6,
@@ -894,16 +894,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 64613
+        "glideStartMs": 58727
       },
       "id": 33,
-      "durationMs": 652
+      "durationMs": 414
     },
     {
       "kind": "screenshot",
       "label": "04-three-star-order",
-      "startMs": 66599,
-      "endMs": 66944,
+      "startMs": 60152,
+      "endMs": 60778,
       "data": {
         "slug": "04-three-star-order",
         "narrative": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles.",
@@ -911,13 +911,13 @@
         "index": 4
       },
       "id": 34,
-      "durationMs": 345
+      "durationMs": 626
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 66944,
-      "endMs": 75344,
+      "startMs": 60778,
+      "endMs": 69178,
       "durationMs": 8400,
       "data": {
         "cueIndex": 7,
@@ -930,17 +930,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Xmas Cookies",
-      "startMs": 75825,
-      "endMs": 79732,
+      "startMs": 69643,
+      "endMs": 73520,
       "box": {
-        "x": 166.1,
-        "y": 270.9,
-        "width": 1107.7,
-        "height": 484.4,
-        "normX": 0.1154,
-        "normY": 0.2709,
-        "normWidth": 0.7693,
-        "normHeight": 0.4844
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
       },
       "data": {
         "heading": "Explore Xmas Cookies",
@@ -948,18 +948,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
         }
       },
       "id": 36,
-      "durationMs": 3907
+      "durationMs": 3877
     }
   ]
 }
