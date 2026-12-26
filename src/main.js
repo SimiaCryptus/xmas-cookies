@@ -1253,3 +1253,90 @@ if (state.mode === 'orders') {
 }
 updateMuteButton(audioSync.isMuted());
 requestRender();
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'xmas-cookies',
+  getConfig() {
+    const diffId = state.difficultyId || difficultySync.get();
+    const cfg = state.difficultyConfig || getDifficultyConfig(diffId);
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (state.mode !== 'free') params.set('mode', state.mode);
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: state.mode === 'orders' ? `order-${state.orderIndex + 1}` : state.mode,
+      seed: seed || undefined,
+      params: {
+        coverageMultiplier: cfg.coverageMultiplier,
+        candyMultiplier: cfg.candyMultiplier,
+        minNeatness: cfg.minNeatness,
+        orderTimeLimitSec: cfg.orderTimeLimitSec,
+        requireTintMatch: cfg.requireTintMatch,
+        stencilOpacity: cfg.stencilOpacity,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (state.mode === 'orders') {
+      if (state.lastOrderStars > 0) return 'won';
+      if (state.difficultyConfig.orderTimeLimitSec && orderTimeRemaining <= 0) return 'lost';
+    }
+    return 'playing';
+  },
+  getMetrics() {
+    const order = HOLIDAY_ORDERS[state.orderIndex % HOLIDAY_ORDERS.length];
+    const evalRes =
+      state.mode === 'orders' && order ? evaluateOrder(model, order, state.difficultyConfig) : null;
+    const coverage = evalRes ? (evalRes.coverage ?? 0) : model.isEmpty() ? 0 : 0.5;
+    const stars = Math.max(state.lastOrderStars || 0, evalRes ? (evalRes.stars ?? 0) : 0);
+    const doughCount = model.blobs ? model.blobs.length : 0;
+    const candyCount = model.candies ? model.candies.length : 0;
+    const score = stars * 100 + Math.round(coverage * 100) + candyCount * 5;
+    return {
+      score,
+      elapsedMs: Math.round(performance.now()),
+      lives: 1,
+      moves: doughCount + candyCount,
+      progress: Math.max(0, Math.min(1, coverage)),
+      mistakes: evalRes && !evalRes.passed ? 1 : 0,
+      custom: {
+        stars,
+        coverage: Math.round(coverage * 1000) / 1000,
+        neatness: evalRes ? Math.round((evalRes.neatness ?? 0) * 1000) / 1000 : 0,
+        doughCount,
+        candyCount,
+        orderId: order ? order.id : null,
+      },
+    };
+  },
+  getVisibleState() {
+    const rect = canvas.getBoundingClientRect();
+    const order = HOLIDAY_ORDERS[state.orderIndex % HOLIDAY_ORDERS.length];
+    return {
+      trayWidth: 1000,
+      trayHeight: 700,
+      canvasRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      mode: state.mode,
+      tool: state.tool,
+      tintId: state.tintId,
+      stencil: state.stencil,
+      order: order
+        ? {
+            id: order.id,
+            stencil: order.stencil,
+            recommendedTint: order.recommendedTint,
+            candies: order.requirements?.candies || [],
+            requireIcing: Boolean(order.requirements?.requireIcing),
+          }
+        : null,
+      orderTimeRemaining,
+      lastOrderStars: state.lastOrderStars,
+    };
+  },
+});

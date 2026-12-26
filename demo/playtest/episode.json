@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Xmas Cookies — Difficulty Playtest & Calibration Report",
+  "projectName": "Xmas Cookies",
+  "generatedAt": "2026-12-26T19:39:43.122Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "xmas-cookies",
+    "gameTitle": "Xmas Cookies",
+    "archetype": "Creative Sandbox / Holiday Order Fulfillment",
+    "scoringMode": "win-loss",
+    "generatedAt": "2026-12-26T19:39:43.086Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 383.5,
+        "p25Score": 382.8,
+        "p75Score": 384.3,
+        "meanScore": 383.5,
+        "medianElapsedMs": 9675,
+        "p90ElapsedMs": 10509,
+        "meanMoves": 5,
+        "meanProgress": 0.582,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 0.6,
+          "candyMultiplier": 0.6,
+          "minNeatness": 0,
+          "orderTimeLimitSec": null,
+          "requireTintMatch": false,
+          "stencilOpacity": 1.45
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 386.5,
+        "p25Score": 386.3,
+        "p75Score": 386.8,
+        "meanScore": 386.5,
+        "medianElapsedMs": 10696,
+        "p90ElapsedMs": 11918,
+        "meanMoves": 5,
+        "meanProgress": 0.615,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 0.714,
+          "candyMultiplier": 0.714,
+          "minNeatness": 0,
+          "orderTimeLimitSec": null,
+          "requireTintMatch": false,
+          "stencilOpacity": 1.32
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 384,
+        "p25Score": 383.5,
+        "p75Score": 384.5,
+        "meanScore": 384,
+        "medianElapsedMs": 12395,
+        "p90ElapsedMs": 12944,
+        "meanMoves": 5,
+        "meanProgress": 0.591,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 0.829,
+          "candyMultiplier": 0.829,
+          "minNeatness": 0,
+          "orderTimeLimitSec": null,
+          "requireTintMatch": false,
+          "stencilOpacity": 1.18
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 386.5,
+        "p25Score": 386.3,
+        "p75Score": 386.8,
+        "meanScore": 386.5,
+        "medianElapsedMs": 12485,
+        "p90ElapsedMs": 13861,
+        "meanMoves": 5,
+        "meanProgress": 0.618,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 1,
+          "candyMultiplier": 1,
+          "minNeatness": 0,
+          "orderTimeLimitSec": null,
+          "requireTintMatch": false,
+          "stencilOpacity": 1
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 286,
+        "p25Score": 285.5,
+        "p75Score": 286.5,
+        "meanScore": 286,
+        "medianElapsedMs": 11970,
+        "p90ElapsedMs": 12685,
+        "meanMoves": 5,
+        "meanProgress": 0.61,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 1.117,
+          "candyMultiplier": 1.267,
+          "minNeatness": 0.48,
+          "orderTimeLimitSec": 120,
+          "requireTintMatch": false,
+          "stencilOpacity": 0.65
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 285,
+        "p25Score": 285,
+        "p75Score": 285,
+        "meanScore": 285,
+        "medianElapsedMs": 12071,
+        "p90ElapsedMs": 12611,
+        "meanMoves": 5,
+        "meanProgress": 0.598,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 1.233,
+          "candyMultiplier": 1.533,
+          "minNeatness": 0.6,
+          "orderTimeLimitSec": 90,
+          "requireTintMatch": true,
+          "stencilOpacity": 0.35
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "order-1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 1,
+        "winRateCiLow": 0.342,
+        "winRateCiHigh": 1,
+        "medianScore": 286.5,
+        "p25Score": 286.3,
+        "p75Score": 286.8,
+        "meanScore": 286.5,
+        "medianElapsedMs": 12153,
+        "p90ElapsedMs": 12986,
+        "meanMoves": 5,
+        "meanProgress": 0.616,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01&mode=orders",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "coverageMultiplier": 1.35,
+          "candyMultiplier": 1.8,
+          "minNeatness": 0.7,
+          "orderTimeLimitSec": 60,
+          "requireTintMatch": true,
+          "stencilOpacity": 0.15
+        }
+      }
+    ],
+    "anomalies": [],
+    "verdict": "pass",
+    "notes": [
+      "Fair pointer-tracing baker (average profile: 10% hand jitter, 5 candies placed per wreath).",
+      "Tested 2 seeded Holiday Order trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Xmas Cookies difficulty calibration report. A fair Playwright baker fulfills Holiday Orders by scooping dough along the visible stencil ring, placing required candies, and delivering the tray."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Decorated Holiday Order tray at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Decorated Holiday Order tray at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&mode=orders&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "order-1",
+            "seed": "cal-01",
+            "params": {
+              "coverageMultiplier": 0.6,
+              "candyMultiplier": 0.6,
+              "minNeatness": 0,
+              "orderTimeLimitSec": null,
+              "requireTintMatch": false,
+              "stencilOpacity": 1.45
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Decorated Holiday Order tray at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Decorated Holiday Order tray at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?mode=orders&seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "order-1",
+            "seed": "cal-01",
+            "params": {
+              "coverageMultiplier": 1,
+              "candyMultiplier": 1,
+              "minNeatness": 0,
+              "orderTimeLimitSec": null,
+              "requireTintMatch": false,
+              "stencilOpacity": 1
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Decorated Holiday Order tray at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Decorated Holiday Order tray at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&mode=orders&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "order-1",
+            "seed": "cal-01",
+            "params": {
+              "coverageMultiplier": 1.35,
+              "candyMultiplier": 1.8,
+              "minNeatness": 0.7,
+              "orderTimeLimitSec": 60,
+              "requireTintMatch": true,
+              "stencilOpacity": 0.15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, high-visibility stencils, lenient coverage and candy counts, and no rush timer let young bakers decorate freely."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Evaluated Holiday Order at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "Evaluated Holiday Order at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&mode=orders&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "order-2",
+            "seed": "showcase-01",
+            "params": {
+              "coverageMultiplier": 0.6,
+              "candyMultiplier": 0.6,
+              "minNeatness": 0,
+              "orderTimeLimitSec": null,
+              "requireTintMatch": false,
+              "stencilOpacity": 1.45
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, standard Holiday Order coverage and candy counts set the cozy holiday bakery baseline."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Evaluated Holiday Order at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "Evaluated Holiday Order at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?mode=orders&seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "order-2",
+            "seed": "showcase-01",
+            "params": {
+              "coverageMultiplier": 1,
+              "candyMultiplier": 1,
+              "minNeatness": 0,
+              "orderTimeLimitSec": null,
+              "requireTintMatch": false,
+              "stencilOpacity": 1
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, faint stencils, strict neatness and tint matching, higher candy counts, and a 60-second bakery rush test precision."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Evaluated Holiday Order at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "Evaluated Holiday Order at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&mode=orders&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "order-2",
+            "seed": "showcase-01",
+            "params": {
+              "coverageMultiplier": 1.35,
+              "candyMultiplier": 1.8,
+              "minNeatness": 0.7,
+              "orderTimeLimitSec": 60,
+              "requireTintMatch": true,
+              "stencilOpacity": 0.15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
